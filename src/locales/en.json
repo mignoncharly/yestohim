@@ -1,0 +1,995 @@
+{
+  "app": {
+    "name": "Impact Network",
+    "tagline": "Make impact visible.",
+    "description": "A network of human impact evidence: needs that find help, help that becomes visible, and good that spreads further.",
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "primaryLabel": "Primary",
+    "home": "Home",
+    "discover": "Discover",
+    "needs": "Needs",
+    "people": "People",
+    "communities": "Communities",
+    "profile": "Profile"
+  },
+  "header": {
+    "actionsLabel": "Language and appearance"
+  },
+  "create": {
+    "trigger": "Create",
+    "title": "What would you like to do?",
+    "description": "Three ways to take part. Asking for help counts exactly as much as offering it.",
+    "close": "Close",
+    "comingSoon": "Coming soon",
+    "intents": {
+      "need": {
+        "title": "I need help",
+        "description": "Describe what you need. You decide who can see it and how much of your story is shared."
+      },
+      "impact": {
+        "title": "I helped someone",
+        "description": "Document what actually changed — with the consent of the person it concerns."
+      },
+      "recognition": {
+        "title": "Someone helped me",
+        "description": "Recognise a person who was there for you. Here, reputation is given by others."
+      }
+    },
+    "start": "Start",
+    "needStart": "Ask for help"
+  },
+  "locale": {
+    "label": "Language",
+    "names": {
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    }
+  },
+  "theme": {
+    "switchToDark": "Switch to dark appearance",
+    "switchToLight": "Switch to light appearance"
+  },
+  "common": {
+    "dismiss": "Dismiss",
+    "close": "Close",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "back": "Back to home",
+    "loading": "Loading…"
+  },
+  "loop": {
+    "title": "How impact spreads",
+    "intro": "Six steps. Each one visible, each one somebody's decision.",
+    "steps": {
+      "need": {
+        "title": "Someone needs help",
+        "description": "Asking is where it starts. A need is content in its own right, never the lesser half of the story."
+      },
+      "help": {
+        "title": "Someone helps",
+        "description": "One person offers what they actually have: time, knowledge, a lift, a spare room."
+      },
+      "impact": {
+        "title": "Impact happens",
+        "description": "What changed is written down plainly — and only as far as the people involved agreed."
+      },
+      "recognition": {
+        "title": "It is recognised",
+        "description": "The person who was helped confirms it. Standing here is given by others, not claimed."
+      },
+      "discovery": {
+        "title": "Others find it",
+        "description": "Impact is discoverable by place, cause and community. Not by popularity."
+      },
+      "replication": {
+        "title": "It is replicated",
+        "description": "Somebody does the same thing somewhere else. That is the whole point."
+      }
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "Home",
+      "description": "What people near you needed, and what changed because someone showed up. Ordered by what concerns you — never by what is popular.",
+      "empty": {
+        "title": "Nothing to show yet",
+        "description": "This is where Impact Stories appear once people start documenting what they did. Nothing here is invented to fill the space.",
+        "action": "Document an impact",
+        "ask": "Ask for help"
+      }
+    },
+    "discover": {
+      "title": "Discover",
+      "description": "Find impact by place, by cause and by community — never by who shouts loudest."
+    },
+    "needs": {
+      "title": "Needs",
+      "description": "Open requests for help. Asking is not the lesser side of this platform.",
+      "ask": "I need help",
+      "yours": "Your requests",
+      "open": "Open requests",
+      "empty": {
+        "title": "No open requests right now",
+        "description": "When someone asks for help here it appears first, before anything anyone has already achieved."
+      }
+    },
+    "people": {
+      "title": "People",
+      "description": "The people helping and being helped nearby. No follower counts, no rankings.",
+      "empty": {
+        "title": "No profiles yet",
+        "description": "Profiles show what someone cares about and what others have confirmed about them — never a score."
+      }
+    },
+    "communities": {
+      "title": "Communities",
+      "description": "Neighbourhoods, associations, schools and groups that organise mutual help.",
+      "empty": {
+        "title": "No communities yet",
+        "description": "A community is how help stays local and accountable — a street, a school, a parents' group, a congregation."
+      },
+      "create": "Start a community"
+    },
+    "profile": {
+      "title": "Your profile",
+      "description": "The same person can need help and offer help. Both belong here."
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "This page does not exist",
+      "description": "The link may be out of date, or the page may have been removed by the person who created it.",
+      "action": "Back to home"
+    },
+    "unexpected": {
+      "title": "Something went wrong",
+      "description": "The error has been logged. Trying again is usually enough; if it keeps happening, the problem is on our side.",
+      "action": "Try again"
+    }
+  },
+  "taxonomy": {
+    "visibility": {
+      "public": "Public",
+      "community": "Community",
+      "connections": "Connections",
+      "private": "Private"
+    },
+    "beneficiaryDisclosure": {
+      "named": "Named",
+      "anonymous": "Anonymous",
+      "not_applicable": "Not applicable"
+    },
+    "beneficiaryType": {
+      "individual": "One person",
+      "family": "A family",
+      "group": "A group",
+      "organization": "An organisation",
+      "community": "A community",
+      "unknown": "Not specified"
+    },
+    "impactTrustState": {
+      "self_reported": "Self-reported",
+      "community_confirmed": "Confirmed by the community",
+      "beneficiary_confirmed": "Confirmed by the beneficiary",
+      "organization_confirmed": "Confirmed by an organisation"
+    },
+    "needStatus": {
+      "open": "Open",
+      "in_progress": "Help underway",
+      "resolved": "Resolved",
+      "closed": "Closed",
+      "withdrawn": "Withdrawn"
+    },
+    "helpOfferStatus": {
+      "offered": "Offered",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "in_progress": "Underway",
+      "completed": "Completed",
+      "withdrawn": "Withdrawn",
+      "cancelled": "Cancelled"
+    },
+    "needUrgency": {
+      "flexible": "Whenever suits",
+      "soon": "Soon",
+      "urgent": "Urgent"
+    },
+    "needAudience": {
+      "individual": "For one person or household",
+      "community": "For a whole community"
+    },
+    "reactionType": {
+      "helped_someone": "This helped someone",
+      "inspired_me": "This inspired me",
+      "want_to_help": "I want to help",
+      "replicated": "I did this too"
+    },
+    "recognitionQuality": {
+      "helpfulness": "Helpfulness",
+      "reliability": "Reliability",
+      "kindness": "Kindness",
+      "knowledge": "Knowledge",
+      "mentoring": "Mentoring",
+      "community_spirit": "Community spirit"
+    },
+    "consentState": {
+      "not_required": "No consent needed",
+      "pending": "Waiting for consent",
+      "granted": "Consent given",
+      "withdrawn": "Consent withdrawn"
+    },
+    "communityType": {
+      "local": "Neighbourhood",
+      "association": "Association",
+      "parents": "Parents",
+      "cultural": "Cultural",
+      "faith": "Faith",
+      "civic": "Civic",
+      "school": "School",
+      "university": "University",
+      "municipality": "Municipality"
+    },
+    "communityRole": {
+      "member": "Member",
+      "moderator": "Moderator",
+      "admin": "Administrator"
+    },
+    "contributionMode": {
+      "give_time": "Give time",
+      "share_knowledge": "Share knowledge",
+      "mentor": "Mentor someone",
+      "donate_things": "Pass on things",
+      "organize": "Organise",
+      "volunteer": "Volunteer",
+      "support_locally": "Support locally"
+    },
+    "impactCategory": {
+      "education": "Education",
+      "community": "Community",
+      "environment": "Environment",
+      "mentoring": "Mentoring",
+      "family": "Family",
+      "elderly": "Elderly people",
+      "children": "Children",
+      "integration": "Integration",
+      "faith_community": "Faith & community",
+      "health": "Health",
+      "knowledge": "Knowledge",
+      "digital_inclusion": "Digital inclusion",
+      "open_knowledge": "Open knowledge",
+      "local_life": "Local life"
+    }
+  },
+  "validation": {
+    "controlCharacters": "This contains characters that are not allowed.",
+    "countryCode": "Use a two-letter country code, for example DE."
+  },
+  "auth": {
+    "or": "or",
+    "errors": {
+      "email": "That does not look like an email address.",
+      "passwordRequired": "Enter your password.",
+      "passwordTooShort": "Passwords need at least {min} characters.",
+      "passwordTooLong": "That password is too long.",
+      "passwordMismatch": "The two passwords are not the same.",
+      "termsRequired": "Please accept the terms to continue.",
+      "invalidRedirect": "That link goes somewhere we cannot follow.",
+      "invalidCredentials": "That email and password do not match an account.",
+      "signUpFailed": "We could not create the account just now. Please try again in a moment.",
+      "resetFailed": "We could not change the password. Please try again.",
+      "resetLinkExpired": "That link has expired. Ask for a new one and it will work.",
+      "callbackFailed": "That sign-in link did not work. Please try again.",
+      "notConfigured": "This installation has no database configured yet, so accounts are not available.",
+      "notAuthenticated": "You need to be signed in to do that."
+    },
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "New password",
+      "confirmPassword": "Repeat the new password",
+      "displayName": "Your name",
+      "displayNameHint": "However you would like to be addressed. It does not have to be your legal name.",
+      "passwordHint": "At least {min} characters. Length matters more than symbols."
+    },
+    "signIn": {
+      "title": "Sign in",
+      "description": "Pick up where you left off.",
+      "submit": "Sign in",
+      "pending": "Signing in…",
+      "forgot": "Forgotten your password?",
+      "noAccount": "No account yet?",
+      "createAccount": "Create one"
+    },
+    "signUp": {
+      "title": "Create an account",
+      "description": "You can offer help, ask for it, or both. Most people end up doing both.",
+      "submit": "Create account",
+      "pending": "Creating your account…",
+      "terms": "I accept the <terms>terms of use</terms> and the <privacy>privacy notice</privacy>.",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "checkEmail": "Check your inbox. If that address can be used, a confirmation link is on its way."
+    },
+    "forgotPassword": {
+      "title": "Reset your password",
+      "description": "We will email you a link to set a new one.",
+      "submit": "Send the link",
+      "pending": "Sending…",
+      "back": "Back to sign in",
+      "checkEmail": "If that address has an account, a reset link is on its way."
+    },
+    "resetPassword": {
+      "title": "Choose a new password",
+      "description": "This replaces your old password everywhere.",
+      "submit": "Save the new password",
+      "pending": "Saving…",
+      "back": "Back to sign in"
+    },
+    "signOut": {
+      "label": "Sign out",
+      "pending": "Signing out…"
+    },
+    "google": {
+      "label": "Continue with Google",
+      "pending": "Opening Google…"
+    },
+    "account": {
+      "openProfile": "Open your profile",
+      "you": "You"
+    },
+    "deactivated": {
+      "title": "This account is not active",
+      "description": "Your account is closed for now.",
+      "deactivatedBody": "This account has been deactivated, so it cannot be used to sign in to the product.",
+      "suspendedBody": "This account has been suspended while something is looked into.",
+      "contact": "If you think that is a mistake, write to us and a person will read it."
+    }
+  },
+  "onboarding": {
+    "title": "Welcome",
+    "description": "Four short questions so the product knows who it is talking to.",
+    "progressLabel": "Onboarding progress",
+    "stepCounter": "Step {current} of {total}",
+    "selectedCount": "{selected} of {max} selected",
+    "maxReached": "That is the maximum",
+    "interests": {
+      "title": "What matters to you?",
+      "intro": "Not what you do for a living. What you would cross the road for.",
+      "legend": "Areas you care about",
+      "description": "Pick as many or as few as you like. You can change this at any time.",
+      "next": "Continue",
+      "pending": "Saving…"
+    },
+    "contribute": {
+      "title": "How would you like to contribute?",
+      "intro": "Whatever you actually have. Half an hour counts.",
+      "legend": "Ways you could help",
+      "description": "This is a starting point, not a commitment.",
+      "next": "Continue",
+      "pending": "Saving…"
+    },
+    "help": {
+      "title": "What kind of help could you use?",
+      "intro": "Everyone here is on both sides at different times. Answering this is as normal as the last question, and just as useful.",
+      "legend": "Areas where help would make a difference",
+      "description": "Only people who can see your profile see this. Leave it empty if you would rather not say.",
+      "next": "Continue",
+      "pending": "Saving…"
+    },
+    "about": {
+      "title": "A little about you",
+      "intro": "Just enough that someone reading your profile knows who they are talking to.",
+      "finish": "Finish",
+      "pending": "Finishing…"
+    }
+  },
+  "profile": {
+    "anonymousName": "Someone",
+    "missionEmptyOwn": "Add a sentence about what you are trying to do. It sits at the top of your profile.",
+    "notFound": {
+      "title": "No profile here",
+      "description": "This profile does not exist, or the person has chosen not to be visible."
+    },
+    "errors": {
+      "saveFailed": "We could not save that. Please try again.",
+      "tooManySelected": "That is more than the maximum for this question.",
+      "countryCode": "Use a two-letter country code, for example DE.",
+      "languageCode": "Use a two-letter language code, for example de."
+    },
+    "fields": {
+      "displayName": "Name",
+      "mission": "Your sentence",
+      "missionHint": "What you are trying to do, in one line. Not a job title.",
+      "optional": "Optional",
+      "city": "City",
+      "region": "Region",
+      "countryCode": "Country",
+      "countryCodeHint": "Two letters, for example DE.",
+      "locationHint": "Location is voluntary and never finer than a city. There is no field for a street address, and there never will be.",
+      "languages": "Languages you can help in",
+      "languagesHint": "So that someone who needs help in their own language can find you.",
+      "visibility": "Who can see your profile",
+      "discoverable": "Let people find me",
+      "discoverableHint": "Turn this off to stay reachable to people who already know you, without appearing in discovery.",
+      "preferredLocale": "Your language",
+      "preferredLocaleHint": "Used for emails and as the default when you sign in."
+    },
+    "sections": {
+      "cares": "Cares about",
+      "caresEmpty": "Nothing shared yet.",
+      "caresEmptyOwn": "You have not chosen any areas yet.",
+      "couldUseHelp": "Could use help with",
+      "couldUseHelpHint": "Asking is a normal part of being here.",
+      "helpEmpty": "Nothing shared yet.",
+      "helpEmptyOwn": "You have not named anything yet. There is no obligation to.",
+      "contributes": "Ways of contributing",
+      "contributesEmpty": "Nothing shared yet.",
+      "contributesEmptyOwn": "You have not chosen any yet.",
+      "stories": "Impact Stories",
+      "storiesPending": "Documented actions and what changed because of them. Writing them arrives in the next phase.",
+      "recognitions": "Recognised by",
+      "recognitionsPending": "What other people confirmed about this person. Standing here is given, never claimed.",
+      "communities": "Communities",
+      "communitiesPending": "The neighbourhoods and groups this person is part of.",
+      "ripple": "Impact Ripple",
+      "ripplePending": "Who carried this further, and where it reached. Nothing here is a score.",
+      "storiesEmptyOwn": "You have not documented anything yet. A story can stay private.",
+      "recognitionsEmptyOwn": "Nothing yet. Recognition is given by other people, so it is not something you can add here."
+    },
+    "edit": {
+      "title": "Edit your profile",
+      "description": "Everything here is yours to change, including who can see it.",
+      "submit": "Save changes",
+      "pending": "Saving…",
+      "saved": "Your profile has been saved.",
+      "avatarSaved": "Your picture has been updated.",
+      "aboutYou": "About you",
+      "whereYouAre": "Where you are",
+      "whatYouCareAbout": "What you care about",
+      "whoCanSeeYou": "Who can see you",
+      "privacyHint": "These two settings answer different questions: one is who may read your profile, the other is whether you turn up when people are looking."
+    },
+    "avatar": {
+      "title": "Your picture",
+      "current": "Your current picture",
+      "choose": "Choose a new picture",
+      "constraints": "JPEG, PNG, WebP or AVIF, up to {size} MB.",
+      "submit": "Upload",
+      "pending": "Uploading…"
+    }
+  },
+  "upload": {
+    "errors": {
+      "missingFile": "Choose a file first.",
+      "emptyFile": "That file is empty.",
+      "mimeNotAllowed": "That file type is not accepted.",
+      "tooLarge": "That file is too large.",
+      "notAuthenticated": "You need to be signed in to upload.",
+      "storageRejected": "The upload was refused. Please try again."
+    }
+  },
+  "legal": {
+    "draftNotice": "This document is still being written.",
+    "draftBody": "The full text is prepared with legal counsel before launch. What follows is what is actually true of the product today, so that nobody has to agree to something unwritten.",
+    "contact": "Questions about any of this can be sent to us and a person will answer.",
+    "terms": {
+      "title": "Terms of use",
+      "description": "What this platform is for, and what is expected of everyone using it.",
+      "todayTitle": "What applies today",
+      "points": {
+        "purpose": "This platform documents help people give and receive. It is not a place to advertise, campaign or sell.",
+        "conduct": "Treat the people here as you would treat them in your own street. Harassment, scams and exploiting someone's difficulty end an account.",
+        "content": "What you write stays yours. You give us only what is needed to show it to the people you chose.",
+        "termination": "You can close your account at any time, and we will delete what is yours."
+      }
+    },
+    "privacy": {
+      "title": "Privacy notice",
+      "description": "What is collected, why, and what you can do about it.",
+      "todayTitle": "What applies today",
+      "points": {
+        "collected": "An email address, a name you chose, and whatever you decide to add to your profile. Nothing else is collected about you.",
+        "location": "Location is voluntary and never finer than a city. There is no field for a street address anywhere in this product.",
+        "visibility": "Every piece of content carries a visibility setting that the database enforces, not just the interface.",
+        "retention": "Your content stays until you remove it or close your account.",
+        "rights": "You can export what is yours, correct it, or delete it. Building this in from the start is why the data model looks the way it does."
+      }
+    }
+  },
+  "impact": {
+    "unknownAuthor": "Someone",
+    "someone": "Someone",
+    "anonymousLocked": "While this is on, no name and no description of the person can be attached to the story.",
+    "consentPending": "waiting for their agreement to be named",
+    "peopleReached": "{count, plural, one {# person} other {# people}}",
+    "shareDescription": "An Impact Story on Impact Network.",
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived",
+      "removed": "Removed"
+    },
+    "sections": {
+      "whatHappened": "What happened?",
+      "whatHappenedHint": "Write it the way you would tell it to a friend. Plain is better than impressive.",
+      "whoBenefited": "Who benefited?",
+      "whoBenefitedHint": "You can say what kind of help it was without saying who received it.",
+      "details": "Details",
+      "whoCanSee": "Who can see this",
+      "whoCanSeeHint": "This is enforced by the database, not just by what the page shows.",
+      "confirmation": "Confirmation",
+      "confirmationHint": "You cannot confirm your own story. Only the person you helped, or a moderator of the community it belongs to, can do that.",
+      "participants": "Who else took part"
+    },
+    "visibilityExplainer": {
+      "public": "Anyone can read this, including people who are not signed in.",
+      "community": "Only members of the community you choose can read this.",
+      "connections": "Reserved for when connections exist. For now this behaves as private.",
+      "private": "Only you can read this."
+    },
+    "fields": {
+      "title": "A short title",
+      "story": "What happened",
+      "storyHint": "What the situation was, what you did, and what changed.",
+      "optional": "Optional",
+      "beneficiaryType": "Who did this help?",
+      "anonymous": "Keep the person anonymous",
+      "anonymousHint": "On by default. Naming someone should be a decision, not the absence of one.",
+      "beneficiaryLabel": "How would you describe them?",
+      "beneficiaryLabelHint": "Something that does not identify them, such as “a newly arrived family”.",
+      "beneficiaryProfileId": "Their profile ID",
+      "beneficiaryProfileIdHint": "If they are on the platform. They will be asked before their name appears anywhere.",
+      "peopleCount": "How many people?",
+      "peopleCountHint": "A rough number is fine.",
+      "category": "Impact area",
+      "secondaryCategory": "Second area",
+      "noCategory": "Not specified",
+      "happenedOn": "When did it happen?",
+      "city": "City",
+      "region": "Region",
+      "countryCode": "Country",
+      "visibility": "Visibility",
+      "communityId": "Community ID",
+      "communityIdHint": "Required when a story is shared with one community only.",
+      "confirmationRequested": "I would like someone to confirm this",
+      "confirmationRequestedHint": "Shown to the person you helped so they know you would welcome it. It never changes the state by itself."
+    },
+    "form": {
+      "create": "Save as draft",
+      "save": "Save changes",
+      "pending": "Saving…"
+    },
+    "create": {
+      "title": "Document an impact",
+      "description": "What you did, what changed, and who decides who sees it."
+    },
+    "edit": {
+      "title": "Edit this story",
+      "description": "Changes are saved immediately. Publishing is separate.",
+      "saved": "Your story has been saved."
+    },
+    "publish": {
+      "draftTitle": "This is still a draft",
+      "draftBody": "Only you can see it. Publishing makes it visible to whoever the visibility setting allows.",
+      "publishedTitle": "This story is published",
+      "publishedBody": "It is visible to whoever the visibility setting allows. You can take it back to a draft at any time.",
+      "publish": "Publish",
+      "unpublish": "Back to draft",
+      "pending": "Working…"
+    },
+    "delete": {
+      "title": "Delete this story",
+      "description": "It stops being visible to everyone, including you. Confirmations and recognitions attached to it go with it.",
+      "submit": "Delete",
+      "pending": "Deleting…"
+    },
+    "media": {
+      "title": "Photographs",
+      "privacyNote": "Photos are stored privately and shown only to people who can already read this story. They are never included in link previews.",
+      "choose": "Choose a photo",
+      "constraints": "JPEG, PNG, WebP or AVIF, up to {size} MB.",
+      "altText": "Describe the photo",
+      "altTextHint": "For anyone who cannot see it. One sentence is enough.",
+      "noAltText": "No description",
+      "submit": "Add photo",
+      "pending": "Uploading…",
+      "remove": "Remove",
+      "removing": "Removing…",
+      "added": "Photo added.",
+      "limitReached": "You have reached the maximum of {max} photos."
+    },
+    "confirmation": {
+      "title": "Confirmation",
+      "explainer": "You are named in this story, or you moderate the community it belongs to. Confirming says it happened as described.",
+      "authorExplainer": "This is self-reported, which is a perfectly good thing for a story to be. Only the person you helped, or a moderator of its community, can change that.",
+      "authorRequested": "You asked for confirmation. The person you helped will see that when they read this.",
+      "revokeExplainer": "You can take this back at any time, and the story returns to self-reported.",
+      "asBeneficiary": "Confirm — this happened to me",
+      "asCommunity": "Confirm on behalf of the community",
+      "revoke": "Take back my confirmation",
+      "pending": "Working…"
+    },
+    "recogniseCta": {
+      "title": "Were you part of this?",
+      "description": "If this person helped you, you can say so in your own words.",
+      "action": "Write a recognition"
+    },
+    "mine": {
+      "title": "Your Impact Stories",
+      "description": "Everything you have documented, drafts included.",
+      "write": "Document an impact",
+      "empty": {
+        "title": "Nothing documented yet",
+        "description": "An Impact Story is a record of something you did and what changed because of it. It can stay private."
+      },
+      "signedOut": {
+        "title": "Sign in to see your stories",
+        "description": "Impact Stories belong to the person who wrote them.",
+        "action": "Sign in"
+      }
+    },
+    "errors": {
+      "saveFailed": "We could not save that. Please try again.",
+      "date": "Use a date in the format YYYY-MM-DD.",
+      "dateInFuture": "A story is a record of something that already happened.",
+      "anonymousCannotBeNamed": "An anonymous beneficiary cannot also be named or described.",
+      "communityRequired": "Choose the community this story is shared with.",
+      "duplicateCategory": "Choose two different impact areas.",
+      "participantNeedsSubject": "Give a name or a description for this participant.",
+      "consentNotYours": "Consent belongs to the person named, not to you."
+    }
+  },
+  "recognition": {
+    "pageTitle": "Write a recognition",
+    "pageDescription": "Say what someone did for you, in your own words.",
+    "title": "Recognise {name}",
+    "thisPerson": "this person",
+    "listTitle": "Recognised by",
+    "someone": "Someone",
+    "consentNote": "Nothing you write here is visible to anyone else until the person it names agrees to it.",
+    "submit": "Send recognition",
+    "pending": "Sending…",
+    "created": "Sent. It becomes visible once they agree to it.",
+    "fields": {
+      "message": "What did they do?",
+      "messageHint": "One specific thing is worth more than a general compliment.",
+      "messagePlaceholder": "Karl helped me understand the German school registration process.",
+      "qualities": "What was it about them?",
+      "qualitiesHint": "Optional. These are labels pointing at what happened — there is no score here and there never will be.",
+      "visibility": "Who can see this"
+    },
+    "errors": {
+      "saveFailed": "We could not send that. Please try again.",
+      "tooManyQualities": "That is more than the maximum.",
+      "noSelfRecognition": "A recognition is something another person writes about you."
+    }
+  },
+  "consent": {
+    "title": "Waiting for your answer",
+    "description": "Other people have written things that name you. None of it is visible to anyone else until you decide.",
+    "recognitionFrom": "{name} wrote a recognition about you",
+    "namedAsBeneficiary": "You have been named as the person helped in a story",
+    "beneficiaryExplainer": "If you would rather not be named, the story stays and simply does not say who it was about.",
+    "someone": "Someone",
+    "accept": "Allow this",
+    "decline": "No, thank you",
+    "allowMyName": "Allow my name",
+    "keepMeAnonymous": "Keep me anonymous",
+    "pending": "Saving…"
+  },
+  "need": {
+    "someone": "Someone",
+    "remote": "Remote",
+    "askedAnonymously": "Asked anonymously",
+    "shareDescription": "A request for help on Impact Network.",
+    "urgency": {
+      "flexible": "Whenever suits",
+      "soon": "Soon",
+      "urgent": "Urgent"
+    },
+    "sections": {
+      "what": "What do you need?",
+      "whatHint": "Plain and specific gets answered. You do not have to explain why.",
+      "where": "Where, and in which language",
+      "whereHint": "So that someone nearby, or someone who speaks your language, can find it.",
+      "who": "Who can see this",
+      "whoHint": "Two separate questions: how far the request travels, and whether your name travels with it."
+    },
+    "visibilityExplainer": {
+      "public": "Anyone can read this request, including people who are not signed in.",
+      "community": "Only members of the community you choose can read this.",
+      "connections": "Reserved for when connections exist. For now this behaves as private.",
+      "private": "Only you can see this. Nobody will be able to offer help."
+    },
+    "fields": {
+      "title": "What do you need help with?",
+      "titlePlaceholder": "Help understanding the Kita registration forms",
+      "description": "Tell us a bit more",
+      "descriptionHint": "What you have tried, what would actually help, and by when.",
+      "optional": "Optional",
+      "category": "Area",
+      "noCategory": "Not specified",
+      "urgency": "How soon?",
+      "audience": "Who is this for?",
+      "remote": "This can be done remotely",
+      "remoteHint": "Turn this on if nobody needs to be in the same place as you.",
+      "city": "City",
+      "region": "Region",
+      "countryCode": "Country",
+      "languages": "Languages you can be helped in",
+      "languagesHint": "Being helped in your own language is often the difference between help that works and help that does not.",
+      "visibility": "Visibility",
+      "communityId": "Community ID",
+      "communityIdHint": "Required when a request goes to one community only.",
+      "anonymous": "Ask without my name",
+      "anonymousHint": "Your request stays visible; you do not. Helpers see it came from someone, not from you — including in the conversation."
+    },
+    "form": {
+      "create": "Post this request",
+      "save": "Save changes",
+      "pending": "Saving…"
+    },
+    "create": {
+      "title": "Ask for help",
+      "description": "Asking is a normal part of being here. It is not the lesser side of this platform."
+    },
+    "edit": {
+      "title": "Edit your request",
+      "description": "Change anything, including who can see it.",
+      "saved": "Your request has been saved."
+    },
+    "offer": {
+      "title": "Can you help with this?",
+      "description": "Offering does not commit you to anything. The person asking decides whether to take it up, and you can withdraw at any point.",
+      "message": "Say something, if you like",
+      "messageHint": "What you could do, or when you are free.",
+      "messagePlaceholder": "I went through this last year and still have my notes.",
+      "optional": "Optional",
+      "submit": "I can help",
+      "pending": "Sending…",
+      "sent": "Your offer has been sent. You will see a reply here.",
+      "received": "Offers of help",
+      "yours": "Your offer",
+      "yourOffer": "Your offer",
+      "someone": "Someone",
+      "actions": {
+        "accepted": "Accept this offer",
+        "declined": "Decline",
+        "in_progress": "Mark as underway",
+        "completed": "Mark as done",
+        "withdrawn": "Withdraw my offer",
+        "cancelled": "Cancel this arrangement"
+      }
+    },
+    "conversation": {
+      "title": "Conversation",
+      "scopeNote": "Just the two of you. Other people who offered help cannot see this.",
+      "empty": "Nothing here yet. Say hello.",
+      "write": "Your message",
+      "placeholder": "Which form should I start with?",
+      "send": "Send",
+      "sending": "Sending…",
+      "retract": "Retract"
+    },
+    "resolve": {
+      "title": "Was this sorted out?",
+      "description": "Closing the loop means naming the Impact Story that came out of it — that story is the evidence this whole platform exists to collect.",
+      "chooseStory": "Which story came out of this?",
+      "noStoryYet": "There is no published story from you or your helpers yet.",
+      "writeStory": "Write the story",
+      "submit": "Mark as resolved",
+      "pending": "Saving…",
+      "done": "Resolved. Thank you for closing the loop.",
+      "closeWithout": "Close this without a story",
+      "resolvedTitle": "This was resolved",
+      "resolvedBody": "The story that came out of it is linked below.",
+      "readStory": "Read the story"
+    },
+    "message": {
+      "sent": "Sent."
+    },
+    "errors": {
+      "saveFailed": "We could not save that. Please try again.",
+      "offerFailed": "That offer could not be made. The request may have closed, or you may have offered already.",
+      "resolveFailed": "We could not resolve that. The story has to come from you or from someone who helped.",
+      "messageFailed": "That message could not be sent. Please try again.",
+      "communityRequired": "Choose the community this request goes to.",
+      "locationOrRemote": "Give a city, or mark the request as something that can be done remotely.",
+      "tooManyLanguages": "That is more than the maximum."
+    }
+  },
+  "feed": {
+    "someone": "Someone",
+    "urgent": "Urgent",
+    "askedAnonymously": "Asked anonymously",
+    "events": {
+      "impact_created": "documented an impact",
+      "need_created": "asked for help",
+      "need_resolved": "a request was answered",
+      "recognition_created": "recognised someone",
+      "impact_replicated": "this spread further"
+    }
+  },
+  "reactions": {
+    "groupLabel": "Say what this did",
+    "signInToReact": "Sign in to respond"
+  },
+  "discover": {
+    "title": "Discover",
+    "description": "Requests near you, people doing something about them, and ideas worth copying. Nothing here is ranked by attention.",
+    "someone": "Someone",
+    "nothingHere": "Nothing here yet.",
+    "needsNear": "Requests near {place}",
+    "needsNearNoPlace": "Requests you could answer",
+    "needsNearHint": "Matched by city and region only — the product stores nothing finer, so it will never claim a distance.",
+    "setLocationHint": "Add a city to your profile and requests nearby will appear here.",
+    "peopleCreatingImpact": "People creating impact",
+    "peopleHint": "Ordered by who documented something most recently. Not by how much — a count would be a leaderboard.",
+    "worthReplicating": "Ideas worth replicating",
+    "worthReplicatingHint": "Requests that were answered, with the story of what actually changed attached.",
+    "spreadingNow": "Impact spreading now",
+    "spreadingNowHint": "Things somebody did again somewhere else. This is the form of impact this platform most wants more of.",
+    "communitiesNear": "Communities near you",
+    "communitiesPending": "Neighbourhoods, associations and groups that organise mutual help. Communities arrive in the next phase.",
+    "invisibleHeroes": "Invisible heroes",
+    "invisibleHeroesPending": "People whose work nobody has written down yet, nominated by someone who noticed. Arrives with communities in the next phase."
+  },
+  "community": {
+    "someone": "Someone",
+    "shareDescription": "A community on Impact Network.",
+    "join": "Join",
+    "requestToJoin": "Ask to join",
+    "leave": "Leave",
+    "pendingApproval": "Waiting for approval",
+    "inviteOnly": "Invitation only",
+    "approve": "Approve",
+    "decline": "Decline",
+    "working": "Working…",
+    "roles": {
+      "member": "Member",
+      "moderator": "Moderator",
+      "admin": "Administrator"
+    },
+    "joinPolicy": {
+      "open": "Anyone can join",
+      "request": "People ask, a moderator approves",
+      "invite": "By invitation only"
+    },
+    "sections": {
+      "needs": "Open requests",
+      "needsEmpty": "Nobody here has asked for anything yet.",
+      "stories": "Impact Stories",
+      "storiesEmpty": "Nothing documented yet.",
+      "members": "Members",
+      "membersHidden": "The member list is visible to members.",
+      "requests": "Waiting to join",
+      "initiatives": "Initiatives",
+      "initiativesPending": "Ongoing efforts a community runs together, rather than one-off actions. Arrives in a later phase.",
+      "activities": "Upcoming activities",
+      "activitiesPending": "Dates people can turn up to. Arrives in a later phase."
+    },
+    "impact": {
+      "title": "What this community has done",
+      "actions": "Actions",
+      "peopleReached": "People reached",
+      "needsResolved": "Requests answered",
+      "replicated": "Ideas copied elsewhere",
+      "storiesNote": "Every number here is a set of stories. Read them below — the figures are a way in, not a scoreboard.",
+      "nothingYet": "Nothing documented yet. A new community is not behind on anything."
+    },
+    "fields": {
+      "name": "Name",
+      "namePlaceholder": "Parents in Herzberg",
+      "slug": "Web address",
+      "slugHint": "Left blank, it is made from the name.",
+      "slugPlaceholder": "parents-in-herzberg",
+      "description": "What is this community for?",
+      "descriptionHint": "Who it is for and what people do here.",
+      "optional": "Optional",
+      "type": "Kind of community",
+      "city": "City",
+      "region": "Region",
+      "countryCode": "Country",
+      "visibility": "Who can see this community",
+      "joinPolicy": "How people join",
+      "joinPolicyHint": "You can change this later."
+    },
+    "create": {
+      "title": "Start a community",
+      "description": "A street, a school, a parents' group, a congregation — anywhere people already help each other.",
+      "about": "About",
+      "where": "Where",
+      "access": "Visibility and joining",
+      "submit": "Create community",
+      "pending": "Creating…",
+      "visibilityExplainer": {
+        "public": "Anyone can find and read this community.",
+        "community": "Only members can see it. It will not appear in listings for anyone else.",
+        "connections": "Reserved for when connections exist. For now this behaves as members-only.",
+        "private": "Only members can see it."
+      }
+    },
+    "nominate": {
+      "title": "Someone deserves recognition",
+      "description": "For a person who did something worth writing down and is not here to write it themselves.",
+      "formTitle": "Who are you thinking of?",
+      "consentNotice": "Nothing you write here becomes visible to anyone — not to their community, not on any page — until that person joins and agrees to it. If they never do, it stays between you and us, and is deleted after ninety days.",
+      "fields": {
+        "name": "Their name",
+        "nameHint": "However you would introduce them.",
+        "email": "Their email address",
+        "emailHint": "Only used to let them know something is waiting. Never shown to anyone else.",
+        "message": "What did they do?",
+        "messageHint": "One specific thing carries further than a general compliment.",
+        "messagePlaceholder": "She has run the Saturday breakfast for eleven years and nobody has ever written it down.",
+        "qualities": "What is it about them?",
+        "qualitiesHint": "Optional. There is no score here and there never will be."
+      },
+      "submit": "Send the invitation",
+      "pending": "Sending…",
+      "sent": "Sent. They will be told that somebody recognised something they did.",
+      "afterSending": "You can withdraw this at any time before they claim it."
+    },
+    "claim": {
+      "title": "Somebody recognised something you did",
+      "body": "A recognition was written about you before you had an account here. Claiming it only shows it to you — it stays invisible to everyone else until you agree.",
+      "action": "Show me",
+      "pending": "Looking…"
+    },
+    "errors": {
+      "saveFailed": "We could not save that. Please try again.",
+      "slug": "Use lowercase letters, numbers and hyphens.",
+      "slugTaken": "That web address is already in use.",
+      "nominateFailed": "We could not send that. Please try again.",
+      "noSelfNomination": "A recognition is something another person writes about you.",
+      "alreadyNominated": "You have already written a recognition for that address."
+    }
+  },
+  "ripple": {
+    "title": "What came of this",
+    "intro": "One action, and what happened around it. These are four different facts, kept apart on purpose — there is no total.",
+    "nothingYet": "Nothing yet. Most actions help the people in front of them and stop there, and that is a complete thing to have done.",
+    "origin": "the original action",
+    "steps": {
+      "direct": "{count, plural, one {person helped directly} other {people helped directly}}",
+      "inspired": "{count, plural, one {person this moved} other {people this moved}}",
+      "replicated": "{count, plural, one {initiative it produced} other {initiatives it produced}}",
+      "indirect": "{count, plural, one {further person reached} other {further people reached}}"
+    },
+    "visibilityNote": "Counted from what you can see. Somebody else may see a different number, because a story shared privately is not counted for a reader it was not shared with.",
+    "chain": {
+      "title": "Where this came from, and what came of it",
+      "intro": "Each entry is a real action somebody documented, not a mention or a share.",
+      "thisOne": "This one",
+      "someone": "Someone"
+    },
+    "replicate": {
+      "title": "Could you do this too?",
+      "description": "Replication is the strongest thing that can happen here. If this could work where you are, say so — you can come back and link what you did.",
+      "note": "Anything you want to add",
+      "noteHint": "Where you are thinking of, or what you would change.",
+      "notePlaceholder": "We could do this at the community centre in Hamburg.",
+      "optional": "Optional",
+      "submit": "I want to do this too",
+      "pending": "Saving…",
+      "intentTitle": "You said you would do this too",
+      "intentBody": "When you have, write the story and point at it here. That is what joins it to the chain — an intention on its own is not yet impact.",
+      "chooseStory": "Which of your stories came out of this?",
+      "noStoryYet": "You have not published a story yet. Write one and it will appear here.",
+      "link": "Link my story",
+      "withdrawIntent": "Never mind",
+      "doneTitle": "You carried this further",
+      "doneBody": "Your story is part of this chain now.",
+      "withdraw": "Unlink my story"
+    },
+    "declared": "Noted. Come back and link your story once you have written it.",
+    "linked": "Linked. Your story is part of the chain.",
+    "errors": {
+      "declareFailed": "We could not save that. You may have declared this already.",
+      "linkFailed": "That story could not be linked. It has to be one you wrote, and it cannot create a loop in the chain."
+    }
+  }
+}

@@ -1,0 +1,307 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   Design tokens — warm + human + minimal + modern.
+
+   The palette is built from clay, sage and warm sand rather than the corporate
+   blue-on-grey of a SaaS dashboard. Light is the primary interface; dark mode
+   is a genuine second theme, not an inverted filter.
+
+   Every semantic token is defined twice (light / dark) so a component never
+   needs a `dark:` variant to stay readable.
+   ========================================================================== */
+
+@theme {
+  --font-sans:
+    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+
+  /* Clay — the primary voice. Warm, human, never corporate blue. */
+  --color-clay-50: oklch(0.972 0.014 45);
+  --color-clay-100: oklch(0.941 0.03 45);
+  --color-clay-200: oklch(0.884 0.056 44);
+  --color-clay-300: oklch(0.809 0.085 42);
+  --color-clay-400: oklch(0.723 0.113 39);
+  --color-clay-500: oklch(0.646 0.135 36);
+  --color-clay-600: oklch(0.567 0.135 34);
+  --color-clay-700: oklch(0.478 0.115 33);
+  --color-clay-800: oklch(0.396 0.09 32);
+  --color-clay-900: oklch(0.322 0.068 32);
+  --color-clay-950: oklch(0.216 0.045 32);
+
+  /* Sage — growth, replication, "this spread". */
+  --color-sage-50: oklch(0.973 0.015 150);
+  --color-sage-100: oklch(0.944 0.032 152);
+  --color-sage-200: oklch(0.888 0.056 153);
+  --color-sage-300: oklch(0.812 0.078 152);
+  --color-sage-400: oklch(0.723 0.093 152);
+  --color-sage-500: oklch(0.634 0.096 152);
+  --color-sage-600: oklch(0.542 0.086 152);
+  --color-sage-700: oklch(0.451 0.071 152);
+  --color-sage-800: oklch(0.371 0.056 153);
+  --color-sage-900: oklch(0.305 0.043 154);
+  --color-sage-950: oklch(0.203 0.03 155);
+
+  /* Sand — warm neutrals. Replaces cold grey everywhere. */
+  --color-sand-50: oklch(0.985 0.004 75);
+  --color-sand-100: oklch(0.967 0.007 75);
+  --color-sand-200: oklch(0.925 0.011 74);
+  --color-sand-300: oklch(0.868 0.014 72);
+  --color-sand-400: oklch(0.737 0.017 70);
+  --color-sand-500: oklch(0.613 0.017 68);
+  --color-sand-600: oklch(0.503 0.016 66);
+  --color-sand-700: oklch(0.416 0.014 64);
+  --color-sand-800: oklch(0.318 0.012 62);
+  --color-sand-900: oklch(0.242 0.011 60);
+  --color-sand-950: oklch(0.163 0.009 58);
+
+  --radius-card: 1rem;
+  --radius-control: 0.625rem;
+
+  --shadow-card: 0 1px 2px oklch(0.3 0.02 60 / 0.04), 0 8px 24px oklch(0.3 0.02 60 / 0.06);
+  --shadow-raised: 0 2px 4px oklch(0.3 0.02 60 / 0.06), 0 16px 40px oklch(0.3 0.02 60 / 0.1);
+
+  --ease-gentle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Semantic tokens — light theme (the primary interface). */
+:root {
+  --surface-page: var(--color-sand-50);
+  --surface-raised: #ffffff;
+  --surface-sunken: var(--color-sand-100);
+  --surface-accent: var(--color-clay-50);
+
+  --text-strong: var(--color-sand-950);
+  --text-default: var(--color-sand-800);
+  --text-muted: var(--color-sand-600);
+  --text-inverted: var(--color-sand-50);
+
+  --border-subtle: var(--color-sand-200);
+  --border-strong: var(--color-sand-300);
+
+  --accent: var(--color-clay-600);
+  --accent-hover: var(--color-clay-700);
+  --accent-subtle: var(--color-clay-100);
+  --accent-text: var(--color-clay-800);
+  --on-accent: #ffffff;
+
+  --growth: var(--color-sage-600);
+  --growth-subtle: var(--color-sage-100);
+  --growth-text: var(--color-sage-800);
+
+  --danger: oklch(0.545 0.176 25);
+  --danger-subtle: oklch(0.945 0.03 25);
+  --danger-text: oklch(0.42 0.14 25);
+
+  --warning: oklch(0.63 0.13 75);
+  --warning-subtle: oklch(0.955 0.035 80);
+  --warning-text: oklch(0.44 0.1 70);
+
+  --focus-ring: var(--color-clay-500);
+
+  color-scheme: light;
+}
+
+/* Dark theme. Warm charcoal, never pure black — the product stays human. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --surface-page: oklch(0.19 0.008 60);
+    --surface-raised: oklch(0.235 0.009 60);
+    --surface-sunken: oklch(0.163 0.008 58);
+    --surface-accent: oklch(0.28 0.032 40);
+
+    --text-strong: var(--color-sand-50);
+    --text-default: var(--color-sand-200);
+    --text-muted: var(--color-sand-400);
+    --text-inverted: var(--color-sand-950);
+
+    --border-subtle: oklch(0.31 0.01 60);
+    --border-strong: oklch(0.39 0.012 60);
+
+    --accent: var(--color-clay-400);
+    --accent-hover: var(--color-clay-300);
+    --accent-subtle: oklch(0.31 0.045 38);
+    --accent-text: var(--color-clay-200);
+    --on-accent: oklch(0.18 0.02 40);
+
+    --growth: var(--color-sage-400);
+    --growth-subtle: oklch(0.3 0.038 152);
+    --growth-text: var(--color-sage-200);
+
+    --danger: oklch(0.68 0.15 25);
+    --danger-subtle: oklch(0.3 0.06 25);
+    --danger-text: oklch(0.85 0.07 25);
+
+    --warning: oklch(0.75 0.11 78);
+    --warning-subtle: oklch(0.3 0.05 78);
+    --warning-text: oklch(0.88 0.07 80);
+
+    --focus-ring: var(--color-clay-400);
+
+    color-scheme: dark;
+  }
+}
+
+/* Explicit user choice always wins over the system preference. */
+:root[data-theme='dark'] {
+  --surface-page: oklch(0.19 0.008 60);
+  --surface-raised: oklch(0.235 0.009 60);
+  --surface-sunken: oklch(0.163 0.008 58);
+  --surface-accent: oklch(0.28 0.032 40);
+
+  --text-strong: var(--color-sand-50);
+  --text-default: var(--color-sand-200);
+  --text-muted: var(--color-sand-400);
+  --text-inverted: var(--color-sand-950);
+
+  --border-subtle: oklch(0.31 0.01 60);
+  --border-strong: oklch(0.39 0.012 60);
+
+  --accent: var(--color-clay-400);
+  --accent-hover: var(--color-clay-300);
+  --accent-subtle: oklch(0.31 0.045 38);
+  --accent-text: var(--color-clay-200);
+  --on-accent: oklch(0.18 0.02 40);
+
+  --growth: var(--color-sage-400);
+  --growth-subtle: oklch(0.3 0.038 152);
+  --growth-text: var(--color-sage-200);
+
+  --danger: oklch(0.68 0.15 25);
+  --danger-subtle: oklch(0.3 0.06 25);
+  --danger-text: oklch(0.85 0.07 25);
+
+  --warning: oklch(0.75 0.11 78);
+  --warning-subtle: oklch(0.3 0.05 78);
+  --warning-text: oklch(0.88 0.07 80);
+
+  --focus-ring: var(--color-clay-400);
+
+  color-scheme: dark;
+}
+
+/* Expose the semantic tokens as Tailwind utilities (bg-surface-raised, …). */
+@theme inline {
+  --color-surface-page: var(--surface-page);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-accent: var(--surface-accent);
+
+  --color-text-strong: var(--text-strong);
+  --color-text-default: var(--text-default);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverted: var(--text-inverted);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+
+  --color-growth: var(--growth);
+  --color-growth-subtle: var(--growth-subtle);
+  --color-growth-text: var(--growth-text);
+
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-danger-text: var(--danger-text);
+
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-warning-text: var(--warning-text);
+
+  --color-focus-ring: var(--focus-ring);
+}
+
+@layer base {
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--surface-page);
+    color: var(--text-default);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--text-strong);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* One consistent, always-visible focus treatment. Removing focus rings is
+     not a design decision anyone here is allowed to make. */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Respect a stated preference for less motion — the micro-animations in this
+     product are decoration, never information. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Visible only to assistive technology. */
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  .shimmer {
+    background-image: linear-gradient(
+      90deg,
+      var(--surface-sunken) 0%,
+      var(--surface-raised) 50%,
+      var(--surface-sunken) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s var(--ease-gentle) infinite;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}

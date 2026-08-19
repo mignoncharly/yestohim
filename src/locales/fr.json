@@ -1,0 +1,995 @@
+{
+  "app": {
+    "name": "Impact Network",
+    "tagline": "Rendre l'impact visible.",
+    "description": "Un réseau de traces d'impact humain : des besoins qui trouvent de l'aide, de l'aide qui devient visible, et du bien qui se propage.",
+    "skipToContent": "Aller au contenu principal"
+  },
+  "nav": {
+    "primaryLabel": "Navigation principale",
+    "home": "Accueil",
+    "discover": "Découvrir",
+    "needs": "Besoins",
+    "people": "Personnes",
+    "communities": "Communautés",
+    "profile": "Profil"
+  },
+  "header": {
+    "actionsLabel": "Langue et apparence"
+  },
+  "create": {
+    "trigger": "Créer",
+    "title": "Que souhaites-tu faire ?",
+    "description": "Trois façons de participer. Demander de l'aide compte autant que d'en offrir.",
+    "close": "Fermer",
+    "comingSoon": "Bientôt disponible",
+    "intents": {
+      "need": {
+        "title": "J'ai besoin d'aide",
+        "description": "Décris ce dont tu as besoin. Tu décides qui peut le voir et quelle part de ton histoire est partagée."
+      },
+      "impact": {
+        "title": "J'ai aidé quelqu'un",
+        "description": "Documente ce qui a réellement changé — avec le consentement de la personne concernée."
+      },
+      "recognition": {
+        "title": "Quelqu'un m'a aidé",
+        "description": "Reconnais une personne qui a été là pour toi. Ici, la réputation est donnée par les autres."
+      }
+    },
+    "start": "Commencer",
+    "needStart": "Demander de l'aide"
+  },
+  "locale": {
+    "label": "Langue",
+    "names": {
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    }
+  },
+  "theme": {
+    "switchToDark": "Passer à l'apparence sombre",
+    "switchToLight": "Passer à l'apparence claire"
+  },
+  "common": {
+    "dismiss": "Masquer",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "retry": "Réessayer",
+    "back": "Retour à l'accueil",
+    "loading": "Chargement…"
+  },
+  "loop": {
+    "title": "Comment l'impact se propage",
+    "intro": "Six étapes. Chacune visible, chacune décidée par quelqu'un.",
+    "steps": {
+      "need": {
+        "title": "Quelqu'un a besoin d'aide",
+        "description": "Tout commence là. Un besoin est un contenu à part entière, jamais la moitié inférieure de l'histoire."
+      },
+      "help": {
+        "title": "Quelqu'un aide",
+        "description": "Une personne propose ce qu'elle a vraiment : du temps, du savoir, un trajet, une chambre libre."
+      },
+      "impact": {
+        "title": "Un impact se produit",
+        "description": "Ce qui a changé est consigné simplement — et seulement dans la mesure acceptée par les personnes concernées."
+      },
+      "recognition": {
+        "title": "Il est reconnu",
+        "description": "La personne aidée le confirme. Ici, la considération se reçoit, elle ne se proclame pas."
+      },
+      "discovery": {
+        "title": "D'autres le découvrent",
+        "description": "L'impact se trouve par lieu, par cause et par communauté. Jamais par popularité."
+      },
+      "replication": {
+        "title": "Il est reproduit",
+        "description": "Quelqu'un fait la même chose ailleurs. C'est tout l'enjeu."
+      }
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "Accueil",
+      "description": "Ce dont les personnes proches de toi ont eu besoin, et ce qui a changé parce que quelqu'un était là. Classé selon ce qui te concerne, jamais selon ce qui est populaire.",
+      "empty": {
+        "title": "Rien à afficher pour l'instant",
+        "description": "Les récits d'impact apparaîtront ici dès que des personnes commenceront à documenter ce qu'elles ont fait. Rien n'est inventé pour remplir l'espace.",
+        "action": "Documenter un impact",
+        "ask": "Demander de l'aide"
+      }
+    },
+    "discover": {
+      "title": "Découvrir",
+      "description": "Trouver l'impact par lieu, par cause et par communauté — jamais selon qui parle le plus fort."
+    },
+    "needs": {
+      "title": "Besoins",
+      "description": "Les demandes d'aide ouvertes. Demander n'est pas le côté faible de cette plateforme.",
+      "ask": "J'ai besoin d'aide",
+      "yours": "Tes demandes",
+      "open": "Demandes ouvertes",
+      "empty": {
+        "title": "Aucune demande ouverte pour le moment",
+        "description": "Quand quelqu'un demande de l'aide ici, cela apparaît en premier — avant tout ce que quelqu'un a déjà accompli."
+      }
+    },
+    "people": {
+      "title": "Personnes",
+      "description": "Celles et ceux qui aident et qui sont aidés près d'ici. Aucun nombre d'abonnés, aucun classement.",
+      "empty": {
+        "title": "Aucun profil pour l'instant",
+        "description": "Un profil montre ce qui compte pour une personne et ce que d'autres ont confirmé à son sujet — jamais un score."
+      }
+    },
+    "communities": {
+      "title": "Communautés",
+      "description": "Quartiers, associations, écoles et groupes qui organisent l'entraide.",
+      "empty": {
+        "title": "Aucune communauté pour l'instant",
+        "description": "Une communauté garde l'entraide locale et responsable — une rue, une école, un groupe de parents, une paroisse."
+      },
+      "create": "Créer une communauté"
+    },
+    "profile": {
+      "title": "Ton profil",
+      "description": "Une même personne peut avoir besoin d'aide et en donner. Les deux ont leur place ici."
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "Cette page n'existe pas",
+      "description": "Le lien est peut-être périmé, ou la page a été retirée par la personne qui l'avait créée.",
+      "action": "Retour à l'accueil"
+    },
+    "unexpected": {
+      "title": "Quelque chose s'est mal passé",
+      "description": "L'erreur a été enregistrée. Réessayer suffit généralement ; si cela persiste, le problème vient de chez nous.",
+      "action": "Réessayer"
+    }
+  },
+  "taxonomy": {
+    "visibility": {
+      "public": "Public",
+      "community": "Communauté",
+      "connections": "Relations",
+      "private": "Privé"
+    },
+    "beneficiaryDisclosure": {
+      "named": "Nommée",
+      "anonymous": "Anonyme",
+      "not_applicable": "Sans objet"
+    },
+    "beneficiaryType": {
+      "individual": "Une personne",
+      "family": "Une famille",
+      "group": "Un groupe",
+      "organization": "Une organisation",
+      "community": "Une communauté",
+      "unknown": "Non précisé"
+    },
+    "impactTrustState": {
+      "self_reported": "Déclaré par l'auteur",
+      "community_confirmed": "Confirmé par la communauté",
+      "beneficiary_confirmed": "Confirmé par la personne aidée",
+      "organization_confirmed": "Confirmé par une organisation"
+    },
+    "needStatus": {
+      "open": "Ouvert",
+      "in_progress": "Aide en cours",
+      "resolved": "Résolu",
+      "closed": "Clôturé",
+      "withdrawn": "Retiré"
+    },
+    "helpOfferStatus": {
+      "offered": "Proposée",
+      "accepted": "Acceptée",
+      "declined": "Déclinée",
+      "in_progress": "En cours",
+      "completed": "Terminée",
+      "withdrawn": "Retirée",
+      "cancelled": "Annulée"
+    },
+    "needUrgency": {
+      "flexible": "Quand cela convient",
+      "soon": "Bientôt",
+      "urgent": "Urgent"
+    },
+    "needAudience": {
+      "individual": "Pour une personne ou un foyer",
+      "community": "Pour toute une communauté"
+    },
+    "reactionType": {
+      "helped_someone": "Cela a aidé quelqu'un",
+      "inspired_me": "Cela m'a inspiré",
+      "want_to_help": "Je veux aider",
+      "replicated": "Je l'ai fait aussi"
+    },
+    "recognitionQuality": {
+      "helpfulness": "Serviabilité",
+      "reliability": "Fiabilité",
+      "kindness": "Bienveillance",
+      "knowledge": "Savoir-faire",
+      "mentoring": "Accompagnement",
+      "community_spirit": "Esprit collectif"
+    },
+    "consentState": {
+      "not_required": "Consentement non requis",
+      "pending": "En attente de consentement",
+      "granted": "Consentement donné",
+      "withdrawn": "Consentement retiré"
+    },
+    "communityType": {
+      "local": "Quartier",
+      "association": "Association",
+      "parents": "Parents",
+      "cultural": "Culture",
+      "faith": "Foi",
+      "civic": "Vie civique",
+      "school": "École",
+      "university": "Université",
+      "municipality": "Commune"
+    },
+    "communityRole": {
+      "member": "Membre",
+      "moderator": "Modération",
+      "admin": "Administration"
+    },
+    "contributionMode": {
+      "give_time": "Donner du temps",
+      "share_knowledge": "Partager un savoir",
+      "mentor": "Accompagner quelqu'un",
+      "donate_things": "Transmettre des objets",
+      "organize": "Organiser",
+      "volunteer": "Être bénévole",
+      "support_locally": "Soutenir près de chez soi"
+    },
+    "impactCategory": {
+      "education": "Éducation",
+      "community": "Communauté",
+      "environment": "Environnement",
+      "mentoring": "Accompagnement",
+      "family": "Famille",
+      "elderly": "Personnes âgées",
+      "children": "Enfance",
+      "integration": "Intégration",
+      "faith_community": "Foi & communauté",
+      "health": "Santé",
+      "knowledge": "Savoir",
+      "digital_inclusion": "Inclusion numérique",
+      "open_knowledge": "Savoir ouvert",
+      "local_life": "Vie locale"
+    }
+  },
+  "validation": {
+    "controlCharacters": "Ce texte contient des caractères qui ne sont pas autorisés.",
+    "countryCode": "Utilise un code pays à deux lettres, par exemple DE."
+  },
+  "auth": {
+    "or": "ou",
+    "errors": {
+      "email": "Cela ne ressemble pas à une adresse e-mail.",
+      "passwordRequired": "Saisis ton mot de passe.",
+      "passwordTooShort": "Un mot de passe demande au moins {min} caractères.",
+      "passwordTooLong": "Ce mot de passe est trop long.",
+      "passwordMismatch": "Les deux mots de passe ne sont pas identiques.",
+      "termsRequired": "Merci d'accepter les conditions pour continuer.",
+      "invalidRedirect": "Ce lien mène quelque part où nous ne pouvons pas te suivre.",
+      "invalidCredentials": "Cette adresse et ce mot de passe ne correspondent à aucun compte.",
+      "signUpFailed": "Le compte n'a pas pu être créé pour le moment. Merci de réessayer dans un instant.",
+      "resetFailed": "Le mot de passe n'a pas pu être changé. Merci de réessayer.",
+      "resetLinkExpired": "Ce lien a expiré. Demandes-en un nouveau et cela fonctionnera.",
+      "callbackFailed": "Ce lien de connexion n'a pas fonctionné. Merci de réessayer.",
+      "notConfigured": "Cette installation n'a pas encore de base de données, les comptes ne sont donc pas disponibles.",
+      "notAuthenticated": "Il faut être connecté pour faire cela."
+    },
+    "fields": {
+      "email": "E-mail",
+      "password": "Mot de passe",
+      "newPassword": "Nouveau mot de passe",
+      "confirmPassword": "Répéter le nouveau mot de passe",
+      "displayName": "Ton nom",
+      "displayNameHint": "Comme tu souhaites qu'on t'appelle. Ce n'est pas forcément ton nom officiel.",
+      "passwordHint": "Au moins {min} caractères. La longueur compte plus que les symboles."
+    },
+    "signIn": {
+      "title": "Se connecter",
+      "description": "Reprends là où tu en étais.",
+      "submit": "Se connecter",
+      "pending": "Connexion en cours…",
+      "forgot": "Mot de passe oublié ?",
+      "noAccount": "Pas encore de compte ?",
+      "createAccount": "En créer un"
+    },
+    "signUp": {
+      "title": "Créer un compte",
+      "description": "Tu peux proposer de l'aide, en demander, ou les deux. La plupart des gens finissent par faire les deux.",
+      "submit": "Créer le compte",
+      "pending": "Création du compte…",
+      "terms": "J'accepte les <terms>conditions d'utilisation</terms> et les <privacy>informations sur la confidentialité</privacy>.",
+      "haveAccount": "Tu as déjà un compte ?",
+      "signIn": "Se connecter",
+      "checkEmail": "Regarde ta boîte de réception. Si cette adresse est utilisable, un lien de confirmation est en route."
+    },
+    "forgotPassword": {
+      "title": "Réinitialiser le mot de passe",
+      "description": "Nous t'envoyons un lien pour en choisir un nouveau.",
+      "submit": "Envoyer le lien",
+      "pending": "Envoi…",
+      "back": "Retour à la connexion",
+      "checkEmail": "Si un compte existe pour cette adresse, un lien est en route."
+    },
+    "resetPassword": {
+      "title": "Choisir un nouveau mot de passe",
+      "description": "Cela remplace ton ancien mot de passe partout.",
+      "submit": "Enregistrer le nouveau mot de passe",
+      "pending": "Enregistrement…",
+      "back": "Retour à la connexion"
+    },
+    "signOut": {
+      "label": "Se déconnecter",
+      "pending": "Déconnexion…"
+    },
+    "google": {
+      "label": "Continuer avec Google",
+      "pending": "Ouverture de Google…"
+    },
+    "account": {
+      "openProfile": "Ouvrir ton profil",
+      "you": "Toi"
+    },
+    "deactivated": {
+      "title": "Ce compte n'est pas actif",
+      "description": "Ton compte est fermé pour l'instant.",
+      "deactivatedBody": "Ce compte a été désactivé et ne peut plus servir à se connecter.",
+      "suspendedBody": "Ce compte est suspendu pendant qu'une vérification est en cours.",
+      "contact": "Si c'est une erreur, écris-nous : une personne te lira."
+    }
+  },
+  "onboarding": {
+    "title": "Bienvenue",
+    "description": "Quatre questions courtes, pour que le produit sache à qui il parle.",
+    "progressLabel": "Progression de la configuration",
+    "stepCounter": "Étape {current} sur {total}",
+    "selectedCount": "{selected} sur {max} sélectionnés",
+    "maxReached": "C'est le maximum",
+    "interests": {
+      "title": "Qu'est-ce qui compte pour toi ?",
+      "intro": "Pas ce que tu fais pour gagner ta vie. Ce pour quoi tu traverserais la rue.",
+      "legend": "Domaines qui te tiennent à cœur",
+      "description": "Choisis-en autant ou aussi peu que tu veux. Tu peux changer à tout moment.",
+      "next": "Continuer",
+      "pending": "Enregistrement…"
+    },
+    "contribute": {
+      "title": "Comment aimerais-tu contribuer ?",
+      "intro": "Avec ce que tu as vraiment. Une demi-heure compte.",
+      "legend": "Façons dont tu pourrais aider",
+      "description": "C'est un point de départ, pas un engagement.",
+      "next": "Continuer",
+      "pending": "Enregistrement…"
+    },
+    "help": {
+      "title": "De quelle aide aurais-tu besoin ?",
+      "intro": "Ici, chacun se trouve des deux côtés à un moment ou à un autre. Répondre à cette question est aussi normal que la précédente, et tout aussi utile.",
+      "legend": "Domaines où de l'aide changerait quelque chose",
+      "description": "Seules les personnes qui peuvent voir ton profil le verront. Laisse vide si tu préfères ne rien dire.",
+      "next": "Continuer",
+      "pending": "Enregistrement…"
+    },
+    "about": {
+      "title": "Un peu à propos de toi",
+      "intro": "Juste assez pour que quelqu'un qui lit ton profil sache à qui il a affaire.",
+      "finish": "Terminer",
+      "pending": "Finalisation…"
+    }
+  },
+  "profile": {
+    "anonymousName": "Quelqu'un",
+    "missionEmptyOwn": "Écris une phrase sur ce que tu cherches à faire. Elle apparaît tout en haut de ton profil.",
+    "notFound": {
+      "title": "Aucun profil ici",
+      "description": "Ce profil n'existe pas, ou la personne a choisi de ne pas être visible."
+    },
+    "errors": {
+      "saveFailed": "Cela n'a pas pu être enregistré. Merci de réessayer.",
+      "tooManySelected": "Cela dépasse le maximum pour cette question.",
+      "countryCode": "Utilise un code pays à deux lettres, par exemple DE.",
+      "languageCode": "Utilise un code langue à deux lettres, par exemple de."
+    },
+    "fields": {
+      "displayName": "Nom",
+      "mission": "Ta phrase",
+      "missionHint": "Ce que tu cherches à faire, en une ligne. Pas un intitulé de poste.",
+      "optional": "Facultatif",
+      "city": "Ville",
+      "region": "Région",
+      "countryCode": "Pays",
+      "countryCodeHint": "Deux lettres, par exemple DE.",
+      "locationHint": "Le lieu est facultatif et jamais plus précis qu'une ville. Il n'existe aucun champ pour une adresse postale, et il n'y en aura jamais.",
+      "languages": "Langues dans lesquelles tu peux aider",
+      "languagesHint": "Pour que quelqu'un ayant besoin d'aide dans sa propre langue puisse te trouver.",
+      "visibility": "Qui peut voir ton profil",
+      "discoverable": "Laisser les gens me trouver",
+      "discoverableHint": "Désactive pour rester joignable par ceux qui te connaissent déjà, sans apparaître dans la découverte.",
+      "preferredLocale": "Ta langue",
+      "preferredLocaleHint": "Pour les e-mails et comme choix par défaut à la connexion."
+    },
+    "sections": {
+      "cares": "Tient à cœur",
+      "caresEmpty": "Rien de partagé pour le moment.",
+      "caresEmptyOwn": "Tu n'as pas encore choisi de domaines.",
+      "couldUseHelp": "Aurait besoin d'aide pour",
+      "couldUseHelpHint": "Demander fait normalement partie du fait d'être ici.",
+      "helpEmpty": "Rien de partagé pour le moment.",
+      "helpEmptyOwn": "Tu n'as encore rien indiqué. Rien ne t'y oblige.",
+      "contributes": "Façons de contribuer",
+      "contributesEmpty": "Rien de partagé pour le moment.",
+      "contributesEmptyOwn": "Tu n'as encore rien choisi.",
+      "stories": "Récits d'impact",
+      "storiesPending": "Des actions documentées et ce qui a changé grâce à elles. L'écriture arrive à la prochaine phase.",
+      "recognitions": "Reconnu par",
+      "recognitionsPending": "Ce que d'autres ont confirmé au sujet de cette personne. Ici, la considération se reçoit, elle ne se proclame pas.",
+      "communities": "Communautés",
+      "communitiesPending": "Les quartiers et les groupes dont cette personne fait partie.",
+      "ripple": "Ondes d'impact",
+      "ripplePending": "Qui a porté cela plus loin, et jusqu'où. Rien ici n'est un score.",
+      "storiesEmptyOwn": "Tu n'as encore rien documenté. Un récit peut rester privé.",
+      "recognitionsEmptyOwn": "Rien pour l'instant. La reconnaissance est donnée par d'autres, tu ne peux donc pas l'ajouter toi-même ici."
+    },
+    "edit": {
+      "title": "Modifier ton profil",
+      "description": "Tout ici t'appartient et peut être changé, y compris qui peut le voir.",
+      "submit": "Enregistrer les modifications",
+      "pending": "Enregistrement…",
+      "saved": "Ton profil a été enregistré.",
+      "avatarSaved": "Ta photo a été mise à jour.",
+      "aboutYou": "À propos de toi",
+      "whereYouAre": "Où tu es",
+      "whatYouCareAbout": "Ce qui compte pour toi",
+      "whoCanSeeYou": "Qui peut te voir",
+      "privacyHint": "Ces deux réglages répondent à des questions différentes : l'un dit qui peut lire ton profil, l'autre si tu apparais quand on cherche."
+    },
+    "avatar": {
+      "title": "Ta photo",
+      "current": "Ta photo actuelle",
+      "choose": "Choisir une nouvelle photo",
+      "constraints": "JPEG, PNG, WebP ou AVIF, jusqu'à {size} Mo.",
+      "submit": "Envoyer",
+      "pending": "Envoi…"
+    }
+  },
+  "upload": {
+    "errors": {
+      "missingFile": "Choisis d'abord un fichier.",
+      "emptyFile": "Ce fichier est vide.",
+      "mimeNotAllowed": "Ce type de fichier n'est pas accepté.",
+      "tooLarge": "Ce fichier est trop volumineux.",
+      "notAuthenticated": "Il faut être connecté pour envoyer un fichier.",
+      "storageRejected": "L'envoi a été refusé. Merci de réessayer."
+    }
+  },
+  "legal": {
+    "draftNotice": "Ce document est encore en cours de rédaction.",
+    "draftBody": "Le texte complet est préparé avec un conseil juridique avant le lancement. Ce qui suit est ce qui est réellement vrai du produit aujourd'hui, pour que personne n'ait à accepter quelque chose qui n'est pas écrit.",
+    "contact": "Toute question à ce sujet peut nous être envoyée : une personne y répondra.",
+    "terms": {
+      "title": "Conditions d'utilisation",
+      "description": "À quoi sert cette plateforme, et ce qui est attendu de celles et ceux qui l'utilisent.",
+      "todayTitle": "Ce qui s'applique aujourd'hui",
+      "points": {
+        "purpose": "Cette plateforme documente l'aide que les gens donnent et reçoivent. Ce n'est pas un lieu de publicité, de campagne ou de vente.",
+        "conduct": "Traite les personnes ici comme tu les traiterais dans ta propre rue. Le harcèlement, les escroqueries et le fait de profiter de la difficulté de quelqu'un mettent fin à un compte.",
+        "content": "Ce que tu écris reste à toi. Tu ne nous donnes que ce qui est nécessaire pour le montrer aux personnes que tu as choisies.",
+        "termination": "Tu peux fermer ton compte à tout moment, et nous supprimerons ce qui t'appartient."
+      }
+    },
+    "privacy": {
+      "title": "Confidentialité",
+      "description": "Ce qui est collecté, pourquoi, et ce que tu peux y faire.",
+      "todayTitle": "Ce qui s'applique aujourd'hui",
+      "points": {
+        "collected": "Une adresse e-mail, un nom que tu as choisi, et ce que tu décides d'ajouter à ton profil. Rien d'autre n'est collecté à ton sujet.",
+        "location": "Le lieu est facultatif et jamais plus précis qu'une ville. Il n'existe nulle part dans ce produit de champ pour une adresse postale.",
+        "visibility": "Chaque contenu porte un réglage de visibilité appliqué par la base de données, et pas seulement par l'interface.",
+        "retention": "Tes contenus restent jusqu'à ce que tu les retires ou que tu fermes ton compte.",
+        "rights": "Tu peux exporter, corriger ou supprimer ce qui t'appartient. C'est parce que cela devait être possible dès le départ que le modèle de données est ce qu'il est."
+      }
+    }
+  },
+  "impact": {
+    "unknownAuthor": "Quelqu'un",
+    "someone": "Quelqu'un",
+    "anonymousLocked": "Tant que ceci est activé, aucun nom ni aucune description de la personne ne peut être rattaché au récit.",
+    "consentPending": "en attente de son accord pour être nommée",
+    "peopleReached": "{count, plural, one {# personne} other {# personnes}}",
+    "shareDescription": "Un récit d'impact sur Impact Network.",
+    "status": {
+      "draft": "Brouillon",
+      "published": "Publié",
+      "archived": "Archivé",
+      "removed": "Retiré"
+    },
+    "sections": {
+      "whatHappened": "Que s'est-il passé ?",
+      "whatHappenedHint": "Écris-le comme tu le raconterais à un ami. Simple vaut mieux qu'impressionnant.",
+      "whoBenefited": "Qui en a bénéficié ?",
+      "whoBenefitedHint": "Tu peux dire de quelle aide il s'agissait sans dire qui l'a reçue.",
+      "details": "Détails",
+      "whoCanSee": "Qui peut voir ceci",
+      "whoCanSeeHint": "C'est la base de données qui l'applique, pas seulement l'affichage.",
+      "confirmation": "Confirmation",
+      "confirmationHint": "Tu ne peux pas confirmer ton propre récit. Seule la personne que tu as aidée, ou la modération de la communauté concernée, le peut.",
+      "participants": "Qui d'autre a participé"
+    },
+    "visibilityExplainer": {
+      "public": "Tout le monde peut lire ceci, même sans être connecté.",
+      "community": "Seuls les membres de la communauté choisie peuvent lire ceci.",
+      "connections": "Prévu pour le jour où les relations existeront. En attendant, cela se comporte comme privé.",
+      "private": "Toi seul peux lire ceci."
+    },
+    "fields": {
+      "title": "Un titre court",
+      "story": "Ce qui s'est passé",
+      "storyHint": "Quelle était la situation, ce que tu as fait, et ce qui a changé.",
+      "optional": "Facultatif",
+      "beneficiaryType": "À qui cela a-t-il servi ?",
+      "anonymous": "Garder la personne anonyme",
+      "anonymousHint": "Activé par défaut. Nommer quelqu'un doit être une décision, pas son absence.",
+      "beneficiaryLabel": "Comment la décrirais-tu ?",
+      "beneficiaryLabelHint": "Quelque chose qui ne l'identifie pas, comme « une famille récemment arrivée ».",
+      "beneficiaryProfileId": "Son identifiant de profil",
+      "beneficiaryProfileIdHint": "Si elle est sur la plateforme. On lui demandera avant que son nom apparaisse où que ce soit.",
+      "peopleCount": "Combien de personnes ?",
+      "peopleCountHint": "Un ordre de grandeur suffit.",
+      "category": "Domaine d'impact",
+      "secondaryCategory": "Second domaine",
+      "noCategory": "Non précisé",
+      "happenedOn": "Quand cela s'est-il passé ?",
+      "city": "Ville",
+      "region": "Région",
+      "countryCode": "Pays",
+      "visibility": "Visibilité",
+      "communityId": "Identifiant de la communauté",
+      "communityIdHint": "Nécessaire quand un récit est partagé avec une seule communauté.",
+      "confirmationRequested": "J'aimerais que quelqu'un confirme ceci",
+      "confirmationRequestedHint": "Montré à la personne que tu as aidée pour qu'elle sache que cela te ferait plaisir. Cela ne change jamais l'état tout seul."
+    },
+    "form": {
+      "create": "Enregistrer comme brouillon",
+      "save": "Enregistrer les modifications",
+      "pending": "Enregistrement…"
+    },
+    "create": {
+      "title": "Documenter un impact",
+      "description": "Ce que tu as fait, ce qui a changé, et qui décide de qui le voit."
+    },
+    "edit": {
+      "title": "Modifier ce récit",
+      "description": "Les modifications sont enregistrées immédiatement. La publication est une étape distincte.",
+      "saved": "Ton récit a été enregistré."
+    },
+    "publish": {
+      "draftTitle": "Ceci est encore un brouillon",
+      "draftBody": "Toi seul le vois. La publication le rend visible à qui la visibilité l'autorise.",
+      "publishedTitle": "Ce récit est publié",
+      "publishedBody": "Il est visible par qui la visibilité l'autorise. Tu peux le repasser en brouillon à tout moment.",
+      "publish": "Publier",
+      "unpublish": "Repasser en brouillon",
+      "pending": "En cours…"
+    },
+    "delete": {
+      "title": "Supprimer ce récit",
+      "description": "Il cesse d'être visible pour tout le monde, y compris toi. Les confirmations et reconnaissances qui y sont liées disparaissent avec lui.",
+      "submit": "Supprimer",
+      "pending": "Suppression…"
+    },
+    "media": {
+      "title": "Photographies",
+      "privacyNote": "Les photos sont stockées de façon privée et montrées uniquement aux personnes qui peuvent déjà lire ce récit. Elles n'apparaissent jamais dans les aperçus de lien.",
+      "choose": "Choisir une photo",
+      "constraints": "JPEG, PNG, WebP ou AVIF, jusqu'à {size} Mo.",
+      "altText": "Décris la photo",
+      "altTextHint": "Pour celles et ceux qui ne peuvent pas la voir. Une phrase suffit.",
+      "noAltText": "Aucune description",
+      "submit": "Ajouter la photo",
+      "pending": "Envoi…",
+      "remove": "Retirer",
+      "removing": "Retrait…",
+      "added": "Photo ajoutée.",
+      "limitReached": "Tu as atteint le maximum de {max} photos."
+    },
+    "confirmation": {
+      "title": "Confirmation",
+      "explainer": "Tu es nommé dans ce récit, ou tu modères la communauté concernée. Confirmer signifie que cela s'est passé comme décrit.",
+      "authorExplainer": "C'est déclaré par toi, et c'est très bien ainsi. Seules la personne que tu as aidée ou la modération de la communauté peuvent changer cela.",
+      "authorRequested": "Tu as demandé une confirmation. La personne que tu as aidée le verra en lisant ce récit.",
+      "revokeExplainer": "Tu peux revenir dessus à tout moment ; le récit redevient alors déclaré par son auteur.",
+      "asBeneficiary": "Confirmer — cela m'est arrivé",
+      "asCommunity": "Confirmer au nom de la communauté",
+      "revoke": "Retirer ma confirmation",
+      "pending": "En cours…"
+    },
+    "recogniseCta": {
+      "title": "Y as-tu participé ?",
+      "description": "Si cette personne t'a aidé, tu peux le dire avec tes propres mots.",
+      "action": "Écrire une reconnaissance"
+    },
+    "mine": {
+      "title": "Tes récits d'impact",
+      "description": "Tout ce que tu as documenté, brouillons compris.",
+      "write": "Documenter un impact",
+      "empty": {
+        "title": "Rien de documenté pour l'instant",
+        "description": "Un récit d'impact garde trace de ce que tu as fait et de ce qui a changé grâce à cela. Il peut rester privé."
+      },
+      "signedOut": {
+        "title": "Connecte-toi pour voir tes récits",
+        "description": "Les récits d'impact appartiennent à la personne qui les a écrits.",
+        "action": "Se connecter"
+      }
+    },
+    "errors": {
+      "saveFailed": "Cela n'a pas pu être enregistré. Merci de réessayer.",
+      "date": "Utilise une date au format AAAA-MM-JJ.",
+      "dateInFuture": "Un récit garde trace de ce qui s'est déjà passé.",
+      "anonymousCannotBeNamed": "Une personne anonyme ne peut pas être en même temps nommée ou décrite.",
+      "communityRequired": "Choisis la communauté avec laquelle ce récit est partagé.",
+      "duplicateCategory": "Choisis deux domaines d'impact différents.",
+      "participantNeedsSubject": "Donne un nom ou une description pour cette personne.",
+      "consentNotYours": "Le consentement appartient à la personne nommée, pas à toi."
+    }
+  },
+  "recognition": {
+    "pageTitle": "Écrire une reconnaissance",
+    "pageDescription": "Dis avec tes mots ce que quelqu'un a fait pour toi.",
+    "title": "Reconnaître {name}",
+    "thisPerson": "cette personne",
+    "listTitle": "Reconnu par",
+    "someone": "Quelqu'un",
+    "consentNote": "Rien de ce que tu écris ici n'est visible par d'autres tant que la personne nommée n'a pas accepté.",
+    "submit": "Envoyer la reconnaissance",
+    "pending": "Envoi…",
+    "created": "Envoyé. Cela deviendra visible dès que la personne aura accepté.",
+    "fields": {
+      "message": "Qu'a fait cette personne ?",
+      "messageHint": "Une chose précise vaut mieux qu'un compliment général.",
+      "messagePlaceholder": "Karl m'a aidée à comprendre la procédure d'inscription scolaire en Allemagne.",
+      "qualities": "Qu'est-ce qui la caractérisait ?",
+      "qualitiesHint": "Facultatif. Ce sont des repères sur ce qui s'est passé — il n'y a pas de note ici, et il n'y en aura jamais.",
+      "visibility": "Qui peut voir ceci"
+    },
+    "errors": {
+      "saveFailed": "Cela n'a pas pu être envoyé. Merci de réessayer.",
+      "tooManyQualities": "Cela dépasse le maximum.",
+      "noSelfRecognition": "Une reconnaissance est ce qu'une autre personne écrit à ton sujet."
+    }
+  },
+  "consent": {
+    "title": "En attente de ta réponse",
+    "description": "D'autres personnes ont écrit des choses qui te nomment. Rien n'est visible par qui que ce soit tant que tu n'as pas décidé.",
+    "recognitionFrom": "{name} a écrit une reconnaissance à ton sujet",
+    "namedAsBeneficiary": "Tu as été nommé comme la personne aidée dans un récit",
+    "beneficiaryExplainer": "Si tu préfères ne pas être nommé, le récit demeure et ne dit simplement pas de qui il s'agissait.",
+    "someone": "Quelqu'un",
+    "accept": "Accepter",
+    "decline": "Non merci",
+    "allowMyName": "Afficher mon nom",
+    "keepMeAnonymous": "Rester anonyme",
+    "pending": "Enregistrement…"
+  },
+  "need": {
+    "someone": "Quelqu'un",
+    "remote": "À distance",
+    "askedAnonymously": "Demandé anonymement",
+    "shareDescription": "Une demande d'aide sur Impact Network.",
+    "urgency": {
+      "flexible": "Quand cela convient",
+      "soon": "Bientôt",
+      "urgent": "Urgent"
+    },
+    "sections": {
+      "what": "De quoi as-tu besoin ?",
+      "whatHint": "Simple et précis obtient des réponses. Tu n'as pas à expliquer pourquoi.",
+      "where": "Où, et dans quelle langue",
+      "whereHint": "Pour que quelqu'un près de chez toi, ou qui parle ta langue, puisse la trouver.",
+      "who": "Qui peut voir ceci",
+      "whoHint": "Deux questions distinctes : jusqu'où va la demande, et si ton nom l'accompagne."
+    },
+    "visibilityExplainer": {
+      "public": "Tout le monde peut lire cette demande, même sans être connecté.",
+      "community": "Seuls les membres de la communauté choisie peuvent lire ceci.",
+      "connections": "Prévu pour le jour où les relations existeront. En attendant, cela se comporte comme privé.",
+      "private": "Toi seul vois ceci. Personne ne pourra proposer son aide."
+    },
+    "fields": {
+      "title": "Pour quoi as-tu besoin d'aide ?",
+      "titlePlaceholder": "Aide pour comprendre les formulaires d'inscription à la crèche",
+      "description": "Dis-nous en un peu plus",
+      "descriptionHint": "Ce que tu as déjà essayé, ce qui aiderait vraiment, et pour quand.",
+      "optional": "Facultatif",
+      "category": "Domaine",
+      "noCategory": "Non précisé",
+      "urgency": "Dans quel délai ?",
+      "audience": "Pour qui est-ce ?",
+      "remote": "Cela peut se faire à distance",
+      "remoteHint": "Active ceci si personne n'a besoin d'être au même endroit que toi.",
+      "city": "Ville",
+      "region": "Région",
+      "countryCode": "Pays",
+      "languages": "Langues dans lesquelles on peut t'aider",
+      "languagesHint": "Être aidé dans sa propre langue fait souvent la différence entre une aide qui fonctionne et une qui ne fonctionne pas.",
+      "visibility": "Visibilité",
+      "communityId": "Identifiant de la communauté",
+      "communityIdHint": "Nécessaire quand une demande ne va qu'à une seule communauté.",
+      "anonymous": "Demander sans mon nom",
+      "anonymousHint": "Ta demande reste visible, toi non. Les personnes qui aident voient que quelqu'un a demandé, pas qui — y compris dans la conversation."
+    },
+    "form": {
+      "create": "Publier cette demande",
+      "save": "Enregistrer les modifications",
+      "pending": "Enregistrement…"
+    },
+    "create": {
+      "title": "Demander de l'aide",
+      "description": "Demander fait normalement partie du fait d'être ici. Ce n'est pas le côté faible de cette plateforme."
+    },
+    "edit": {
+      "title": "Modifier ta demande",
+      "description": "Change ce que tu veux, y compris qui peut la voir.",
+      "saved": "Ta demande a été enregistrée."
+    },
+    "offer": {
+      "title": "Peux-tu aider ?",
+      "description": "Proposer ne t'engage à rien. La personne qui demande décide si elle accepte, et tu peux te retirer à tout moment.",
+      "message": "Dis quelque chose, si tu veux",
+      "messageHint": "Ce que tu pourrais faire, ou quand tu es disponible.",
+      "messagePlaceholder": "Je suis passée par là l'an dernier et j'ai encore mes notes.",
+      "optional": "Facultatif",
+      "submit": "Je peux aider",
+      "pending": "Envoi…",
+      "sent": "Ta proposition est partie. La réponse apparaîtra ici.",
+      "received": "Propositions d'aide",
+      "yours": "Ta proposition",
+      "yourOffer": "Ta proposition",
+      "someone": "Quelqu'un",
+      "actions": {
+        "accepted": "Accepter cette proposition",
+        "declined": "Décliner",
+        "in_progress": "Marquer comme en cours",
+        "completed": "Marquer comme terminé",
+        "withdrawn": "Retirer ma proposition",
+        "cancelled": "Annuler cet arrangement"
+      }
+    },
+    "conversation": {
+      "title": "Conversation",
+      "scopeNote": "Juste vous deux. Les autres personnes ayant proposé leur aide ne voient pas ceci.",
+      "empty": "Rien ici pour l'instant. Dis bonjour.",
+      "write": "Ton message",
+      "placeholder": "Par quel formulaire dois-je commencer ?",
+      "send": "Envoyer",
+      "sending": "Envoi…",
+      "retract": "Retirer"
+    },
+    "resolve": {
+      "title": "Est-ce que cela a été réglé ?",
+      "description": "Boucler la boucle, c'est nommer le récit d'impact qui en est sorti — ce récit est précisément la preuve que cette plateforme existe pour rassembler.",
+      "chooseStory": "Quel récit en est sorti ?",
+      "noStoryYet": "Il n'y a pas encore de récit publié de ta part ou de celle de tes aidants.",
+      "writeStory": "Écrire le récit",
+      "submit": "Marquer comme résolu",
+      "pending": "Enregistrement…",
+      "done": "Résolu. Merci d'avoir bouclé la boucle.",
+      "closeWithout": "Clôturer sans récit",
+      "resolvedTitle": "Cela a été résolu",
+      "resolvedBody": "Le récit qui en est sorti est lié ci-dessous.",
+      "readStory": "Lire le récit"
+    },
+    "message": {
+      "sent": "Envoyé."
+    },
+    "errors": {
+      "saveFailed": "Cela n'a pas pu être enregistré. Merci de réessayer.",
+      "offerFailed": "Cette proposition n'a pas pu être faite. La demande est peut-être close, ou tu as déjà proposé.",
+      "resolveFailed": "Impossible de résoudre. Le récit doit venir de toi ou de quelqu'un qui a aidé.",
+      "messageFailed": "Ce message n'a pas pu être envoyé. Merci de réessayer.",
+      "communityRequired": "Choisis la communauté à laquelle va cette demande.",
+      "locationOrRemote": "Indique une ville, ou marque la demande comme réalisable à distance.",
+      "tooManyLanguages": "Cela dépasse le maximum."
+    }
+  },
+  "feed": {
+    "someone": "Quelqu'un",
+    "urgent": "Urgent",
+    "askedAnonymously": "Demandé anonymement",
+    "events": {
+      "impact_created": "a documenté un impact",
+      "need_created": "a demandé de l'aide",
+      "need_resolved": "une demande a trouvé réponse",
+      "recognition_created": "a reconnu quelqu'un",
+      "impact_replicated": "cela s'est propagé"
+    }
+  },
+  "reactions": {
+    "groupLabel": "Dis ce que cela a produit",
+    "signInToReact": "Connecte-toi pour répondre"
+  },
+  "discover": {
+    "title": "Découvrir",
+    "description": "Des demandes près de chez toi, des personnes qui y répondent, et des idées à reprendre. Rien ici n'est classé par attention.",
+    "someone": "Quelqu'un",
+    "nothingHere": "Rien ici pour l'instant.",
+    "needsNear": "Demandes près de {place}",
+    "needsNearNoPlace": "Demandes auxquelles tu pourrais répondre",
+    "needsNearHint": "Rapprochées par ville et région uniquement — le produit ne stocke rien de plus précis, il n'affichera donc jamais de distance.",
+    "setLocationHint": "Ajoute une ville à ton profil et les demandes proches apparaîtront ici.",
+    "peopleCreatingImpact": "Des personnes qui créent de l'impact",
+    "peopleHint": "Classées selon qui a documenté quelque chose le plus récemment. Pas selon la quantité — un compte serait un classement.",
+    "worthReplicating": "Des idées à reprendre",
+    "worthReplicatingHint": "Des demandes qui ont trouvé réponse, avec le récit de ce qui a réellement changé.",
+    "spreadingNow": "De l'impact qui se propage",
+    "spreadingNowHint": "Des choses que quelqu'un a refaites ailleurs. C'est la forme d'impact que cette plateforme souhaite le plus.",
+    "communitiesNear": "Communautés près de chez toi",
+    "communitiesPending": "Quartiers, associations et groupes qui organisent l'entraide. Les communautés arrivent à la prochaine phase.",
+    "invisibleHeroes": "Héros invisibles",
+    "invisibleHeroesPending": "Des personnes dont le travail n'a encore été écrit nulle part, proposées par quelqu'un qui l'a remarqué. Arrive avec les communautés à la prochaine phase."
+  },
+  "community": {
+    "someone": "Quelqu'un",
+    "shareDescription": "Une communauté sur Impact Network.",
+    "join": "Rejoindre",
+    "requestToJoin": "Demander à rejoindre",
+    "leave": "Quitter",
+    "pendingApproval": "En attente de validation",
+    "inviteOnly": "Sur invitation seulement",
+    "approve": "Valider",
+    "decline": "Refuser",
+    "working": "En cours…",
+    "roles": {
+      "member": "Membre",
+      "moderator": "Modération",
+      "admin": "Administration"
+    },
+    "joinPolicy": {
+      "open": "Tout le monde peut rejoindre",
+      "request": "On demande, la modération valide",
+      "invite": "Sur invitation seulement"
+    },
+    "sections": {
+      "needs": "Demandes ouvertes",
+      "needsEmpty": "Personne n'a encore demandé quoi que ce soit ici.",
+      "stories": "Récits d'impact",
+      "storiesEmpty": "Rien de documenté pour l'instant.",
+      "members": "Membres",
+      "membersHidden": "La liste des membres est visible par les membres.",
+      "requests": "En attente de rejoindre",
+      "initiatives": "Initiatives",
+      "initiativesPending": "Des efforts menés ensemble dans la durée, plutôt que des actions ponctuelles. Arrive dans une phase ultérieure.",
+      "activities": "Activités à venir",
+      "activitiesPending": "Des dates auxquelles on peut simplement venir. Arrive dans une phase ultérieure."
+    },
+    "impact": {
+      "title": "Ce que cette communauté a fait",
+      "actions": "Actions",
+      "peopleReached": "Personnes touchées",
+      "needsResolved": "Demandes résolues",
+      "replicated": "Idées reprises ailleurs",
+      "storiesNote": "Derrière chaque chiffre il y a des récits. Lis-les ci-dessous — les chiffres sont une porte d'entrée, pas un classement.",
+      "nothingYet": "Rien de documenté pour l'instant. Une communauté nouvelle n'est en retard sur rien."
+    },
+    "fields": {
+      "name": "Nom",
+      "namePlaceholder": "Parents à Herzberg",
+      "slug": "Adresse web",
+      "slugHint": "Laissée vide, elle est créée à partir du nom.",
+      "slugPlaceholder": "parents-a-herzberg",
+      "description": "À quoi sert cette communauté ?",
+      "descriptionHint": "Pour qui elle est et ce qu'on y fait.",
+      "optional": "Facultatif",
+      "type": "Type de communauté",
+      "city": "Ville",
+      "region": "Région",
+      "countryCode": "Pays",
+      "visibility": "Qui peut voir cette communauté",
+      "joinPolicy": "Comment on la rejoint",
+      "joinPolicyHint": "Cela peut être changé plus tard."
+    },
+    "create": {
+      "title": "Créer une communauté",
+      "description": "Une rue, une école, un groupe de parents, une paroisse — partout où les gens s'entraident déjà.",
+      "about": "À propos",
+      "where": "Où",
+      "access": "Visibilité et adhésion",
+      "submit": "Créer la communauté",
+      "pending": "Création…",
+      "visibilityExplainer": {
+        "public": "Tout le monde peut trouver et lire cette communauté.",
+        "community": "Seuls les membres la voient. Elle n'apparaît dans aucune liste pour les autres.",
+        "connections": "Prévu pour le jour où les relations existeront. En attendant, cela se comporte comme « membres seulement ».",
+        "private": "Seuls les membres la voient."
+      }
+    },
+    "nominate": {
+      "title": "Quelqu'un mérite d'être reconnu",
+      "description": "Pour une personne qui a fait quelque chose qui mérite d'être écrit et qui n'est pas là pour l'écrire elle-même.",
+      "formTitle": "À qui penses-tu ?",
+      "consentNotice": "Rien de ce que tu écris ici ne devient visible pour qui que ce soit — ni pour sa communauté, sur aucune page — tant que cette personne n'a pas rejoint la plateforme et accepté. Si elle ne le fait jamais, cela reste entre toi et nous, et est supprimé au bout de quatre-vingt-dix jours.",
+      "fields": {
+        "name": "Son nom",
+        "nameHint": "Comme tu la présenterais.",
+        "email": "Son adresse e-mail",
+        "emailHint": "Sert uniquement à la prévenir. Jamais montrée à personne d'autre.",
+        "message": "Qu'a-t-elle fait ?",
+        "messageHint": "Une chose précise porte plus loin qu'un compliment général.",
+        "messagePlaceholder": "Elle tient le petit-déjeuner du samedi depuis onze ans et personne ne l'a jamais écrit.",
+        "qualities": "Qu'est-ce qui la caractérise ?",
+        "qualitiesHint": "Facultatif. Il n'y a pas de note ici, et il n'y en aura jamais."
+      },
+      "submit": "Envoyer l'invitation",
+      "pending": "Envoi…",
+      "sent": "Envoyé. Elle apprendra que quelqu'un a reconnu quelque chose qu'elle a fait.",
+      "afterSending": "Tu peux retirer ceci à tout moment tant qu'elle ne l'a pas accepté."
+    },
+    "claim": {
+      "title": "Quelqu'un a reconnu quelque chose que tu as fait",
+      "body": "Une reconnaissance a été écrite à ton sujet avant que tu aies un compte ici. L'accepter ne fait que te la montrer — elle reste invisible pour tous les autres jusqu'à ce que tu donnes ton accord.",
+      "action": "Montre-moi",
+      "pending": "Recherche…"
+    },
+    "errors": {
+      "saveFailed": "Cela n'a pas pu être enregistré. Merci de réessayer.",
+      "slug": "Utilise des minuscules, des chiffres et des tirets.",
+      "slugTaken": "Cette adresse web est déjà utilisée.",
+      "nominateFailed": "Cela n'a pas pu être envoyé. Merci de réessayer.",
+      "noSelfNomination": "Une reconnaissance est ce qu'une autre personne écrit à ton sujet.",
+      "alreadyNominated": "Tu as déjà écrit une reconnaissance pour cette adresse."
+    }
+  },
+  "ripple": {
+    "title": "Ce qui en est sorti",
+    "intro": "Une action, et ce qui s'est passé autour. Ce sont quatre faits distincts, gardés séparés à dessein — il n'y a pas de total.",
+    "nothingYet": "Rien pour l'instant. La plupart des actions aident les personnes devant soi et s'arrêtent là, et c'est une chose complète.",
+    "origin": "l'action d'origine",
+    "steps": {
+      "direct": "{count, plural, one {personne aidée directement} other {personnes aidées directement}}",
+      "inspired": "{count, plural, one {personne que cela a touchée} other {personnes que cela a touchées}}",
+      "replicated": "{count, plural, one {initiative qui en est née} other {initiatives qui en sont nées}}",
+      "indirect": "{count, plural, one {personne touchée en plus} other {personnes touchées en plus}}"
+    },
+    "visibilityNote": "Compté à partir de ce que tu peux voir. Quelqu'un d'autre verra peut-être un autre nombre : un récit partagé en privé n'est pas compté pour qui ne l'a pas reçu.",
+    "chain": {
+      "title": "D'où cela vient, et ce qui en est sorti",
+      "intro": "Chaque entrée est une action réelle que quelqu'un a documentée — pas une mention, pas un partage.",
+      "thisOne": "Celui-ci",
+      "someone": "Quelqu'un"
+    },
+    "replicate": {
+      "title": "Pourrais-tu le faire aussi ?",
+      "description": "La reproduction est la chose la plus forte qui puisse arriver ici. Si cela pouvait marcher chez toi, dis-le — tu pourras revenir lier ce que tu as fait.",
+      "note": "Ce que tu veux ajouter",
+      "noteHint": "À quoi tu penses, ou ce que tu changerais.",
+      "notePlaceholder": "On pourrait faire cela au centre social de Hambourg.",
+      "optional": "Facultatif",
+      "submit": "Je veux le faire aussi",
+      "pending": "Enregistrement…",
+      "intentTitle": "Tu as dit que tu le ferais aussi",
+      "intentBody": "Quand ce sera fait, écris le récit et lie-le ici. C'est cela qui le rattache à la chaîne — une intention seule n'est pas encore un impact.",
+      "chooseStory": "Lequel de tes récits en est sorti ?",
+      "noStoryYet": "Tu n'as pas encore publié de récit. Écris-en un et il apparaîtra ici.",
+      "link": "Lier mon récit",
+      "withdrawIntent": "Finalement non",
+      "doneTitle": "Tu as porté cela plus loin",
+      "doneBody": "Ton récit fait maintenant partie de cette chaîne.",
+      "withdraw": "Délier mon récit"
+    },
+    "declared": "Noté. Reviens lier ton récit une fois que tu l'auras écrit.",
+    "linked": "Lié. Ton récit fait partie de la chaîne.",
+    "errors": {
+      "declareFailed": "Cela n'a pas pu être enregistré. Tu l'as peut-être déjà déclaré.",
+      "linkFailed": "Ce récit n'a pas pu être lié. Il doit être de toi et ne peut pas créer de boucle dans la chaîne."
+    }
+  }
+}

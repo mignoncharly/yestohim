@@ -1,0 +1,995 @@
+{
+  "app": {
+    "name": "Impact Network",
+    "tagline": "Wirkung sichtbar machen.",
+    "description": "Ein Netzwerk für belegte menschliche Wirkung: Bedarfe, die Hilfe finden, Hilfe, die sichtbar wird, und Gutes, das sich weiterträgt.",
+    "skipToContent": "Zum Hauptinhalt springen"
+  },
+  "nav": {
+    "primaryLabel": "Hauptnavigation",
+    "home": "Start",
+    "discover": "Entdecken",
+    "needs": "Bedarfe",
+    "people": "Menschen",
+    "communities": "Gemeinschaften",
+    "profile": "Profil"
+  },
+  "header": {
+    "actionsLabel": "Sprache und Darstellung"
+  },
+  "create": {
+    "trigger": "Erstellen",
+    "title": "Was möchtest du tun?",
+    "description": "Drei Wege mitzumachen. Um Hilfe zu bitten zählt genauso viel, wie Hilfe anzubieten.",
+    "close": "Schließen",
+    "comingSoon": "Kommt bald",
+    "intents": {
+      "need": {
+        "title": "Ich brauche Hilfe",
+        "description": "Beschreibe, was du brauchst. Du entscheidest, wer es sieht und wie viel von deiner Geschichte geteilt wird."
+      },
+      "impact": {
+        "title": "Ich habe jemandem geholfen",
+        "description": "Halte fest, was sich tatsächlich verändert hat — mit dem Einverständnis der Person, um die es geht."
+      },
+      "recognition": {
+        "title": "Mir hat jemand geholfen",
+        "description": "Erkenne jemanden an, der für dich da war. Ansehen wird hier von anderen vergeben."
+      }
+    },
+    "start": "Loslegen",
+    "needStart": "Um Hilfe bitten"
+  },
+  "locale": {
+    "label": "Sprache",
+    "names": {
+      "de": "Deutsch",
+      "fr": "Français",
+      "en": "English"
+    }
+  },
+  "theme": {
+    "switchToDark": "Zur dunklen Darstellung wechseln",
+    "switchToLight": "Zur hellen Darstellung wechseln"
+  },
+  "common": {
+    "dismiss": "Ausblenden",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "retry": "Erneut versuchen",
+    "back": "Zurück zur Startseite",
+    "loading": "Wird geladen…"
+  },
+  "loop": {
+    "title": "Wie Wirkung sich ausbreitet",
+    "intro": "Sechs Schritte. Jeder sichtbar, jeder die Entscheidung eines Menschen.",
+    "steps": {
+      "need": {
+        "title": "Jemand braucht Hilfe",
+        "description": "Hier beginnt alles. Ein Bedarf ist eigenständiger Inhalt und nie die kleinere Hälfte der Geschichte."
+      },
+      "help": {
+        "title": "Jemand hilft",
+        "description": "Ein Mensch bietet an, was er wirklich hat: Zeit, Wissen, eine Mitfahrt, ein freies Zimmer."
+      },
+      "impact": {
+        "title": "Wirkung entsteht",
+        "description": "Was sich verändert hat, wird schlicht festgehalten — und nur so weit, wie die Beteiligten zugestimmt haben."
+      },
+      "recognition": {
+        "title": "Sie wird anerkannt",
+        "description": "Die Person, der geholfen wurde, bestätigt es. Ansehen wird hier vergeben, nicht behauptet."
+      },
+      "discovery": {
+        "title": "Andere finden sie",
+        "description": "Wirkung ist nach Ort, Anliegen und Gemeinschaft auffindbar. Nicht nach Beliebtheit."
+      },
+      "replication": {
+        "title": "Sie wird wiederholt",
+        "description": "Jemand tut anderswo dasselbe. Genau darum geht es."
+      }
+    }
+  },
+  "pages": {
+    "home": {
+      "title": "Start",
+      "description": "Was Menschen in deiner Nähe gebraucht haben — und was sich verändert hat, weil jemand da war. Sortiert danach, was dich betrifft, nie danach, was beliebt ist.",
+      "empty": {
+        "title": "Noch nichts zu sehen",
+        "description": "Hier erscheinen Wirkungsgeschichten, sobald Menschen festhalten, was sie getan haben. Nichts davon wird erfunden, nur um die Fläche zu füllen.",
+        "action": "Wirkung festhalten",
+        "ask": "Um Hilfe bitten"
+      }
+    },
+    "discover": {
+      "title": "Entdecken",
+      "description": "Wirkung nach Ort, Anliegen und Gemeinschaft finden — nie danach, wer am lautesten ist."
+    },
+    "needs": {
+      "title": "Bedarfe",
+      "description": "Offene Bitten um Hilfe. Fragen ist auf dieser Plattform nicht die schwächere Seite.",
+      "ask": "Ich brauche Hilfe",
+      "yours": "Deine Anfragen",
+      "open": "Offene Anfragen",
+      "empty": {
+        "title": "Gerade keine offenen Anfragen",
+        "description": "Wenn hier jemand um Hilfe bittet, erscheint das zuerst — noch vor allem, was jemand bereits geleistet hat."
+      }
+    },
+    "people": {
+      "title": "Menschen",
+      "description": "Menschen in der Nähe, die helfen und denen geholfen wird. Keine Follower-Zahlen, keine Ranglisten.",
+      "empty": {
+        "title": "Noch keine Profile",
+        "description": "Profile zeigen, was jemandem wichtig ist und was andere über ihn bestätigt haben — niemals eine Punktzahl."
+      }
+    },
+    "communities": {
+      "title": "Gemeinschaften",
+      "description": "Nachbarschaften, Vereine, Schulen und Gruppen, die gegenseitige Hilfe organisieren.",
+      "empty": {
+        "title": "Noch keine Gemeinschaften",
+        "description": "Eine Gemeinschaft hält Hilfe lokal und verbindlich — eine Straße, eine Schule, eine Elterngruppe, eine Gemeinde."
+      },
+      "create": "Gemeinschaft gründen"
+    },
+    "profile": {
+      "title": "Dein Profil",
+      "description": "Dieselbe Person kann Hilfe brauchen und Hilfe geben. Beides gehört hierher."
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "Diese Seite gibt es nicht",
+      "description": "Der Link ist womöglich veraltet, oder die Seite wurde von der Person entfernt, die sie erstellt hat.",
+      "action": "Zurück zur Startseite"
+    },
+    "unexpected": {
+      "title": "Etwas ist schiefgelaufen",
+      "description": "Der Fehler wurde protokolliert. Meist genügt ein erneuter Versuch; wenn es bleibt, liegt es an uns.",
+      "action": "Erneut versuchen"
+    }
+  },
+  "taxonomy": {
+    "visibility": {
+      "public": "Öffentlich",
+      "community": "Gemeinschaft",
+      "connections": "Verbindungen",
+      "private": "Privat"
+    },
+    "beneficiaryDisclosure": {
+      "named": "Mit Namen",
+      "anonymous": "Anonym",
+      "not_applicable": "Nicht zutreffend"
+    },
+    "beneficiaryType": {
+      "individual": "Eine Person",
+      "family": "Eine Familie",
+      "group": "Eine Gruppe",
+      "organization": "Eine Organisation",
+      "community": "Eine Gemeinschaft",
+      "unknown": "Nicht angegeben"
+    },
+    "impactTrustState": {
+      "self_reported": "Selbst berichtet",
+      "community_confirmed": "Von der Gemeinschaft bestätigt",
+      "beneficiary_confirmed": "Von der begünstigten Person bestätigt",
+      "organization_confirmed": "Von einer Organisation bestätigt"
+    },
+    "needStatus": {
+      "open": "Offen",
+      "in_progress": "Hilfe läuft",
+      "resolved": "Gelöst",
+      "closed": "Geschlossen",
+      "withdrawn": "Zurückgezogen"
+    },
+    "helpOfferStatus": {
+      "offered": "Angeboten",
+      "accepted": "Angenommen",
+      "declined": "Abgelehnt",
+      "in_progress": "Läuft",
+      "completed": "Abgeschlossen",
+      "withdrawn": "Zurückgezogen",
+      "cancelled": "Abgesagt"
+    },
+    "needUrgency": {
+      "flexible": "Wann es passt",
+      "soon": "Bald",
+      "urgent": "Dringend"
+    },
+    "needAudience": {
+      "individual": "Für eine Person oder einen Haushalt",
+      "community": "Für eine ganze Gemeinschaft"
+    },
+    "reactionType": {
+      "helped_someone": "Das hat jemandem geholfen",
+      "inspired_me": "Das hat mich inspiriert",
+      "want_to_help": "Ich möchte helfen",
+      "replicated": "Das habe ich auch getan"
+    },
+    "recognitionQuality": {
+      "helpfulness": "Hilfsbereitschaft",
+      "reliability": "Verlässlichkeit",
+      "kindness": "Freundlichkeit",
+      "knowledge": "Fachwissen",
+      "mentoring": "Begleitung",
+      "community_spirit": "Gemeinsinn"
+    },
+    "consentState": {
+      "not_required": "Keine Zustimmung nötig",
+      "pending": "Wartet auf Zustimmung",
+      "granted": "Zustimmung erteilt",
+      "withdrawn": "Zustimmung widerrufen"
+    },
+    "communityType": {
+      "local": "Nachbarschaft",
+      "association": "Verein",
+      "parents": "Eltern",
+      "cultural": "Kultur",
+      "faith": "Glaube",
+      "civic": "Bürgerschaft",
+      "school": "Schule",
+      "university": "Hochschule",
+      "municipality": "Kommune"
+    },
+    "communityRole": {
+      "member": "Mitglied",
+      "moderator": "Moderation",
+      "admin": "Administration"
+    },
+    "contributionMode": {
+      "give_time": "Zeit schenken",
+      "share_knowledge": "Wissen teilen",
+      "mentor": "Jemanden begleiten",
+      "donate_things": "Dinge weitergeben",
+      "organize": "Organisieren",
+      "volunteer": "Ehrenamtlich helfen",
+      "support_locally": "Vor Ort unterstützen"
+    },
+    "impactCategory": {
+      "education": "Bildung",
+      "community": "Gemeinschaft",
+      "environment": "Umwelt",
+      "mentoring": "Begleitung",
+      "family": "Familie",
+      "elderly": "Ältere Menschen",
+      "children": "Kinder",
+      "integration": "Integration",
+      "faith_community": "Glaube & Gemeinde",
+      "health": "Gesundheit",
+      "knowledge": "Wissen",
+      "digital_inclusion": "Digitale Teilhabe",
+      "open_knowledge": "Offenes Wissen",
+      "local_life": "Leben vor Ort"
+    }
+  },
+  "validation": {
+    "controlCharacters": "Das enthält Zeichen, die nicht erlaubt sind.",
+    "countryCode": "Bitte ein Länderkürzel aus zwei Buchstaben, zum Beispiel DE."
+  },
+  "auth": {
+    "or": "oder",
+    "errors": {
+      "email": "Das sieht nicht nach einer E-Mail-Adresse aus.",
+      "passwordRequired": "Bitte gib dein Passwort ein.",
+      "passwordTooShort": "Passwörter brauchen mindestens {min} Zeichen.",
+      "passwordTooLong": "Dieses Passwort ist zu lang.",
+      "passwordMismatch": "Die beiden Passwörter stimmen nicht überein.",
+      "termsRequired": "Bitte stimme den Bedingungen zu, um fortzufahren.",
+      "invalidRedirect": "Dieser Link führt irgendwohin, wohin wir nicht folgen können.",
+      "invalidCredentials": "E-Mail und Passwort passen zu keinem Konto.",
+      "signUpFailed": "Das Konto konnte gerade nicht angelegt werden. Bitte versuche es gleich noch einmal.",
+      "resetFailed": "Das Passwort konnte nicht geändert werden. Bitte versuche es erneut.",
+      "resetLinkExpired": "Dieser Link ist abgelaufen. Fordere einen neuen an, dann klappt es.",
+      "callbackFailed": "Dieser Anmeldelink hat nicht funktioniert. Bitte versuche es erneut.",
+      "notConfigured": "Für diese Installation ist noch keine Datenbank eingerichtet, deshalb gibt es keine Konten.",
+      "notAuthenticated": "Dafür musst du angemeldet sein."
+    },
+    "fields": {
+      "email": "E-Mail",
+      "password": "Passwort",
+      "newPassword": "Neues Passwort",
+      "confirmPassword": "Neues Passwort wiederholen",
+      "displayName": "Dein Name",
+      "displayNameHint": "Wie du angesprochen werden möchtest. Es muss nicht dein amtlicher Name sein.",
+      "passwordHint": "Mindestens {min} Zeichen. Länge zählt mehr als Sonderzeichen."
+    },
+    "signIn": {
+      "title": "Anmelden",
+      "description": "Mach dort weiter, wo du aufgehört hast.",
+      "submit": "Anmelden",
+      "pending": "Anmeldung läuft…",
+      "forgot": "Passwort vergessen?",
+      "noAccount": "Noch kein Konto?",
+      "createAccount": "Jetzt anlegen"
+    },
+    "signUp": {
+      "title": "Konto anlegen",
+      "description": "Du kannst Hilfe anbieten, um Hilfe bitten oder beides. Die meisten tun am Ende beides.",
+      "submit": "Konto anlegen",
+      "pending": "Konto wird angelegt…",
+      "terms": "Ich akzeptiere die <terms>Nutzungsbedingungen</terms> und die <privacy>Datenschutzhinweise</privacy>.",
+      "haveAccount": "Schon ein Konto?",
+      "signIn": "Anmelden",
+      "checkEmail": "Schau in dein Postfach. Wenn diese Adresse nutzbar ist, ist ein Bestätigungslink unterwegs."
+    },
+    "forgotPassword": {
+      "title": "Passwort zurücksetzen",
+      "description": "Wir schicken dir einen Link, mit dem du ein neues setzen kannst.",
+      "submit": "Link senden",
+      "pending": "Wird gesendet…",
+      "back": "Zurück zur Anmeldung",
+      "checkEmail": "Falls es zu dieser Adresse ein Konto gibt, ist ein Link unterwegs."
+    },
+    "resetPassword": {
+      "title": "Neues Passwort wählen",
+      "description": "Das ersetzt dein altes Passwort überall.",
+      "submit": "Neues Passwort speichern",
+      "pending": "Wird gespeichert…",
+      "back": "Zurück zur Anmeldung"
+    },
+    "signOut": {
+      "label": "Abmelden",
+      "pending": "Abmeldung läuft…"
+    },
+    "google": {
+      "label": "Weiter mit Google",
+      "pending": "Google wird geöffnet…"
+    },
+    "account": {
+      "openProfile": "Dein Profil öffnen",
+      "you": "Du"
+    },
+    "deactivated": {
+      "title": "Dieses Konto ist nicht aktiv",
+      "description": "Dein Konto ist vorerst geschlossen.",
+      "deactivatedBody": "Dieses Konto wurde deaktiviert und kann nicht mehr zur Anmeldung genutzt werden.",
+      "suspendedBody": "Dieses Konto ist gesperrt, während etwas geprüft wird.",
+      "contact": "Wenn das ein Irrtum ist, schreib uns — ein Mensch liest mit."
+    }
+  },
+  "onboarding": {
+    "title": "Willkommen",
+    "description": "Vier kurze Fragen, damit die Anwendung weiß, mit wem sie spricht.",
+    "progressLabel": "Fortschritt der Einrichtung",
+    "stepCounter": "Schritt {current} von {total}",
+    "selectedCount": "{selected} von {max} ausgewählt",
+    "maxReached": "Das ist das Maximum",
+    "interests": {
+      "title": "Was ist dir wichtig?",
+      "intro": "Nicht, womit du dein Geld verdienst. Wofür du über die Straße gehen würdest.",
+      "legend": "Bereiche, die dir am Herzen liegen",
+      "description": "Wähle so viele oder so wenige, wie du magst. Du kannst das jederzeit ändern.",
+      "next": "Weiter",
+      "pending": "Wird gespeichert…"
+    },
+    "contribute": {
+      "title": "Wie möchtest du dich einbringen?",
+      "intro": "Womit auch immer du wirklich hast. Eine halbe Stunde zählt.",
+      "legend": "So könntest du helfen",
+      "description": "Das ist ein Anfang, keine Verpflichtung.",
+      "next": "Weiter",
+      "pending": "Wird gespeichert…"
+    },
+    "help": {
+      "title": "Wobei könntest du Hilfe gebrauchen?",
+      "intro": "Hier ist jeder mal auf beiden Seiten. Diese Frage zu beantworten ist genauso normal wie die letzte — und genauso nützlich.",
+      "legend": "Bereiche, in denen Hilfe etwas verändern würde",
+      "description": "Das sehen nur Menschen, die dein Profil sehen dürfen. Lass es leer, wenn du lieber nichts sagen möchtest.",
+      "next": "Weiter",
+      "pending": "Wird gespeichert…"
+    },
+    "about": {
+      "title": "Ein wenig über dich",
+      "intro": "Gerade genug, damit jemand beim Lesen deines Profils weiß, mit wem er es zu tun hat.",
+      "finish": "Fertig",
+      "pending": "Wird abgeschlossen…"
+    }
+  },
+  "profile": {
+    "anonymousName": "Jemand",
+    "missionEmptyOwn": "Schreib einen Satz darüber, was du vorhast. Er steht ganz oben in deinem Profil.",
+    "notFound": {
+      "title": "Hier ist kein Profil",
+      "description": "Dieses Profil gibt es nicht, oder die Person möchte nicht sichtbar sein."
+    },
+    "errors": {
+      "saveFailed": "Das konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      "tooManySelected": "Das sind mehr, als bei dieser Frage möglich sind.",
+      "countryCode": "Bitte ein Länderkürzel aus zwei Buchstaben, zum Beispiel DE.",
+      "languageCode": "Bitte ein Sprachkürzel aus zwei Buchstaben, zum Beispiel de."
+    },
+    "fields": {
+      "displayName": "Name",
+      "mission": "Dein Satz",
+      "missionHint": "Was du vorhast, in einer Zeile. Keine Berufsbezeichnung.",
+      "optional": "Optional",
+      "city": "Stadt",
+      "region": "Region",
+      "countryCode": "Land",
+      "countryCodeHint": "Zwei Buchstaben, zum Beispiel DE.",
+      "locationHint": "Der Ort ist freiwillig und nie genauer als eine Stadt. Ein Feld für eine Straßenadresse gibt es nicht — und wird es nicht geben.",
+      "languages": "Sprachen, in denen du helfen kannst",
+      "languagesHint": "Damit dich jemand findet, der Hilfe in seiner eigenen Sprache braucht.",
+      "visibility": "Wer dein Profil sehen kann",
+      "discoverable": "Andere dürfen mich finden",
+      "discoverableHint": "Schalte das aus, um für Bekannte erreichbar zu bleiben, ohne in der Suche aufzutauchen.",
+      "preferredLocale": "Deine Sprache",
+      "preferredLocaleHint": "Für E-Mails und als Voreinstellung bei der Anmeldung."
+    },
+    "sections": {
+      "cares": "Liegt am Herzen",
+      "caresEmpty": "Noch nichts angegeben.",
+      "caresEmptyOwn": "Du hast noch keine Bereiche gewählt.",
+      "couldUseHelp": "Könnte Hilfe gebrauchen bei",
+      "couldUseHelpHint": "Zu fragen gehört hier ganz normal dazu.",
+      "helpEmpty": "Noch nichts angegeben.",
+      "helpEmptyOwn": "Du hast noch nichts genannt. Du musst auch nicht.",
+      "contributes": "Bringt sich ein durch",
+      "contributesEmpty": "Noch nichts angegeben.",
+      "contributesEmptyOwn": "Du hast noch nichts gewählt.",
+      "stories": "Wirkungsgeschichten",
+      "storiesPending": "Dokumentierte Taten und was sich dadurch verändert hat. Das Schreiben kommt in der nächsten Phase.",
+      "recognitions": "Anerkannt von",
+      "recognitionsPending": "Was andere über diese Person bestätigt haben. Ansehen wird hier vergeben, nie behauptet.",
+      "communities": "Gemeinschaften",
+      "communitiesPending": "Die Nachbarschaften und Gruppen, zu denen diese Person gehört.",
+      "ripple": "Wirkungskreise",
+      "ripplePending": "Wer das weitergetragen hat und wie weit es reichte. Nichts davon ist eine Punktzahl.",
+      "storiesEmptyOwn": "Du hast noch nichts festgehalten. Eine Geschichte darf privat bleiben.",
+      "recognitionsEmptyOwn": "Noch nichts. Anerkennung wird von anderen vergeben, deshalb kannst du sie hier nicht selbst hinzufügen."
+    },
+    "edit": {
+      "title": "Profil bearbeiten",
+      "description": "Alles hier gehört dir und lässt sich ändern — auch, wer es sehen darf.",
+      "submit": "Änderungen speichern",
+      "pending": "Wird gespeichert…",
+      "saved": "Dein Profil wurde gespeichert.",
+      "avatarSaved": "Dein Bild wurde aktualisiert.",
+      "aboutYou": "Über dich",
+      "whereYouAre": "Wo du bist",
+      "whatYouCareAbout": "Was dir wichtig ist",
+      "whoCanSeeYou": "Wer dich sehen kann",
+      "privacyHint": "Diese beiden Einstellungen beantworten verschiedene Fragen: die eine, wer dein Profil lesen darf, die andere, ob du auftauchst, wenn jemand sucht."
+    },
+    "avatar": {
+      "title": "Dein Bild",
+      "current": "Dein aktuelles Bild",
+      "choose": "Neues Bild wählen",
+      "constraints": "JPEG, PNG, WebP oder AVIF, bis zu {size} MB.",
+      "submit": "Hochladen",
+      "pending": "Wird hochgeladen…"
+    }
+  },
+  "upload": {
+    "errors": {
+      "missingFile": "Bitte wähle zuerst eine Datei.",
+      "emptyFile": "Diese Datei ist leer.",
+      "mimeNotAllowed": "Dieser Dateityp wird nicht akzeptiert.",
+      "tooLarge": "Diese Datei ist zu groß.",
+      "notAuthenticated": "Zum Hochladen musst du angemeldet sein.",
+      "storageRejected": "Der Upload wurde abgelehnt. Bitte versuche es erneut."
+    }
+  },
+  "legal": {
+    "draftNotice": "Dieses Dokument wird noch geschrieben.",
+    "draftBody": "Der vollständige Text entsteht vor dem Start gemeinsam mit einer Rechtsberatung. Was hier steht, ist das, was heute tatsächlich für die Anwendung gilt — damit niemand etwas Ungeschriebenem zustimmen muss.",
+    "contact": "Fragen dazu kannst du uns schicken, ein Mensch antwortet.",
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "description": "Wofür diese Plattform da ist und was von allen erwartet wird, die sie nutzen.",
+      "todayTitle": "Was heute gilt",
+      "points": {
+        "purpose": "Diese Plattform hält fest, welche Hilfe Menschen geben und bekommen. Sie ist kein Ort für Werbung, Wahlkampf oder Verkauf.",
+        "conduct": "Behandle die Menschen hier so, wie du sie in deiner eigenen Straße behandeln würdest. Belästigung, Betrug und das Ausnutzen einer Notlage beenden ein Konto.",
+        "content": "Was du schreibst, bleibt deins. Du gibst uns nur, was nötig ist, um es den Menschen zu zeigen, die du ausgewählt hast.",
+        "termination": "Du kannst dein Konto jederzeit schließen, und wir löschen, was dir gehört."
+      }
+    },
+    "privacy": {
+      "title": "Datenschutzhinweise",
+      "description": "Was erhoben wird, warum, und was du dagegen tun kannst.",
+      "todayTitle": "Was heute gilt",
+      "points": {
+        "collected": "Eine E-Mail-Adresse, ein selbst gewählter Name und alles, was du deinem Profil hinzufügst. Sonst wird nichts über dich erhoben.",
+        "location": "Der Ort ist freiwillig und nie genauer als eine Stadt. Ein Feld für eine Straßenadresse gibt es in dieser Anwendung nirgends.",
+        "visibility": "Jeder Inhalt trägt eine Sichtbarkeitseinstellung, die die Datenbank durchsetzt — nicht nur die Oberfläche.",
+        "retention": "Deine Inhalte bleiben, bis du sie entfernst oder dein Konto schließt.",
+        "rights": "Du kannst exportieren, korrigieren und löschen, was dir gehört. Dass das von Anfang an möglich ist, prägt das Datenmodell."
+      }
+    }
+  },
+  "impact": {
+    "unknownAuthor": "Jemand",
+    "someone": "Jemand",
+    "anonymousLocked": "Solange das aktiv ist, können weder ein Name noch eine Beschreibung der Person an der Geschichte hängen.",
+    "consentPending": "wartet auf die Zustimmung, genannt zu werden",
+    "peopleReached": "{count, plural, one {# Person} other {# Personen}}",
+    "shareDescription": "Eine Wirkungsgeschichte im Impact Network.",
+    "status": {
+      "draft": "Entwurf",
+      "published": "Veröffentlicht",
+      "archived": "Archiviert",
+      "removed": "Entfernt"
+    },
+    "sections": {
+      "whatHappened": "Was ist passiert?",
+      "whatHappenedHint": "Schreib es so, wie du es einer Freundin erzählen würdest. Schlicht ist besser als beeindruckend.",
+      "whoBenefited": "Wem hat es geholfen?",
+      "whoBenefitedHint": "Du kannst sagen, worum es ging, ohne zu sagen, wer es war.",
+      "details": "Details",
+      "whoCanSee": "Wer das sehen kann",
+      "whoCanSeeHint": "Das setzt die Datenbank durch, nicht nur die Anzeige.",
+      "confirmation": "Bestätigung",
+      "confirmationHint": "Du kannst deine eigene Geschichte nicht bestätigen. Das können nur die Person, der du geholfen hast, oder die Moderation der zugehörigen Gemeinschaft.",
+      "participants": "Wer noch mitgemacht hat"
+    },
+    "visibilityExplainer": {
+      "public": "Alle können das lesen, auch ohne Anmeldung.",
+      "community": "Nur Mitglieder der gewählten Gemeinschaft können das lesen.",
+      "connections": "Vorgesehen, sobald es Verbindungen gibt. Bis dahin verhält es sich wie privat.",
+      "private": "Nur du kannst das lesen."
+    },
+    "fields": {
+      "title": "Ein kurzer Titel",
+      "story": "Was passiert ist",
+      "storyHint": "Wie die Lage war, was du getan hast und was sich verändert hat.",
+      "optional": "Optional",
+      "beneficiaryType": "Wem hat das geholfen?",
+      "anonymous": "Die Person anonym halten",
+      "anonymousHint": "Standardmäßig an. Jemanden zu nennen sollte eine Entscheidung sein, nicht deren Ausbleiben.",
+      "beneficiaryLabel": "Wie würdest du sie beschreiben?",
+      "beneficiaryLabelHint": "Etwas, das sie nicht identifiziert, etwa „eine neu angekommene Familie“.",
+      "beneficiaryProfileId": "Ihre Profil-ID",
+      "beneficiaryProfileIdHint": "Falls sie hier ein Konto hat. Sie wird gefragt, bevor ihr Name irgendwo erscheint.",
+      "peopleCount": "Wie viele Menschen?",
+      "peopleCountHint": "Eine ungefähre Zahl genügt.",
+      "category": "Wirkungsbereich",
+      "secondaryCategory": "Zweiter Bereich",
+      "noCategory": "Nicht angegeben",
+      "happenedOn": "Wann war das?",
+      "city": "Stadt",
+      "region": "Region",
+      "countryCode": "Land",
+      "visibility": "Sichtbarkeit",
+      "communityId": "Gemeinschafts-ID",
+      "communityIdHint": "Nötig, wenn eine Geschichte nur mit einer Gemeinschaft geteilt wird.",
+      "confirmationRequested": "Ich hätte gern eine Bestätigung dafür",
+      "confirmationRequestedHint": "Wird der Person gezeigt, der du geholfen hast, damit sie weiß, dass es dir recht wäre. Der Zustand ändert sich dadurch nie von selbst."
+    },
+    "form": {
+      "create": "Als Entwurf speichern",
+      "save": "Änderungen speichern",
+      "pending": "Wird gespeichert…"
+    },
+    "create": {
+      "title": "Wirkung festhalten",
+      "description": "Was du getan hast, was sich verändert hat, und wer entscheidet, wer es sieht."
+    },
+    "edit": {
+      "title": "Geschichte bearbeiten",
+      "description": "Änderungen werden sofort gespeichert. Das Veröffentlichen ist ein eigener Schritt.",
+      "saved": "Deine Geschichte wurde gespeichert."
+    },
+    "publish": {
+      "draftTitle": "Das ist noch ein Entwurf",
+      "draftBody": "Nur du siehst ihn. Mit dem Veröffentlichen wird er für alle sichtbar, die die Sichtbarkeit erlaubt.",
+      "publishedTitle": "Diese Geschichte ist veröffentlicht",
+      "publishedBody": "Sie ist für alle sichtbar, die die Sichtbarkeit erlaubt. Du kannst sie jederzeit wieder zum Entwurf machen.",
+      "publish": "Veröffentlichen",
+      "unpublish": "Zurück zum Entwurf",
+      "pending": "Wird ausgeführt…"
+    },
+    "delete": {
+      "title": "Diese Geschichte löschen",
+      "description": "Sie ist danach für niemanden mehr sichtbar, auch nicht für dich. Bestätigungen und Anerkennungen daran verschwinden mit.",
+      "submit": "Löschen",
+      "pending": "Wird gelöscht…"
+    },
+    "media": {
+      "title": "Fotos",
+      "privacyNote": "Fotos liegen privat und werden nur Menschen gezeigt, die diese Geschichte ohnehin lesen dürfen. In Link-Vorschauen tauchen sie nie auf.",
+      "choose": "Foto wählen",
+      "constraints": "JPEG, PNG, WebP oder AVIF, bis zu {size} MB.",
+      "altText": "Beschreibe das Foto",
+      "altTextHint": "Für alle, die es nicht sehen können. Ein Satz genügt.",
+      "noAltText": "Keine Beschreibung",
+      "submit": "Foto hinzufügen",
+      "pending": "Wird hochgeladen…",
+      "remove": "Entfernen",
+      "removing": "Wird entfernt…",
+      "added": "Foto hinzugefügt.",
+      "limitReached": "Du hast das Maximum von {max} Fotos erreicht."
+    },
+    "confirmation": {
+      "title": "Bestätigung",
+      "explainer": "Du wirst in dieser Geschichte genannt, oder du moderierst die zugehörige Gemeinschaft. Eine Bestätigung sagt: Es war so.",
+      "authorExplainer": "Das ist selbst berichtet, und das ist völlig in Ordnung. Ändern können das nur die Person, der du geholfen hast, oder die Moderation der Gemeinschaft.",
+      "authorRequested": "Du hast um eine Bestätigung gebeten. Die Person, der du geholfen hast, sieht das beim Lesen.",
+      "revokeExplainer": "Du kannst das jederzeit zurücknehmen; die Geschichte gilt dann wieder als selbst berichtet.",
+      "asBeneficiary": "Bestätigen — das ist mir passiert",
+      "asCommunity": "Im Namen der Gemeinschaft bestätigen",
+      "revoke": "Bestätigung zurücknehmen",
+      "pending": "Wird ausgeführt…"
+    },
+    "recogniseCta": {
+      "title": "Warst du daran beteiligt?",
+      "description": "Wenn diese Person dir geholfen hat, kannst du das in eigenen Worten sagen.",
+      "action": "Anerkennung schreiben"
+    },
+    "mine": {
+      "title": "Deine Wirkungsgeschichten",
+      "description": "Alles, was du festgehalten hast, Entwürfe eingeschlossen.",
+      "write": "Wirkung festhalten",
+      "empty": {
+        "title": "Noch nichts festgehalten",
+        "description": "Eine Wirkungsgeschichte hält fest, was du getan hast und was sich dadurch verändert hat. Sie darf privat bleiben."
+      },
+      "signedOut": {
+        "title": "Melde dich an, um deine Geschichten zu sehen",
+        "description": "Wirkungsgeschichten gehören der Person, die sie geschrieben hat.",
+        "action": "Anmelden"
+      }
+    },
+    "errors": {
+      "saveFailed": "Das konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      "date": "Bitte ein Datum im Format JJJJ-MM-TT.",
+      "dateInFuture": "Eine Geschichte hält fest, was bereits passiert ist.",
+      "anonymousCannotBeNamed": "Eine anonyme Person kann nicht gleichzeitig genannt oder beschrieben werden.",
+      "communityRequired": "Wähle die Gemeinschaft, mit der diese Geschichte geteilt wird.",
+      "duplicateCategory": "Wähle zwei verschiedene Wirkungsbereiche.",
+      "participantNeedsSubject": "Gib einen Namen oder eine Beschreibung für diese Person an.",
+      "consentNotYours": "Die Zustimmung gehört der genannten Person, nicht dir."
+    }
+  },
+  "recognition": {
+    "pageTitle": "Anerkennung schreiben",
+    "pageDescription": "Sag in eigenen Worten, was jemand für dich getan hat.",
+    "title": "{name} anerkennen",
+    "thisPerson": "diese Person",
+    "listTitle": "Anerkannt von",
+    "someone": "Jemand",
+    "consentNote": "Nichts davon ist für andere sichtbar, bevor die genannte Person zustimmt.",
+    "submit": "Anerkennung senden",
+    "pending": "Wird gesendet…",
+    "created": "Gesendet. Sichtbar wird es, sobald die Person zustimmt.",
+    "fields": {
+      "message": "Was hat die Person getan?",
+      "messageHint": "Eine konkrete Sache ist mehr wert als ein allgemeines Kompliment.",
+      "messagePlaceholder": "Karl hat mir geholfen, die Schulanmeldung in Deutschland zu verstehen.",
+      "qualities": "Was hat sie ausgezeichnet?",
+      "qualitiesHint": "Optional. Das sind Hinweise auf das, was passiert ist — eine Bewertung gibt es hier nicht und wird es nie geben.",
+      "visibility": "Wer das sehen kann"
+    },
+    "errors": {
+      "saveFailed": "Das konnte nicht gesendet werden. Bitte versuche es erneut.",
+      "tooManyQualities": "Das sind mehr, als möglich sind.",
+      "noSelfRecognition": "Eine Anerkennung schreibt eine andere Person über dich."
+    }
+  },
+  "consent": {
+    "title": "Wartet auf deine Antwort",
+    "description": "Andere haben etwas geschrieben, das dich nennt. Für niemanden sonst ist es sichtbar, bevor du entscheidest.",
+    "recognitionFrom": "{name} hat eine Anerkennung über dich geschrieben",
+    "namedAsBeneficiary": "Du wurdest in einer Geschichte als die Person genannt, der geholfen wurde",
+    "beneficiaryExplainer": "Wenn du lieber nicht genannt werden möchtest, bleibt die Geschichte bestehen und sagt einfach nicht, um wen es ging.",
+    "someone": "Jemand",
+    "accept": "Zustimmen",
+    "decline": "Nein, danke",
+    "allowMyName": "Meinen Namen zeigen",
+    "keepMeAnonymous": "Anonym bleiben",
+    "pending": "Wird gespeichert…"
+  },
+  "need": {
+    "someone": "Jemand",
+    "remote": "Aus der Ferne",
+    "askedAnonymously": "Anonym gefragt",
+    "shareDescription": "Eine Bitte um Hilfe im Impact Network.",
+    "urgency": {
+      "flexible": "Wann es passt",
+      "soon": "Bald",
+      "urgent": "Dringend"
+    },
+    "sections": {
+      "what": "Was brauchst du?",
+      "whatHint": "Schlicht und konkret wird beantwortet. Du musst nicht erklären, warum.",
+      "where": "Wo, und in welcher Sprache",
+      "whereHint": "Damit jemand in der Nähe oder jemand, der deine Sprache spricht, es findet.",
+      "who": "Wer das sehen kann",
+      "whoHint": "Zwei verschiedene Fragen: wie weit die Anfrage reicht, und ob dein Name mitreist."
+    },
+    "visibilityExplainer": {
+      "public": "Alle können diese Anfrage lesen, auch ohne Anmeldung.",
+      "community": "Nur Mitglieder der gewählten Gemeinschaft können das lesen.",
+      "connections": "Vorgesehen, sobald es Verbindungen gibt. Bis dahin verhält es sich wie privat.",
+      "private": "Nur du siehst das. Niemand kann Hilfe anbieten."
+    },
+    "fields": {
+      "title": "Wobei brauchst du Hilfe?",
+      "titlePlaceholder": "Hilfe beim Verstehen der Kita-Anmeldung",
+      "description": "Erzähl etwas mehr",
+      "descriptionHint": "Was du schon versucht hast, was wirklich helfen würde, und bis wann.",
+      "optional": "Optional",
+      "category": "Bereich",
+      "noCategory": "Nicht angegeben",
+      "urgency": "Wie bald?",
+      "audience": "Für wen ist das?",
+      "remote": "Das geht auch aus der Ferne",
+      "remoteHint": "Aktiviere das, wenn niemand am selben Ort sein muss wie du.",
+      "city": "Stadt",
+      "region": "Region",
+      "countryCode": "Land",
+      "languages": "Sprachen, in denen dir geholfen werden kann",
+      "languagesHint": "In der eigenen Sprache Hilfe zu bekommen ist oft der Unterschied zwischen Hilfe, die ankommt, und Hilfe, die nicht ankommt.",
+      "visibility": "Sichtbarkeit",
+      "communityId": "Gemeinschafts-ID",
+      "communityIdHint": "Nötig, wenn eine Anfrage nur an eine Gemeinschaft geht.",
+      "anonymous": "Ohne meinen Namen fragen",
+      "anonymousHint": "Deine Anfrage bleibt sichtbar, du nicht. Helfende sehen, dass jemand gefragt hat, nicht wer — auch im Gespräch."
+    },
+    "form": {
+      "create": "Anfrage veröffentlichen",
+      "save": "Änderungen speichern",
+      "pending": "Wird gespeichert…"
+    },
+    "create": {
+      "title": "Um Hilfe bitten",
+      "description": "Zu fragen gehört hier ganz normal dazu. Es ist nicht die schwächere Seite dieser Plattform."
+    },
+    "edit": {
+      "title": "Anfrage bearbeiten",
+      "description": "Ändere alles, auch wer es sehen darf.",
+      "saved": "Deine Anfrage wurde gespeichert."
+    },
+    "offer": {
+      "title": "Kannst du dabei helfen?",
+      "description": "Ein Angebot verpflichtet dich zu nichts. Die fragende Person entscheidet, ob sie es annimmt, und du kannst jederzeit zurücktreten.",
+      "message": "Sag etwas dazu, wenn du magst",
+      "messageHint": "Was du tun könntest, oder wann du Zeit hast.",
+      "messagePlaceholder": "Ich habe das letztes Jahr durchgemacht und habe noch meine Notizen.",
+      "optional": "Optional",
+      "submit": "Ich kann helfen",
+      "pending": "Wird gesendet…",
+      "sent": "Dein Angebot ist unterwegs. Die Antwort erscheint hier.",
+      "received": "Hilfsangebote",
+      "yours": "Dein Angebot",
+      "yourOffer": "Dein Angebot",
+      "someone": "Jemand",
+      "actions": {
+        "accepted": "Angebot annehmen",
+        "declined": "Ablehnen",
+        "in_progress": "Als laufend markieren",
+        "completed": "Als erledigt markieren",
+        "withdrawn": "Mein Angebot zurückziehen",
+        "cancelled": "Absprache beenden"
+      }
+    },
+    "conversation": {
+      "title": "Gespräch",
+      "scopeNote": "Nur ihr beide. Andere, die Hilfe angeboten haben, sehen das nicht.",
+      "empty": "Noch nichts hier. Sag Hallo.",
+      "write": "Deine Nachricht",
+      "placeholder": "Mit welchem Formular soll ich anfangen?",
+      "send": "Senden",
+      "sending": "Wird gesendet…",
+      "retract": "Zurückziehen"
+    },
+    "resolve": {
+      "title": "Hat sich das geklärt?",
+      "description": "Den Kreis zu schließen heißt, die Wirkungsgeschichte zu benennen, die daraus entstanden ist — genau diese Belege sammelt diese Plattform.",
+      "chooseStory": "Welche Geschichte ist daraus entstanden?",
+      "noStoryYet": "Es gibt noch keine veröffentlichte Geschichte von dir oder deinen Helfenden.",
+      "writeStory": "Die Geschichte schreiben",
+      "submit": "Als gelöst markieren",
+      "pending": "Wird gespeichert…",
+      "done": "Gelöst. Danke, dass du den Kreis geschlossen hast.",
+      "closeWithout": "Ohne Geschichte schließen",
+      "resolvedTitle": "Das wurde gelöst",
+      "resolvedBody": "Die Geschichte, die daraus entstand, ist unten verlinkt.",
+      "readStory": "Geschichte lesen"
+    },
+    "message": {
+      "sent": "Gesendet."
+    },
+    "errors": {
+      "saveFailed": "Das konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      "offerFailed": "Dieses Angebot war nicht möglich. Vielleicht ist die Anfrage geschlossen, oder du hast schon angeboten.",
+      "resolveFailed": "Das ließ sich nicht abschließen. Die Geschichte muss von dir oder von jemandem stammen, der geholfen hat.",
+      "messageFailed": "Die Nachricht konnte nicht gesendet werden. Bitte versuche es erneut.",
+      "communityRequired": "Wähle die Gemeinschaft, an die diese Anfrage geht.",
+      "locationOrRemote": "Gib eine Stadt an, oder markiere die Anfrage als aus der Ferne machbar.",
+      "tooManyLanguages": "Das sind mehr, als möglich sind."
+    }
+  },
+  "feed": {
+    "someone": "Jemand",
+    "urgent": "Dringend",
+    "askedAnonymously": "Anonym gefragt",
+    "events": {
+      "impact_created": "hat Wirkung festgehalten",
+      "need_created": "hat um Hilfe gebeten",
+      "need_resolved": "eine Bitte wurde beantwortet",
+      "recognition_created": "hat jemanden anerkannt",
+      "impact_replicated": "das hat sich weiterverbreitet"
+    }
+  },
+  "reactions": {
+    "groupLabel": "Sag, was das bewirkt hat",
+    "signInToReact": "Zum Antworten anmelden"
+  },
+  "discover": {
+    "title": "Entdecken",
+    "description": "Anfragen in deiner Nähe, Menschen, die etwas dagegen tun, und Ideen zum Nachmachen. Nichts hier wird nach Aufmerksamkeit sortiert.",
+    "someone": "Jemand",
+    "nothingHere": "Hier ist noch nichts.",
+    "needsNear": "Anfragen in {place}",
+    "needsNearNoPlace": "Anfragen, die du beantworten könntest",
+    "needsNearHint": "Nur nach Stadt und Region — genauer speichert die Anwendung nichts, deshalb wird sie nie eine Entfernung behaupten.",
+    "setLocationHint": "Trag eine Stadt in dein Profil ein, dann erscheinen hier Anfragen aus der Nähe.",
+    "peopleCreatingImpact": "Menschen, die Wirkung schaffen",
+    "peopleHint": "Sortiert danach, wer zuletzt etwas festgehalten hat. Nicht danach, wie viel — eine Zahl wäre eine Rangliste.",
+    "worthReplicating": "Ideen zum Nachmachen",
+    "worthReplicatingHint": "Anfragen, die beantwortet wurden, mit der Geschichte dessen, was sich verändert hat.",
+    "spreadingNow": "Wirkung, die sich gerade ausbreitet",
+    "spreadingNowHint": "Dinge, die jemand anderswo noch einmal getan hat. Genau davon möchte diese Plattform mehr.",
+    "communitiesNear": "Gemeinschaften in deiner Nähe",
+    "communitiesPending": "Nachbarschaften, Vereine und Gruppen, die gegenseitige Hilfe organisieren. Gemeinschaften kommen in der nächsten Phase.",
+    "invisibleHeroes": "Unsichtbare Held:innen",
+    "invisibleHeroesPending": "Menschen, deren Wirken noch niemand aufgeschrieben hat, vorgeschlagen von jemandem, dem es aufgefallen ist. Kommt mit den Gemeinschaften in der nächsten Phase."
+  },
+  "community": {
+    "someone": "Jemand",
+    "shareDescription": "Eine Gemeinschaft im Impact Network.",
+    "join": "Beitreten",
+    "requestToJoin": "Beitritt anfragen",
+    "leave": "Verlassen",
+    "pendingApproval": "Wartet auf Freigabe",
+    "inviteOnly": "Nur mit Einladung",
+    "approve": "Freigeben",
+    "decline": "Ablehnen",
+    "working": "Wird ausgeführt…",
+    "roles": {
+      "member": "Mitglied",
+      "moderator": "Moderation",
+      "admin": "Administration"
+    },
+    "joinPolicy": {
+      "open": "Alle können beitreten",
+      "request": "Menschen fragen, die Moderation gibt frei",
+      "invite": "Nur mit Einladung"
+    },
+    "sections": {
+      "needs": "Offene Anfragen",
+      "needsEmpty": "Hier hat noch niemand um etwas gebeten.",
+      "stories": "Wirkungsgeschichten",
+      "storiesEmpty": "Noch nichts festgehalten.",
+      "members": "Mitglieder",
+      "membersHidden": "Die Mitgliederliste sehen nur Mitglieder.",
+      "requests": "Warten auf Beitritt",
+      "initiatives": "Initiativen",
+      "initiativesPending": "Fortlaufende Vorhaben einer Gemeinschaft statt einzelner Taten. Kommt in einer späteren Phase.",
+      "activities": "Kommende Aktivitäten",
+      "activitiesPending": "Termine, zu denen man einfach kommen kann. Kommt in einer späteren Phase."
+    },
+    "impact": {
+      "title": "Was diese Gemeinschaft getan hat",
+      "actions": "Taten",
+      "peopleReached": "Erreichte Menschen",
+      "needsResolved": "Beantwortete Anfragen",
+      "replicated": "Anderswo übernommen",
+      "storiesNote": "Hinter jeder Zahl stehen Geschichten. Lies sie unten — die Zahlen sind ein Zugang, keine Rangliste.",
+      "nothingYet": "Noch nichts festgehalten. Eine neue Gemeinschaft ist mit nichts im Rückstand."
+    },
+    "fields": {
+      "name": "Name",
+      "namePlaceholder": "Eltern in Herzberg",
+      "slug": "Webadresse",
+      "slugHint": "Leer gelassen, wird sie aus dem Namen gebildet.",
+      "slugPlaceholder": "eltern-in-herzberg",
+      "description": "Wofür ist diese Gemeinschaft da?",
+      "descriptionHint": "Für wen sie ist und was hier passiert.",
+      "optional": "Optional",
+      "type": "Art der Gemeinschaft",
+      "city": "Stadt",
+      "region": "Region",
+      "countryCode": "Land",
+      "visibility": "Wer diese Gemeinschaft sehen kann",
+      "joinPolicy": "Wie man beitritt",
+      "joinPolicyHint": "Das lässt sich später ändern."
+    },
+    "create": {
+      "title": "Gemeinschaft gründen",
+      "description": "Eine Straße, eine Schule, eine Elterngruppe, eine Gemeinde — überall dort, wo Menschen einander ohnehin helfen.",
+      "about": "Über",
+      "where": "Wo",
+      "access": "Sichtbarkeit und Beitritt",
+      "submit": "Gemeinschaft anlegen",
+      "pending": "Wird angelegt…",
+      "visibilityExplainer": {
+        "public": "Alle können diese Gemeinschaft finden und lesen.",
+        "community": "Nur Mitglieder sehen sie. Für alle anderen taucht sie in keiner Liste auf.",
+        "connections": "Vorgesehen, sobald es Verbindungen gibt. Bis dahin verhält es sich wie „nur Mitglieder“.",
+        "private": "Nur Mitglieder sehen sie."
+      }
+    },
+    "nominate": {
+      "title": "Jemand verdient Anerkennung",
+      "description": "Für einen Menschen, der etwas getan hat, das festgehalten gehört, und nicht hier ist, um es selbst zu tun.",
+      "formTitle": "An wen denkst du?",
+      "consentNotice": "Nichts davon wird für irgendjemanden sichtbar — nicht für die Gemeinschaft, auf keiner Seite — bis diese Person hier ist und zustimmt. Tut sie das nie, bleibt es zwischen dir und uns und wird nach neunzig Tagen gelöscht.",
+      "fields": {
+        "name": "Ihr Name",
+        "nameHint": "So, wie du sie vorstellen würdest.",
+        "email": "Ihre E-Mail-Adresse",
+        "emailHint": "Wird nur genutzt, um sie zu benachrichtigen. Niemand sonst sieht sie.",
+        "message": "Was hat sie getan?",
+        "messageHint": "Eine konkrete Sache trägt weiter als ein allgemeines Lob.",
+        "messagePlaceholder": "Sie macht seit elf Jahren das Samstagsfrühstück, und niemand hat das je aufgeschrieben.",
+        "qualities": "Was zeichnet sie aus?",
+        "qualitiesHint": "Optional. Eine Bewertung gibt es hier nicht und wird es nie geben."
+      },
+      "submit": "Einladung senden",
+      "pending": "Wird gesendet…",
+      "sent": "Gesendet. Die Person erfährt, dass jemand etwas anerkannt hat, das sie getan hat.",
+      "afterSending": "Du kannst das jederzeit zurückziehen, solange es nicht angenommen wurde."
+    },
+    "claim": {
+      "title": "Jemand hat etwas anerkannt, das du getan hast",
+      "body": "Über dich wurde eine Anerkennung geschrieben, bevor du hier ein Konto hattest. Sie anzunehmen zeigt sie zunächst nur dir — für alle anderen bleibt sie unsichtbar, bis du zustimmst.",
+      "action": "Zeig es mir",
+      "pending": "Wird gesucht…"
+    },
+    "errors": {
+      "saveFailed": "Das konnte nicht gespeichert werden. Bitte versuche es erneut.",
+      "slug": "Nur Kleinbuchstaben, Zahlen und Bindestriche.",
+      "slugTaken": "Diese Webadresse ist schon vergeben.",
+      "nominateFailed": "Das konnte nicht gesendet werden. Bitte versuche es erneut.",
+      "noSelfNomination": "Eine Anerkennung schreibt eine andere Person über dich.",
+      "alreadyNominated": "Für diese Adresse hast du bereits eine Anerkennung geschrieben."
+    }
+  },
+  "ripple": {
+    "title": "Was daraus wurde",
+    "intro": "Eine Tat und was um sie herum geschah. Das sind vier verschiedene Tatsachen, bewusst getrennt — eine Gesamtzahl gibt es nicht.",
+    "nothingYet": "Noch nichts. Die meisten Taten helfen den Menschen vor einem und hören dort auf, und das ist etwas Vollständiges.",
+    "origin": "die ursprüngliche Tat",
+    "steps": {
+      "direct": "{count, plural, one {Person direkt geholfen} other {Menschen direkt geholfen}}",
+      "inspired": "{count, plural, one {Person hat das bewegt} other {Menschen hat das bewegt}}",
+      "replicated": "{count, plural, one {Initiative daraus entstanden} other {Initiativen daraus entstanden}}",
+      "indirect": "{count, plural, one {weitere Person erreicht} other {weitere Menschen erreicht}}"
+    },
+    "visibilityNote": "Gezählt wird, was du sehen kannst. Andere sehen womöglich eine andere Zahl, denn eine privat geteilte Geschichte zählt nicht für jemanden, mit dem sie nicht geteilt wurde.",
+    "chain": {
+      "title": "Woher das kam und was daraus wurde",
+      "intro": "Jeder Eintrag ist eine echte Tat, die jemand festgehalten hat — keine Erwähnung, kein Teilen.",
+      "thisOne": "Diese hier",
+      "someone": "Jemand"
+    },
+    "replicate": {
+      "title": "Könntest du das auch tun?",
+      "description": "Wiederholung ist das Stärkste, was hier passieren kann. Wenn das bei dir funktionieren könnte, sag es — du kannst später verlinken, was du getan hast.",
+      "note": "Was du ergänzen möchtest",
+      "noteHint": "Woran du denkst, oder was du anders machen würdest.",
+      "notePlaceholder": "Das könnten wir im Gemeindezentrum in Hamburg machen.",
+      "optional": "Optional",
+      "submit": "Das möchte ich auch tun",
+      "pending": "Wird gespeichert…",
+      "intentTitle": "Du hast gesagt, du machst das auch",
+      "intentBody": "Wenn es so weit ist, schreib die Geschichte und verlinke sie hier. Erst das verbindet sie mit der Kette — eine Absicht allein ist noch keine Wirkung.",
+      "chooseStory": "Welche deiner Geschichten ist daraus entstanden?",
+      "noStoryYet": "Du hast noch keine Geschichte veröffentlicht. Schreib eine, dann erscheint sie hier.",
+      "link": "Meine Geschichte verlinken",
+      "withdrawIntent": "Doch nicht",
+      "doneTitle": "Du hast das weitergetragen",
+      "doneBody": "Deine Geschichte gehört jetzt zu dieser Kette.",
+      "withdraw": "Verlinkung lösen"
+    },
+    "declared": "Notiert. Komm wieder und verlinke deine Geschichte, sobald du sie geschrieben hast.",
+    "linked": "Verlinkt. Deine Geschichte ist Teil der Kette.",
+    "errors": {
+      "declareFailed": "Das konnte nicht gespeichert werden. Vielleicht hast du das schon erklärt.",
+      "linkFailed": "Diese Geschichte ließ sich nicht verlinken. Sie muss von dir sein und darf keine Schleife in der Kette erzeugen."
+    }
+  }
+}
