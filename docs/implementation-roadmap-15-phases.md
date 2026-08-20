@@ -1687,7 +1687,8 @@ Do not expose all private internal signals used by the matcher.
 
 ---
 
-# PHASE 12 — Organizations, municipalities & civic micro-actions
+# -> skip/deferr for now
+# PHASE 12 — Organizations, municipalities & civic micro-actions -> skip/deferr for now
 
 **Absorbs original releases:** 32, 33, 34.
 
@@ -1781,7 +1782,7 @@ Support multiple administrators later without sharing one account.
 
 ---
 
-# PHASE 13 — Impact Graph, Impact Footprint & Year of Impact
+# PHASE 13 — Impact Graph, Impact Footprint & Year of Impact 
 
 **Absorbs original releases:** 35, 36, 37.
 
@@ -1870,7 +1871,8 @@ Year summaries must obey the original privacy/consent state of included stories.
 
 ---
 
-# PHASE 14 — Business model, SaaS organizations & Open Impact Data
+# -> skip/deferr for now
+# PHASE 14 — Business model, SaaS organizations & Open Impact Data -> skip/deferr for now
 
 **Absorbs original releases:** 49, 50, 51, 52.
 
@@ -2004,7 +2006,8 @@ Before publishing open aggregates:
 
 ---
 
-# PHASE 15 — Public expansion & native mobile if justified
+# -> skip/deferr for now
+# PHASE 15 — Public expansion & native mobile if justified -> skip/deferr for now
 
 **Absorbs original releases:** 63, 64, 65.
 

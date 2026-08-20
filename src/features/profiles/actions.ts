@@ -105,10 +105,13 @@ export async function saveHelpInterestsAction(
 }
 
 /**
- * The last step, which is also what marks onboarding finished.
+ * Step 4 — who you are. Saves the identity fields and moves on.
  *
- * Completion is stored explicitly rather than inferred from "has selections",
- * because skipping every optional question is a legitimate way to finish.
+ * This used to be the last step and the thing that marked onboarding finished.
+ * It is now followed by the age question, because the alternative — asking
+ * nowhere and refusing at publish time — is what Phase 16 found: a brand-new
+ * account could not put a single thing in public, and the refusal arrived as
+ * "we could not save that".
  */
 export async function completeOnboardingAction(
   _previous: FormState,
@@ -143,7 +146,6 @@ export async function completeOnboardingAction(
       region: parsed.data.region,
       country_code: parsed.data.countryCode,
       preferred_locale: locale,
-      onboarding_completed_at: new Date().toISOString(),
     })
     .eq('id', user.id);
 
@@ -153,6 +155,47 @@ export async function completeOnboardingAction(
     p_codes: parsed.data.languages,
   });
   if (languageError) return formError('profile.errors.saveFailed');
+
+  goToStep(locale, 'age');
+}
+
+/**
+ * Step 5 — the age floor, and the end of onboarding.
+ *
+ * Two things happen here and only one of them is conditional. Onboarding is
+ * always marked finished: it is an invitation, not an exam, and somebody who
+ * would rather not answer this yet is still a member. The attestation is
+ * written only if they ticked the box, and until they do, the database refuses
+ * to let anything of theirs go public — which is the behaviour the age floor
+ * is actually for.
+ *
+ * What is deliberately not collected is a date of birth. The product needs to
+ * know the answer, not the identifier.
+ */
+export async function finishOnboardingAction(
+  _previous: FormState,
+  form: FormData,
+): Promise<FormState> {
+  if (!isSupabaseConfigured()) return NOT_CONFIGURED;
+  const locale = localeFrom(form);
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return NOT_SIGNED_IN;
+
+  const confirmed = form.get('ageConfirmed') === 'on';
+
+  const { error } = await supabase
+    .from('profiles')
+    .update({
+      onboarding_completed_at: new Date().toISOString(),
+      ...(confirmed ? { age_confirmed_at: new Date().toISOString() } : {}),
+    })
+    .eq('id', user.id);
+
+  if (error) return formError('profile.errors.saveFailed');
 
   redirect(getPathname({ href: '/', locale }));
 }

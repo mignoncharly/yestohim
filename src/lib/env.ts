@@ -81,6 +81,32 @@ export function serverEnv(): z.infer<typeof serverSchema> {
   return parsed.data;
 }
 
+/**
+ * The model provider's key, or null.
+ *
+ * Deliberately not part of `serverSchema`, and deliberately not a throw. Every
+ * AI path in this product is optional by design: the assistant returns no
+ * suggestions and the screener reports `unavailable`, which opens a case for a
+ * human rather than recording a pass. A deployment without this key is a
+ * deployment with less help and no less safety, and it should keep running.
+ *
+ * What it is not allowed to be is *invisible*. Until Phase 17 the key was read
+ * straight from `process.env` in two modules and appeared in neither
+ * `.env.example` nor here, so a deployment that had simply forgotten it
+ * degraded silently and looked identical to one that had chosen to. This is
+ * the single place that reads it, and `aiConfigured()` is how a caller — or an
+ * operator, through the staff metrics — can ask.
+ */
+export function openAiKey(): string | null {
+  const key = process.env.OPENAI_API_KEY?.trim();
+  return key ? key : null;
+}
+
+/** Whether the AI paths can do anything at all. */
+export function aiConfigured(): boolean {
+  return openAiKey() !== null;
+}
+
 /** Absolute URL builder for canonical links, OG tags and auth redirects. */
 export function absoluteUrl(path: string): string {
   const base = publicEnv.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '');

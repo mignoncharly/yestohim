@@ -2,6 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { AlertIcon, CheckIcon } from '@/components/ui/icons';
+import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import type { FormState } from '@/lib/forms/state';
 
@@ -38,7 +39,23 @@ export function FormMessage({ state }: { state: FormState }) {
       <span className="mt-0.5 shrink-0 [&>svg]:size-4">
         {isError ? <AlertIcon /> : <CheckIcon />}
       </span>
-      <span className="min-w-0">{t(state.message)}</span>
+      <span className="min-w-0">
+        {t(state.message)}
+        {/* Some refusals are not "try again". When the action knows where the
+            fix lives, the message carries the way there rather than leaving
+            somebody to find it. */}
+        {state.action ? (
+          <>
+            {' '}
+            <Link
+              href={state.action.href}
+              className="font-medium underline underline-offset-2"
+            >
+              {t(state.action.label)}
+            </Link>
+          </>
+        ) : null}
+      </span>
     </p>
   );
 }

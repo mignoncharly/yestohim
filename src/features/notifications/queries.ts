@@ -1,0 +1,106 @@
+import 'server-only';
+
+import { isSupabaseConfigured } from '@/lib/env';
+import { createClient } from '@/lib/supabase/server';
+import type { EntityType } from '@/lib/validation/enums';
+import {
+  CHANNEL_DEFAULTS,
+  NOTIFICATION_TYPES,
+  type NotificationType,
+} from '@/lib/validation/notification';
+
+export interface NotificationView {
+  id: string;
+  type: NotificationType;
+  entityType: EntityType | null;
+  entityId: string | null;
+  payload: Record<string, unknown>;
+  readAt: string | null;
+  createdAt: string;
+}
+
+export interface PreferenceRow {
+  notificationType: NotificationType;
+  inApp: boolean;
+  email: boolean;
+  push: boolean;
+}
+
+/**
+ * The notification centre.
+ *
+ * Reads only the caller's own rows, which the policy already guarantees. What
+ * comes back carries ids and counters — the words a person reads are composed
+ * from the type, in their own language, on their own screen.
+ */
+export async function listNotifications({
+  limit = 50,
+}: { limit?: number } = {}): Promise<NotificationView[]> {
+  if (!isSupabaseConfigured()) return [];
+
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from('notifications')
+    .select('id, type, entity_type, entity_id, payload, read_at, created_at')
+    .order('created_at', { ascending: false })
+    .limit(limit);
+
+  return (data ?? []).map((row) => ({
+    id: row.id,
+    type: row.type as NotificationType,
+    entityType: row.entity_type,
+    entityId: row.entity_id,
+    payload: (row.payload as Record<string, unknown>) ?? {},
+    readAt: row.read_at,
+    createdAt: row.created_at,
+  }));
+}
+
+export async function countUnread(): Promise<number> {
+  if (!isSupabaseConfigured()) return 0;
+
+  const supabase = await createClient();
+  const { count } = await supabase
+    .from('notifications')
+    .select('id', { count: 'exact', head: true })
+    .is('read_at', null);
+
+  return count ?? 0;
+}
+
+/**
+ * Preferences for every type, with the defaults filled in.
+ *
+ * A missing row means the defaults rather than "off", so the screen shows what
+ * is actually happening rather than an empty grid that implies silence.
+ */
+export async function getPreferences(profileId: string): Promise<PreferenceRow[]> {
+  const defaults = NOTIFICATION_TYPES.map((type) => ({
+    notificationType: type,
+    inApp: CHANNEL_DEFAULTS.in_app,
+    email: CHANNEL_DEFAULTS.email,
+    push: CHANNEL_DEFAULTS.push,
+  }));
+
+  if (!isSupabaseConfigured()) return defaults;
+
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from('notification_preferences')
+    .select('notification_type, in_app, email, push')
+    .eq('profile_id', profileId);
+
+  const stored = new Map((data ?? []).map((row) => [row.notification_type, row]));
+
+  return defaults.map((row) => {
+    const saved = stored.get(row.notificationType);
+    return saved
+      ? {
+          notificationType: row.notificationType,
+          inApp: saved.in_app,
+          email: saved.email,
+          push: saved.push,
+        }
+      : row;
+  });
+}

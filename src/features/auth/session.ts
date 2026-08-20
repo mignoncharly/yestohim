@@ -1,6 +1,7 @@
 import 'server-only';
 
 import { cache } from 'react';
+import { hasBetaAccess } from '@/lib/access';
 import { isSupabaseConfigured } from '@/lib/env';
 import { redirectTo } from '@/lib/i18n/redirect';
 import { createClient } from '@/lib/supabase/server';
@@ -69,7 +70,11 @@ export async function requireProfile(
   { requireOnboarding = true, next }: { requireOnboarding?: boolean; next?: string } = {},
 ): Promise<SessionProfile> {
   const profile = await getSessionProfile();
-  const gate = gateFor(profile, { requireOnboarding });
+
+  // Only asked once there is somebody to ask about: an unauthenticated visitor
+  // does not need a database round trip to be sent to the sign-in page.
+  const betaAccess = profile ? await hasBetaAccess() : true;
+  const gate = gateFor(profile, { requireOnboarding, betaAccess });
 
   if (gate.allowed) return profile as SessionProfile;
 
@@ -77,6 +82,7 @@ export async function requireProfile(
   // rather than a fallthrough. Written as ifs instead of a switch precisely
   // because there is nothing to break out of.
   if (gate.reason === 'deactivated') redirectTo(locale, '/account-deactivated');
+  if (gate.reason === 'waiting_list') redirectTo(locale, '/waiting-list');
   if (gate.reason === 'onboarding') redirectTo(locale, '/onboarding');
   redirectTo(locale, '/sign-in', next ? { next } : undefined);
 }

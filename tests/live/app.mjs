@@ -15,21 +15,27 @@
  */
 import { createClient } from '@supabase/supabase-js';
 import { readFileSync } from 'node:fs';
+import { loadEnv } from '../setup/env.mjs';
 import { execFileSync } from 'node:child_process';
 
-const env = Object.fromEntries(
-  readFileSync('.env.local', 'utf8').split('\n')
-    .filter((l) => l.includes('=') && !l.trimStart().startsWith('#'))
-    .map((l) => { const i = l.indexOf('='); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; }),
-);
+const env = loadEnv();
 const URL_ = env.NEXT_PUBLIC_SUPABASE_URL, ANON = env.NEXT_PUBLIC_SUPABASE_ANON_KEY, SVC = env.SUPABASE_SERVICE_ROLE_KEY;
 const ref = new global.URL(URL_).hostname.split('.')[0];
 const admin = createClient(URL_, SVC, { auth: { persistSession: false } });
 const anon = createClient(URL_, ANON, { auth: { persistSession: false } });
-const BASE = 'http://localhost:3130';
+// The rendered application. `run-live.mjs` starts one and points every
+// suite at it through APP_BASE_URL; the fallback is the port this suite
+// documented when each one expected its own server to be running already.
+const BASE = env.APP_BASE_URL ?? 'http://localhost:3130';
 
 const email = `ui-${Date.now()}@example.com`;
 const password = 'correct horse battery staple';
+
+// Phase 10 put the product behind a closed beta, gated in the app shell rather
+// than in any one page. A fixture account has to be on the guest list or every
+// signed-in assertion below redirects to the waiting list.
+await admin.from('beta_invitations').insert({ email });
+
 const { data: made, error: makeErr } = await admin.auth.admin.createUser({
   email, password, email_confirm: true,
   user_metadata: { display_name: 'Ulla Testerin', preferred_locale: 'de' },
@@ -110,5 +116,6 @@ r = get(`/de/impact/${story.id}`);
 check('but the author still sees it', r.code === '200', r.code);
 
 await admin.auth.admin.deleteUser(uid);
+await admin.from('beta_invitations').delete().eq('email', email);
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail === 0 ? 0 : 1);

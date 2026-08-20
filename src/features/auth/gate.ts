@@ -23,7 +23,7 @@ export interface SessionProfile {
 
 export type SessionGate =
   | { allowed: true }
-  | { allowed: false; reason: 'unauthenticated' | 'deactivated' | 'onboarding' };
+  | { allowed: false; reason: 'unauthenticated' | 'deactivated' | 'waiting_list' | 'onboarding' };
 
 /**
  * Where a signed-in person belongs right now.
@@ -31,7 +31,10 @@ export type SessionGate =
  * Route protection is a decision about state, not a list of paths, so it lives
  * in one function that every guard consults. The order matters: a deactivated
  * account is handled before onboarding, because someone whose account is
- * suspended must not be walked through a welcome flow.
+ * suspended must not be walked through a welcome flow. For the same reason the
+ * closed beta is checked before onboarding and not after — asking somebody for
+ * their interests, their city and their languages and *then* telling them they
+ * are not admitted would be taking something for nothing.
  *
  * Kept in its own module, free of `server-only`, so the rule can be tested
  * without a database, a request or a running server. The module that reads the
@@ -40,10 +43,14 @@ export type SessionGate =
  */
 export function gateFor(
   profile: SessionProfile | null,
-  { requireOnboarding = true }: { requireOnboarding?: boolean } = {},
+  {
+    requireOnboarding = true,
+    betaAccess = true,
+  }: { requireOnboarding?: boolean; betaAccess?: boolean } = {},
 ): SessionGate {
   if (!profile) return { allowed: false, reason: 'unauthenticated' };
   if (profile.status !== 'active') return { allowed: false, reason: 'deactivated' };
+  if (!betaAccess) return { allowed: false, reason: 'waiting_list' };
   if (requireOnboarding && !profile.onboardingCompletedAt) {
     return { allowed: false, reason: 'onboarding' };
   }

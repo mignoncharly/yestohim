@@ -7,7 +7,9 @@ import { getPathname } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
 import { createClient } from '@/lib/supabase/server';
 import { uploadUserAsset } from '@/lib/storage';
+import { screenAndQueue } from '@/lib/moderation';
 import { formError, formSuccess, fromZodError, type FormState } from '@/lib/forms/state';
+import { ageNotConfirmedError, isAgeAttestationRefusal } from '@/features/safety/age';
 import { localeParamSchema, uuidSchema } from '@/lib/validation/common';
 import type { ImpactTrustState, Locale } from '@/lib/validation/enums';
 import { formValues } from '@/lib/validation/profile';
@@ -196,6 +198,8 @@ export async function updateImpactAction(
     })
     .eq('id', impactId.data);
 
+  // A published story being switched to public meets the age trigger here.
+  if (isAgeAttestationRefusal(error)) return ageNotConfirmedError();
   if (error) return formError('impact.errors.saveFailed');
 
   const { data: existing } = await supabase
@@ -238,17 +242,56 @@ export async function updateImpactAction(
  * `published_at` is stamped by the database, not sent from here, so the
  * timestamp on a public story is one nobody could choose.
  */
-export async function setImpactStatusAction(form: FormData): Promise<void> {
-  if (!isSupabaseConfigured()) return;
+export async function setImpactStatusAction(
+  _previous: FormState,
+  form: FormData,
+): Promise<FormState> {
+  if (!isSupabaseConfigured()) return NOT_CONFIGURED;
   const locale = localeFrom(form);
 
   const impactId = uuidSchema.safeParse(form.get('impactId'));
   const status = form.get('status');
-  if (!impactId.success) return;
-  if (status !== 'draft' && status !== 'published' && status !== 'archived') return;
+  if (!impactId.success) return formError('impact.errors.saveFailed');
+  if (status !== 'draft' && status !== 'published' && status !== 'archived') {
+    return formError('impact.errors.saveFailed');
+  }
 
   const supabase = await createClient();
-  await supabase.from('impacts').update({ status }).eq('id', impactId.data);
+  const { error } = await supabase
+    .from('impacts')
+    .update({ status })
+    .eq('id', impactId.data);
+
+  // Publishing is exactly where the age floor applies, so this is the refusal
+  // a new account is most likely to meet. It used to be swallowed entirely:
+  // the update failed, nothing was said, and the redirect below made it look
+  // as though publishing had worked.
+  if (isAgeAttestationRefusal(error)) return ageNotConfirmedError();
+  if (error) return formError('impact.errors.saveFailed');
+
+  // Publishing is the moment a story stops being the author's alone, and the
+  // only moment it becomes eligible for screening. A draft, a private story or
+  // a community-only one is never sent anywhere — see src/lib/moderation/scope.
+  if (status === 'published') {
+    const { data: published } = await supabase
+      .from('impacts')
+      .select('title, story, visibility, status')
+      .eq('id', impactId.data)
+      .maybeSingle();
+
+    if (published) {
+      await screenAndQueue(
+        { type: 'impact', id: impactId.data },
+        {
+          title: published.title,
+          body: published.story,
+          visibility: published.visibility,
+          status: published.status,
+        },
+        'publication',
+      );
+    }
+  }
 
   revalidatePath(localePath(locale, `/impact/${impactId.data}`));
   redirect(localePath(locale, `/impact/${impactId.data}`));

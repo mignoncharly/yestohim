@@ -22,7 +22,20 @@ import type { HelpOfferView } from '../queries';
  * The message is optional. Requiring a paragraph before someone may offer to
  * carry a box would filter for eloquence rather than availability.
  */
-export function OfferHelpForm({ locale, needId }: { locale: string; needId: string }) {
+export function OfferHelpForm({
+  locale,
+  needId,
+  fromMatch = false,
+}: {
+  locale: string;
+  needId: string;
+  /**
+   * Whether the person arrived from a recommendation. Carried in the link and
+   * recorded on the offer, so matching can be judged by the help it produced.
+   * Nothing is recorded about people who arrive, look and leave.
+   */
+  fromMatch?: boolean;
+}) {
   const t = useTranslations('need.offer');
   const [state, formAction] = useActionState(offerHelpAction, IDLE_FORM_STATE);
   const fieldError = useFieldError(state);
@@ -43,6 +56,7 @@ export function OfferHelpForm({ locale, needId }: { locale: string; needId: stri
       <form action={formAction} className="flex flex-col gap-4">
         <input type="hidden" name="locale" value={locale} />
         <input type="hidden" name="needId" value={needId} />
+        {fromMatch ? <input type="hidden" name="fromMatch" value="true" /> : null}
 
         <FormMessage state={state} />
 
@@ -84,11 +98,18 @@ export function OfferRow({
   locale,
   offer,
   actor,
+  safety,
   children,
 }: {
   locale: string;
   offer: HelpOfferView;
   actor: 'helper' | 'requester';
+  /**
+   * Report, mute and block for the person on the other side, rendered by the
+   * page because only the page knows whether there is a person to act on — an
+   * anonymous requester has no id here by design.
+   */
+  safety?: React.ReactNode;
   /** The conversation, rendered by the page. */
   children?: React.ReactNode;
 }) {
@@ -134,6 +155,10 @@ export function OfferRow({
       ) : null}
 
       {children}
+
+      {safety ? (
+        <div className="mt-5 border-t border-border-subtle pt-4">{safety}</div>
+      ) : null}
     </Card>
   );
 }

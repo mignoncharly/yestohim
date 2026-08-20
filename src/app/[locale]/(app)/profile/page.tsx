@@ -22,6 +22,9 @@ import { Card } from '@/components/ui/card';
 import { SubmitButton } from '@/components/forms/submit-button';
 import { claimNominationsAction } from '@/features/communities/actions';
 import { countPendingNominations } from '@/features/communities/queries';
+import { FootprintPanel } from '@/features/footprint/components/footprint-panel';
+import { getFootprint } from '@/features/footprint/queries';
+import { isStaff } from '@/lib/access';
 import { Link } from '@/lib/i18n/navigation';
 import { redirectTo } from '@/lib/i18n/redirect';
 import type { LocaleRouteProps } from '@/lib/i18n/metadata';
@@ -57,17 +60,39 @@ export default async function ProfilePage({ params }: LocaleRouteProps) {
     redirectTo(locale, '/onboarding');
   }
 
-  const [profile, stories, recognitions, pendingRecognitions, pendingConsents, nominations, t, hero] =
-    await Promise.all([
-      getProfileDetail(session.id),
-      listImpactsByAuthor(session.id),
-      listRecognitionsFor(session.id),
-      listPendingRecognitions(session.id),
-      listPendingBeneficiaryConsents(session.id),
-      countPendingNominations(),
-      getTranslations({ locale, namespace: 'profile.sections' }),
-      getTranslations({ locale, namespace: 'community.claim' }),
-    ]);
+  const [
+    profile,
+    stories,
+    recognitions,
+    pendingRecognitions,
+    pendingConsents,
+    nominations,
+    t,
+    hero,
+    footprint,
+    tYear,
+    staff,
+    admin,
+    tStaff,
+    tMetrics,
+    tSettings,
+  ] = await Promise.all([
+    getProfileDetail(session.id),
+    listImpactsByAuthor(session.id),
+    listRecognitionsFor(session.id),
+    listPendingRecognitions(session.id),
+    listPendingBeneficiaryConsents(session.id),
+    countPendingNominations(),
+    getTranslations({ locale, namespace: 'profile.sections' }),
+    getTranslations({ locale, namespace: 'community.claim' }),
+    getFootprint(session.id),
+    getTranslations({ locale, namespace: 'year' }),
+    isStaff('moderator'),
+    isStaff('admin'),
+    getTranslations({ locale, namespace: 'staff' }),
+    getTranslations({ locale, namespace: 'metrics' }),
+    getTranslations({ locale, namespace: 'profile.settings' }),
+  ]);
 
   if (!profile) {
     return <SignedOutProfile />;
@@ -97,6 +122,11 @@ export default async function ProfilePage({ params }: LocaleRouteProps) {
         beneficiaryConsents={pendingConsents}
       />
 
+      {/* Your own footprint, without the "counted from what you can see"
+          note — telling somebody that about their own work is confusing, and
+          on their own profile the reader and the subject are the same. */}
+      <FootprintPanel locale={locale} entries={footprint} showReaderNote={false} />
+
       <ProfileView
         profile={profile}
         isOwner
@@ -118,6 +148,61 @@ export default async function ProfilePage({ params }: LocaleRouteProps) {
           <RecognitionList recognitions={recognitions} emptyHint={t('recognitionsEmptyOwn')} />
         }
       />
+
+      {/* Your Year of Impact. Reachable from your own profile and nowhere
+          else, because there is no version of it about somebody else. */}
+      <div className="flex justify-center border-t border-border-subtle pt-6">
+        <Link href="/year" className={buttonClassName({ variant: 'secondary', size: 'sm' })}>
+          {tYear('title', { year: new Date().getFullYear() })}
+        </Link>
+      </div>
+
+      {/* The way into the moderation queue, for the handful of people who have
+          one. Deliberately here and not in the navigation: moderating is
+          something a person does occasionally, not a place they live. */}
+      {staff ? (
+        <div className="flex flex-wrap justify-center gap-3 border-t border-border-subtle pt-6">
+          <Link href="/staff" className={buttonClassName({ variant: 'secondary', size: 'sm' })}>
+            {tStaff('title')}
+          </Link>
+          {admin ? (
+            <Link
+              href="/staff/metrics"
+              className={buttonClassName({ variant: 'quiet', size: 'sm' })}
+            >
+              {tMetrics('title')}
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
+
+      {/* Settings. Three destinations that had no way in at all before Phase
+          16 — including the one that holds the age attestation, without which
+          nothing an account writes can be published publicly. A setting nobody
+          can navigate to is a setting that does not exist. */}
+      <nav
+        aria-label={tSettings('title')}
+        className="flex flex-wrap justify-center gap-3 border-t border-border-subtle pt-6"
+      >
+        <Link
+          href="/settings/privacy"
+          className={buttonClassName({ variant: 'quiet', size: 'sm' })}
+        >
+          {tSettings('privacy')}
+        </Link>
+        <Link
+          href="/settings/safety"
+          className={buttonClassName({ variant: 'quiet', size: 'sm' })}
+        >
+          {tSettings('safety')}
+        </Link>
+        <Link
+          href="/notifications/preferences"
+          className={buttonClassName({ variant: 'quiet', size: 'sm' })}
+        >
+          {tSettings('notifications')}
+        </Link>
+      </nav>
 
       <div className="flex justify-center border-t border-border-subtle pt-6">
         <SignOutButton locale={locale} variant="quiet" />

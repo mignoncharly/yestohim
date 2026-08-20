@@ -8,6 +8,11 @@ import { ImpactCard } from '@/features/impact/components/impact-card';
 import { RecognitionList } from '@/features/impact/components/recognition-list';
 import { listImpactsByAuthor, listRecognitionsFor } from '@/features/impact/queries';
 import { Card } from '@/components/ui/card';
+import { SafetyControls } from '@/features/safety/components/safety-controls';
+import { TrustSignals } from '@/features/safety/components/trust-signals';
+import { hasMuted, listTrustSignals } from '@/features/safety/queries';
+import { FootprintPanel } from '@/features/footprint/components/footprint-panel';
+import { getFootprint } from '@/features/footprint/queries';
 import { uuidSchema } from '@/lib/validation/common';
 
 interface PersonPageProps {
@@ -49,22 +54,37 @@ export default async function PersonPage({ params }: PersonPageProps) {
   const parsed = uuidSchema.safeParse(id);
   if (!parsed.success) notFound();
 
-  const [profile, viewer, stories, recognitions, t] = await Promise.all([
-    getProfileDetail(parsed.data),
-    getSessionProfile(),
-    listImpactsByAuthor(parsed.data),
-    listRecognitionsFor(parsed.data),
-    getTranslations({ locale, namespace: 'profile.sections' }),
-  ]);
+  const [profile, viewer, stories, recognitions, signals, footprint, muted, t] =
+    await Promise.all([
+      getProfileDetail(parsed.data),
+      getSessionProfile(),
+      listImpactsByAuthor(parsed.data),
+      listRecognitionsFor(parsed.data),
+      listTrustSignals(parsed.data),
+      getFootprint(parsed.data),
+      hasMuted(parsed.data),
+      getTranslations({ locale, namespace: 'profile.sections' }),
+    ]);
 
   if (!profile) notFound();
 
   // Reaching your own profile through /people/<your id> is not an error, but
   // the owner's view is the better one.
+  const isOwner = viewer?.id === profile.id;
+
   return (
+    <div className="flex flex-col gap-6">
+      {/* Evidence-based labels, above the stories they were derived from. */}
+      <TrustSignals signals={signals} />
+
+      {/* Five dimensions, counted from what this reader may see — which is why
+          two people can legitimately see different numbers here, and why the
+          figures cannot be collected into a ranking. */}
+      <FootprintPanel locale={locale} entries={footprint} />
+
     <ProfileView
       profile={profile}
-      isOwner={viewer?.id === profile.id}
+      isOwner={isOwner}
       stories={
         stories.length === 0 ? undefined : (
           <Card as="section">
@@ -81,5 +101,14 @@ export default async function PersonPage({ params }: PersonPageProps) {
         recognitions.length === 0 ? undefined : <RecognitionList recognitions={recognitions} />
       }
     />
+
+      {/* Quiet, and at the bottom. A report or block control competing for
+          attention with the profile teaches people to reach for it. */}
+      {viewer && !isOwner ? (
+        <div className="border-t border-border-subtle pt-6">
+          <SafetyControls locale={locale} profileId={profile.id} isMuted={muted} />
+        </div>
+      ) : null}
+    </div>
   );
 }

@@ -72,3 +72,44 @@ describe('gateFor', () => {
     ).toEqual({ allowed: false, reason: 'deactivated' });
   });
 });
+
+describe('gateFor during the closed beta', () => {
+  it('lets an invited person through', () => {
+    expect(gateFor(profile(), { betaAccess: true })).toEqual({ allowed: true });
+  });
+
+  it('sends an uninvited person to the waiting list', () => {
+    expect(gateFor(profile(), { betaAccess: false })).toEqual({
+      allowed: false,
+      reason: 'waiting_list',
+    });
+  });
+
+  it('checks the waiting list before onboarding', () => {
+    // The order is the whole point: asking somebody for their interests, their
+    // city and their languages and only then telling them they are not
+    // admitted would be taking something and giving nothing back.
+    const both = profile({ onboardingCompletedAt: null });
+    expect(gateFor(both, { betaAccess: false })).toEqual({
+      allowed: false,
+      reason: 'waiting_list',
+    });
+  });
+
+  it('still checks the account state first', () => {
+    expect(
+      gateFor(profile({ status: 'suspended' }), { betaAccess: false }),
+    ).toEqual({ allowed: false, reason: 'deactivated' });
+  });
+
+  it('does not gate a visitor, who has no account to admit', () => {
+    expect(gateFor(null, { betaAccess: false })).toEqual({
+      allowed: false,
+      reason: 'unauthenticated',
+    });
+  });
+
+  it('defaults to open, so an unrelated caller cannot lock people out', () => {
+    expect(gateFor(profile())).toEqual({ allowed: true });
+  });
+});

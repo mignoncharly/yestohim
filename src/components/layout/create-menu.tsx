@@ -21,9 +21,10 @@ import { cn } from '@/lib/utils/cn';
  * first. Asking for help must never read as the lesser option next to
  * announcing what you have already done.
  *
- * All three intents are live. `href` is what distinguishes an intent that
- * works from one still being explained, so a future addition can appear here
- * with a null href and describe itself without pretending to be ready.
+ * All three intents are live, and the "coming soon" branch that used to sit
+ * under them is gone. It described nothing — every intent has had a
+ * destination since Phase 6 — and copy that promises a future feature to
+ * nobody is how a product starts reading as unfinished.
  */
 const INTENTS = [
   { key: 'need', Icon: HelpingHandIcon, href: '/needs/new' },
@@ -84,23 +85,17 @@ export function CreateButton({ expanded = false }: { expanded?: boolean }) {
                     <p className="mt-1 text-sm text-text-muted">
                       {t(`intents.${key}.description`)}
                     </p>
-                    {href ? (
-                      <Link
-                        href={href}
-                        onClick={() => setOpen(false)}
-                        className={buttonClassName({
-                          variant: 'secondary',
-                          size: 'sm',
-                          className: 'mt-3',
-                        })}
-                      >
-                        {t('start')}
-                      </Link>
-                    ) : (
-                      <p className="mt-2 text-xs font-medium text-text-muted">
-                        {t('comingSoon')}
-                      </p>
-                    )}
+                    <Link
+                      href={href}
+                      onClick={() => setOpen(false)}
+                      className={buttonClassName({
+                        variant: 'secondary',
+                        size: 'sm',
+                        className: 'mt-3',
+                      })}
+                    >
+                      {t('start')}
+                    </Link>
                   </div>
                 </div>
               </Card>

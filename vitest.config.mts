@@ -47,17 +47,37 @@ export default defineConfig({
         },
       },
       {
-        resolve: { alias },
+        resolve: {
+          alias: {
+            ...alias,
+            // See the stub for why the guard is aliased rather than removed.
+            'server-only': resolve(import.meta.dirname, './tests/setup/server-only-stub.ts'),
+          },
+        },
         test: {
-          name: 'integration',
+          name: 'live',
           environment: 'node',
           globals: true,
-          include: ['tests/integration/**/*.test.ts'],
-          testTimeout: 30_000,
-          hookTimeout: 30_000,
+          include: ['tests/live/**/*.test.ts'],
+          // These talk to real services over the network.
+          testTimeout: 60_000,
+          hookTimeout: 60_000,
           fileParallelism: false,
         },
       },
+      /*
+       * There is deliberately no `integration` project here.
+       *
+       * There was one, matching `tests/integration/**` — a directory that has
+       * never existed. `npm run test:integration` therefore reported success
+       * over zero files while the real integration coverage sat in
+       * `tests/live/` behind a different command, which is a worse outcome
+       * than having no such command at all.
+       *
+       * `test:integration` is now an alias for `test:live`. If a
+       * vitest-shaped integration project is ever wanted, it goes here and the
+       * script points back at it.
+       */
     ],
   },
 });

@@ -20,6 +20,10 @@ import {
   getRipple,
 } from '@/features/ripple/queries';
 import { listImpactsByAuthor } from '@/features/impact/queries';
+import { ReportDialog } from '@/features/safety/components/report-dialog';
+import { ShareCard } from '@/features/sharing/components/share-card';
+import { isShareable } from '@/features/sharing/shareable';
+import { absoluteUrl } from '@/lib/env';
 import { Link } from '@/lib/i18n/navigation';
 import { uuidSchema } from '@/lib/validation/common';
 
@@ -48,19 +52,37 @@ export async function generateMetadata({ params }: ImpactPageProps): Promise<Met
   return {
     title: impact.title,
     description: impact.story.slice(0, 160),
-    // Only a published, public story is even a candidate for indexing, and
-    // even then the decision belongs to the public-surface work in Phase 8.
-    robots:
-      impact.visibility === 'public' && impact.status === 'published'
-        ? undefined
-        : { index: false, follow: false },
-    openGraph: {
-      title: impact.title,
-      // Deliberately not the photographs: an OG image is fetched by every chat
-      // app that sees the link, which would put a private bucket object behind
-      // a cache nobody here controls.
-      description: t('shareDescription'),
-    },
+    // One predicate decides indexing, Open Graph and the share buttons alike.
+    // Writing the condition three times would mean three chances to write it
+    // slightly differently, and the different one would be the leak.
+    robots: isShareable(impact) ? undefined : { index: false, follow: false },
+    alternates: isShareable(impact)
+      ? { canonical: `/${locale}/impact/${impact.id}` }
+      : undefined,
+    openGraph: isShareable(impact)
+      ? {
+          type: 'article',
+          title: impact.title,
+          // Deliberately not the photographs: they live in a private bucket
+          // behind signed URLs, and an OG image is cached by every service
+          // that touches the link. `opengraph-image.tsx` draws a card from
+          // the action instead.
+          description: t('shareDescription'),
+          url: absoluteUrl(`/${locale}/impact/${impact.id}`),
+          publishedTime: impact.publishedAt ?? undefined,
+          // Referenced explicitly, and only here. Next's `opengraph-image`
+          // file convention would attach this tag to every story under the
+          // route, including ones that may not be shared.
+          images: [
+            {
+              url: absoluteUrl(`/${locale}/impact/${impact.id}/share-image`),
+              width: 1200,
+              height: 630,
+              alt: impact.title,
+            },
+          ],
+        }
+      : undefined,
   };
 }
 
@@ -95,8 +117,37 @@ export default async function ImpactPage({ params }: ImpactPageProps) {
           .map((story) => ({ id: story.id, title: story.title }))
       : [];
 
+  const shareable = isShareable(impact);
+  const peopleReached = impact.beneficiaries.reduce(
+    (total, beneficiary) => total + (beneficiary.peopleCount ?? 0),
+    0,
+  );
+
   return (
     <div className="flex flex-col gap-6">
+      {/*
+        Structured data only for a story that is genuinely public. Schema.org
+        is a machine-readable copy of the page, so it must never describe
+        something the page would not show a stranger.
+      */}
+      {shareable ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Article',
+              headline: impact.title,
+              datePublished: impact.publishedAt ?? undefined,
+              author: impact.authorName
+                ? { '@type': 'Person', name: impact.authorName }
+                : undefined,
+              url: absoluteUrl(`/${locale}/impact/${impact.id}`),
+            }),
+          }}
+        />
+      ) : null}
+
       <ImpactView impact={impact} isAuthor={isAuthor} />
 
       {/* Four separate statements about what this action did, never summed
@@ -150,6 +201,23 @@ export default async function ImpactPage({ params }: ImpactPageProps) {
         </Card>
       ) : null}
 
+      {/* Offered only when the story may actually leave this product. */}
+      {shareable ? (
+        <ShareCard
+          url={absoluteUrl(`/${locale}/impact/${impact.id}`)}
+          headline={
+            peopleReached > 0
+              ? t('sharing.reached', { count: peopleReached })
+              : impact.title
+          }
+          attribution={
+            impact.authorName
+              ? t('sharing.initiatedBy', { name: impact.authorName })
+              : t('sharing.initiatedBySomeone')
+          }
+        />
+      ) : null}
+
       {isAuthor ? (
         <div className="flex justify-center border-t border-border-subtle pt-6">
           <Link
@@ -158,6 +226,15 @@ export default async function ImpactPage({ params }: ImpactPageProps) {
           >
             {t('edit.title')}
           </Link>
+        </div>
+      ) : null}
+
+      {/* A fabricated Impact Story is one of the eight things `file_report`
+          accepts and, until Phase 16, one of the seven with nowhere to say so.
+          Quiet and last, like every other report control. */}
+      {viewer && !isAuthor ? (
+        <div className="flex justify-center border-t border-border-subtle pt-6">
+          <ReportDialog locale={locale} entityType="impact" entityId={impact.id} />
         </div>
       ) : null}
     </div>

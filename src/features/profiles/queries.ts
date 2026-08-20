@@ -40,6 +40,15 @@ export interface ProfileDetail extends ProfileTaxonomies {
   status: EntityStatus;
   isDiscoverable: boolean;
   onboardingCompletedAt: string | null;
+  /**
+   * When this person attested to meeting the minimum age, or null.
+   *
+   * Selected because a screen has to be able to tell somebody whether they
+   * have done it. It was missing for three phases, and the settings page read
+   * it through an `as unknown as` cast that made a permanent "not confirmed"
+   * look like a working feature to `tsc`.
+   */
+  ageConfirmedAt: string | null;
 }
 
 export const EMPTY_TAXONOMIES: ProfileTaxonomies = {
@@ -116,7 +125,7 @@ export async function getProfileDetail(profileId: string): Promise<ProfileDetail
   const { data } = await supabase
     .from('profiles')
     .select(
-      'id, display_name, mission, avatar_path, city, region, country_code, preferred_locale, visibility, status, is_discoverable, onboarding_completed_at',
+      'id, display_name, mission, avatar_path, city, region, country_code, preferred_locale, visibility, status, is_discoverable, onboarding_completed_at, age_confirmed_at',
     )
     .eq('id', profileId)
     .maybeSingle();
@@ -138,6 +147,7 @@ export async function getProfileDetail(profileId: string): Promise<ProfileDetail
     status: data.status,
     isDiscoverable: data.is_discoverable,
     onboardingCompletedAt: data.onboarding_completed_at,
+    ageConfirmedAt: data.age_confirmed_at,
     ...taxonomies,
   };
 }

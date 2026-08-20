@@ -36,6 +36,11 @@ insert into auth.users (id, email, raw_user_meta_data) values
   (:'cem',  'cem-chain@example.com',  '{"display_name":"Cem"}'),
   (:'nosy', 'nosy-chain@example.com', '{"display_name":"Nosy"}');
 
+-- The age floor from Phase 9: publishing to a public surface requires the
+-- attestation a real signup collects. Set here as the owner, once, so the
+-- checks below exercise the flow a person can actually perform.
+update public.profiles set age_confirmed_at = now() where age_confirmed_at is null;
+
 set local role authenticated;
 
 -- Karl starts something in Herzberg.

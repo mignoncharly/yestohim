@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     'coverage/**',
     'next-env.d.ts',
     'supabase/.temp/**',
+    // Deno, not Node: deployed on its own and typechecked by the Supabase CLI.
+    'supabase/functions/**',
   ]),
   {
     rules: {

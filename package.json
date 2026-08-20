@@ -15,13 +15,16 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --project unit",
     "test:unit": "vitest run --project unit",
-    "test:integration": "vitest run --project integration",
+    "test:integration": "npm run test:live",
     "test:watch": "vitest --project unit",
     "db:test": "node scripts/db-test.mjs",
-    "test:live": "node tests/live/loop.mjs",
+    "test:live": "node scripts/run-live.mjs",
+    "email:send": "node scripts/send-emails.mjs",
+    "test:screening": "vitest run --project live",
     "db:types": "supabase gen types typescript --linked --schema public > src/types/database.ts",
     "db:push": "supabase db push",
-    "verify": "npm run lint && npm run typecheck && npm run test && npm run build"
+    "verify": "npm run lint && npm run typecheck && npm run test && npm run db:test && npm run build",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.4",
@@ -36,6 +39,7 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.62.1",
     "@tailwindcss/postcss": "^4",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",

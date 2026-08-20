@@ -32,7 +32,29 @@ function psql(url, args, { capture = false } = {}) {
   });
 }
 
+/**
+ * No database: skip on a laptop, fail in CI.
+ *
+ * The skip is what keeps `npm run verify` runnable for somebody who has just
+ * cloned the repository, and it is also how twelve suites of negative access
+ * cases — the only place they are written down — went a whole release without
+ * running while the summary said everything passed.
+ *
+ * `CI` is set by every runner there is. Where it is set, a policy suite that
+ * cannot run is a failure, because the entire reason for running it there is
+ * that nobody is watching the output.
+ */
 function skip(reason) {
+  if (process.env.CI) {
+    console.error(`db:test cannot run — ${reason}`);
+    console.error(
+      'CI is set, so this is a failure rather than a skip: the policy suites are ' +
+        'the only place the negative access cases exist. Start a PostgreSQL service ' +
+        'and set DB_TEST_URL. See .github/workflows/ci.yml.',
+    );
+    process.exit(1);
+  }
+
   console.log(`db:test skipped — ${reason}`);
   console.log('Set DB_TEST_URL to a PostgreSQL server to run the policy checks.');
   process.exit(0);

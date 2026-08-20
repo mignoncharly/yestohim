@@ -29,6 +29,11 @@ insert into auth.users (id, email, raw_user_meta_data) values
   (:'ada', 'ada@example.com', '{"display_name":"Ada"}'),
   (:'bo',  'bo@example.com',  '{"display_name":"Bo"}');
 
+-- The age floor from Phase 9: publishing to a public surface requires the
+-- attestation a real signup collects. Set here as the owner, once, so the
+-- checks below exercise the flow a person can actually perform.
+update public.profiles set age_confirmed_at = now() where age_confirmed_at is null;
+
 -- Ada is in Mainz and cares about education; Bo is elsewhere and does not.
 update public.profiles set city = 'Mainz', region = 'Rheinland-Pfalz' where id = :'ada';
 update public.profiles set city = 'Hamburg' where id = :'bo';

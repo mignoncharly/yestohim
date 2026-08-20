@@ -23,6 +23,9 @@ import {
   listCommunityMembers,
 } from '@/features/communities/queries';
 import { getPublicAvatarUrl } from '@/features/profiles/avatar';
+import { ReportDialog } from '@/features/safety/components/report-dialog';
+import { absoluteUrl } from '@/lib/env';
+import { routing } from '@/lib/i18n/routing';
 import { Link } from '@/lib/i18n/navigation';
 
 interface CommunityPageProps {
@@ -36,12 +39,39 @@ export async function generateMetadata({ params }: CommunityPageProps): Promise<
 
   const t = await getTranslations({ locale, namespace: 'community' });
 
+  const isPublic = community.visibility === 'public';
+
   return {
     title: community.name,
     description: community.description ?? t('shareDescription'),
-    // A community page names its members. Indexing is a Phase 8 decision made
-    // together with the rest of the public surface, not a default.
-    robots: { index: false, follow: false },
+    /*
+     * Indexing, decided rather than deferred.
+     *
+     * `sitemap.ts` has been submitting every public, active community to
+     * crawlers with three language alternates while this returned `noindex`
+     * unconditionally — a contradiction that told search engines to fetch a
+     * page and then throw it away. Phase 16 resolves it in favour of indexing,
+     * because a public community is a public thing: it is how a newcomer to a
+     * city finds the people already there, which is the discovery path the
+     * product is for.
+     *
+     * A non-public community is a different matter entirely, and the policies
+     * already return nothing for one — so this is belt and braces on a page a
+     * crawler cannot read anyway. Member lists are invisible from outside
+     * regardless of this header.
+     */
+    robots: isPublic ? undefined : { index: false, follow: false },
+    alternates: isPublic
+      ? {
+          canonical: absoluteUrl(`/${locale}/communities/${slug}`),
+          languages: Object.fromEntries(
+            routing.locales.map((code) => [
+              code,
+              absoluteUrl(`/${code}/communities/${slug}`),
+            ]),
+          ),
+        }
+      : undefined,
   };
 }
 
@@ -252,6 +282,14 @@ export default async function CommunityPage({ params }: CommunityPageProps) {
         <h2 className="text-base font-semibold">{t('sections.activities')}</h2>
         <p className="mt-1 text-sm text-text-muted">{t('sections.activitiesPending')}</p>
       </Card>
+
+      {/* A community name and description are public free text written by one
+          person about a group of people. Somewhere to say so. */}
+      {viewer ? (
+        <div className="flex justify-center border-t border-border-subtle pt-6">
+          <ReportDialog locale={locale} entityType="community" entityId={community.id} />
+        </div>
+      ) : null}
     </div>
   );
 }

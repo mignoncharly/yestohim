@@ -189,6 +189,27 @@ export type ReportReason = (typeof REPORT_REASONS)[number];
 export const REPORT_STATUSES = ['open', 'reviewing', 'resolved', 'dismissed'] as const;
 export type ReportStatus = (typeof REPORT_STATUSES)[number];
 
+/**
+ * How a moderation case came to exist.
+ *
+ * `report` is a person saying "look at this". `automated` is the screener's
+ * suspicion — including its own unavailability, because "we could not check
+ * this" is a different fact from "this is fine". `proactive` is a moderator
+ * opening a case with nobody having asked.
+ *
+ * This one is worth a note: it is the enum that was missing from this file for
+ * three phases, and the missing mirror was what let the queue render
+ * `staff.source.automated` as a MISSING_MESSAGE error to whoever was reviewing.
+ * Nothing is a taxonomy just because a person sees it — it is a taxonomy
+ * because the database has a closed set of values for it.
+ */
+export const MODERATION_SOURCES = ['report', 'automated', 'proactive'] as const;
+export type ModerationSource = (typeof MODERATION_SOURCES)[number];
+
+/** Platform staff. Two levels, and neither is a product-visible role. */
+export const STAFF_ROLES = ['moderator', 'admin'] as const;
+export type StaffRole = (typeof STAFF_ROLES)[number];
+
 /** Generic lifecycle for accounts and long-lived records. */
 export const ENTITY_STATUSES = ['active', 'suspended', 'deactivated'] as const;
 export type EntityStatus = (typeof ENTITY_STATUSES)[number];
@@ -234,6 +255,8 @@ export const impactRelationTypeSchema = z.enum(IMPACT_RELATION_TYPES);
 export const replicationStatusSchema = z.enum(REPLICATION_STATUSES);
 export const reportReasonSchema = z.enum(REPORT_REASONS);
 export const reportStatusSchema = z.enum(REPORT_STATUSES);
+export const moderationSourceSchema = z.enum(MODERATION_SOURCES);
+export const staffRoleSchema = z.enum(STAFF_ROLES);
 export const entityStatusSchema = z.enum(ENTITY_STATUSES);
 export const entityTypeSchema = z.enum(ENTITY_TYPES);
 
@@ -260,7 +283,14 @@ export const TAXONOMY_NAMESPACES = {
   communityType: 'taxonomy.communityType',
   communityRole: 'taxonomy.communityRole',
   contributionMode: 'taxonomy.contributionMode',
+  reportReason: 'taxonomy.reportReason',
   impactCategory: 'taxonomy.impactCategory',
+  // The one namespace that does not live under `taxonomy.`, because the copy
+  // belongs to the moderation queue and is read by nobody else. It is listed
+  // here anyway: what makes a closed set belong in this table is that the
+  // database constrains it and a human reads it, not where the key happens to
+  // sit. Leaving it out is what produced `MISSING_MESSAGE: staff.source.automated`.
+  moderationSource: 'staff.source',
 } as const;
 
 export type TaxonomyNamespace = keyof typeof TAXONOMY_NAMESPACES;

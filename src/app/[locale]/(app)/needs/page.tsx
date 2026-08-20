@@ -5,6 +5,8 @@ import { buttonClassName } from '@/components/ui/button';
 import { EmptyState } from '@/components/ui/empty-state';
 import { HelpingHandIcon } from '@/components/ui/icons';
 import { getSessionProfile } from '@/features/auth/session';
+import { MatchList } from '@/features/matching/components/match-list';
+import { listMatches } from '@/features/matching/queries';
 import { NeedCard } from '@/features/needs/components/need-card';
 import { listNeedsByAuthor, listOpenNeeds } from '@/features/needs/queries';
 import { Link } from '@/lib/i18n/navigation';
@@ -28,9 +30,11 @@ export default async function NeedsPage({ params }: LocaleRouteProps) {
   setRequestLocale(locale);
 
   const session = await getSessionProfile();
-  const [needs, mine, t] = await Promise.all([
+  const [needs, mine, matches, t] = await Promise.all([
     listOpenNeeds(),
     session ? listNeedsByAuthor(session.id) : Promise.resolve([]),
+    // Signed out there is nobody to match, and nothing to ask the database.
+    session ? listMatches() : Promise.resolve([]),
     getTranslations({ locale, namespace: 'pages.needs' }),
   ]);
 
@@ -49,6 +53,13 @@ export default async function NeedsPage({ params }: LocaleRouteProps) {
       />
 
       <div className="flex flex-col gap-6">
+        {/*
+          Above the full list, below your own requests. Matching reorders what
+          is already on this page; putting it at the top would make it look
+          like a separate, better feed.
+        */}
+        <MatchList locale={locale} matches={matches} />
+
         {mine.length > 0 ? (
           <Card as="section">
             <h2 className="mb-4 text-base font-semibold">{t('yours')}</h2>

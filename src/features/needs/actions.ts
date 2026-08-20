@@ -7,6 +7,8 @@ import { getPathname } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
 import { createClient } from '@/lib/supabase/server';
 import { formError, formSuccess, fromZodError, type FormState } from '@/lib/forms/state';
+import { ageNotConfirmedError, isAgeAttestationRefusal } from '@/features/safety/age';
+import { screenAndQueue } from '@/lib/moderation';
 import { localeParamSchema, uuidSchema } from '@/lib/validation/common';
 import type { Locale } from '@/lib/validation/enums';
 import { formValues } from '@/lib/validation/profile';
@@ -114,7 +116,25 @@ export async function createNeedAction(
     .select('id')
     .single();
 
+  // The age floor. A public request by an account that has not confirmed it
+  // is refused by a trigger, and that refusal deserves a sentence somebody can
+  // act on rather than "we could not save that".
+  if (isAgeAttestationRefusal(error)) return ageNotConfirmedError();
   if (error || !created) return formError('need.errors.saveFailed');
+
+  // A Need has no draft state — it is live as soon as it exists — so a public
+  // one is screenable immediately. A community-only or private request is not
+  // sent anywhere.
+  await screenAndQueue(
+    { type: 'need', id: created.id },
+    {
+      title: parsed.data.title,
+      body: parsed.data.description,
+      visibility: parsed.data.visibility,
+      status: 'published',
+    },
+    'publication',
+  );
 
   redirect(localePath(locale, `/needs/${created.id}`));
 }
@@ -152,6 +172,8 @@ export async function updateNeedAction(
     })
     .eq('id', needId.data);
 
+  // Same trigger, reached the other way: a private request being made public.
+  if (isAgeAttestationRefusal(error)) return ageNotConfirmedError();
   if (error) return formError('need.errors.saveFailed');
 
   revalidatePath(localePath(locale, `/needs/${needId.data}`));
@@ -182,6 +204,10 @@ export async function offerHelpAction(
     need_id: parsed.data.needId,
     helper_id: user.id,
     message: parsed.data.message,
+    // Phase 11. Set from a query parameter the recommendation link carries, so
+    // "did matching produce help" is answerable without recording what anybody
+    // was shown or what they scrolled past.
+    from_match: form.get('fromMatch') === 'true',
   });
 
   if (error) {

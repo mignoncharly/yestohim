@@ -1,0 +1,134 @@
+name: Staging
+
+# Everything that needs a real Supabase project, and therefore secrets.
+#
+# Kept out of `ci.yml` on purpose. A pull request from a fork gets no secrets,
+# and a job that quietly turns green because its credentials were empty is
+# exactly the kind of check this repository has already been caught having. So
+# these run on `main` and on demand, against a project that exists to be
+# damaged, and they say plainly when they cannot run.
+#
+# Required repository secrets — see docs/environments.md:
+#   STAGING_SUPABASE_URL
+#   STAGING_SUPABASE_ANON_KEY
+#   STAGING_SUPABASE_SERVICE_ROLE_KEY
+#   STAGING_SUPABASE_DB_URL      (direct connection, for migrations)
+# Optional:
+#   STAGING_OPENAI_API_KEY       (the AI suites skip themselves without it)
+#   VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID  (preview deployment)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  # Never two of these at once: the suites create accounts, count rows and
+  # delete what they made. Two runs against one project is a race, not a test.
+  group: staging
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    name: credentials present
+    runs-on: ubuntu-latest
+    outputs:
+      configured: ${{ steps.check.outputs.configured }}
+    steps:
+      - id: check
+        env:
+          URL: ${{ secrets.STAGING_SUPABASE_URL }}
+          KEY: ${{ secrets.STAGING_SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          if [ -n "$URL" ] && [ -n "$KEY" ]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Staging secrets are not configured; the live and browser suites did not run."
+          fi
+
+  verify:
+    name: migrations · live · browser
+    runs-on: ubuntu-latest
+    needs: guard
+    if: needs.guard.outputs.configured == 'true'
+
+    env:
+      NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3100
+      NEXT_PUBLIC_APP_ENV: staging
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.STAGING_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.STAGING_SUPABASE_ANON_KEY }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.STAGING_SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_DB_URL: ${{ secrets.STAGING_SUPABASE_DB_URL }}
+      OPENAI_API_KEY: ${{ secrets.STAGING_OPENAI_API_KEY }}
+      # E2E_BASE_URL is deliberately unset: without it, playwright.config.ts
+      # starts and stops its own server, and `run-live.mjs` starts its own.
+      # Nothing here depends on a server somebody left running.
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Apply migrations to staging
+        if: env.SUPABASE_DB_URL != ''
+        run: supabase db push --db-url "$SUPABASE_DB_URL"
+
+      - name: Build
+        run: npm run build
+
+      - name: Live suites
+        # Starts its own copy of the application for the two suites that drive
+        # the rendered pages, and stops it afterwards.
+        run: npm run test:live
+
+      - name: Browser suites
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+
+      - name: Keep the traces from a failed run
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: test-results/
+          retention-days: 7
+
+  preview:
+    name: preview deployment
+    runs-on: ubuntu-latest
+    needs: verify
+    # Production is somebody deciding, not a branch merging. This publishes a
+    # preview; promoting it is a separate, deliberate act.
+    if: success()
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Deploy a preview
+        if: ${{ secrets.VERCEL_TOKEN != '' }}
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: npx vercel@latest deploy --yes --token "${{ secrets.VERCEL_TOKEN }}"
+
+      - name: No deployment target configured
+        if: ${{ secrets.VERCEL_TOKEN == '' }}
+        run: echo "::notice::VERCEL_TOKEN is not set; nothing was deployed."

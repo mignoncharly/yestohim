@@ -18,6 +18,7 @@ import {
 import { MAX_STORY_LENGTH, MAX_TITLE_LENGTH } from '@/lib/validation/common';
 import { MAX_BENEFICIARY_LABEL_LENGTH } from '@/lib/validation/impact';
 import { createImpactAction, updateImpactAction } from '../actions';
+import { AssistPanel } from './assist-panel';
 import type { ImpactDetail } from '../queries';
 
 /**
@@ -104,6 +105,13 @@ export function ImpactForm({
               />
             )}
           </Field>
+
+          {/*
+            The assistant sits under the story and not above it, because it has
+            nothing to say until something has been written. Putting it first
+            would suggest that writing this is a task you need help starting.
+          */}
+          <AssistPanel locale={locale} impactId={impact?.id ?? null} />
         </div>
       </Card>
 

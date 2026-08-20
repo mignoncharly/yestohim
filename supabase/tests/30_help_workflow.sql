@@ -23,6 +23,11 @@ insert into auth.users (id, email, raw_user_meta_data) values
   (:'hugo', 'hugo@example.com', '{"display_name":"Hugo"}'),
   (:'nosy', 'nosy@example.com', '{"display_name":"Nosy"}');
 
+-- The age floor from Phase 9: publishing to a public surface requires the
+-- attestation a real signup collects. Set here as the owner, once, so the
+-- checks below exercise the flow a person can actually perform.
+update public.profiles set age_confirmed_at = now() where age_confirmed_at is null;
+
 set local role authenticated;
 do $$ begin perform set_config('request.jwt.claim.sub',
   'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', true); end $$;

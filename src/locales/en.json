@@ -12,7 +12,8 @@
     "needs": "Needs",
     "people": "People",
     "communities": "Communities",
-    "profile": "Profile"
+    "profile": "Profile",
+    "notifications": "Notifications"
   },
   "header": {
     "actionsLabel": "Language and appearance"
@@ -22,7 +23,6 @@
     "title": "What would you like to do?",
     "description": "Three ways to take part. Asking for help counts exactly as much as offering it.",
     "close": "Close",
-    "comingSoon": "Coming soon",
     "intents": {
       "need": {
         "title": "I need help",
@@ -261,6 +261,16 @@
       "digital_inclusion": "Digital inclusion",
       "open_knowledge": "Open knowledge",
       "local_life": "Local life"
+    },
+    "reportReason": {
+      "spam": "Spam or advertising",
+      "harassment": "Harassment",
+      "scam": "A scam or a request for money",
+      "privacy_violation": "Shares someone's private information",
+      "fake_impact": "Describes help that did not happen",
+      "hate_speech": "Hate speech",
+      "child_safety": "Puts a child at risk",
+      "other": "Something else"
     }
   },
   "validation": {
@@ -382,6 +392,16 @@
     "about": {
       "title": "A little about you",
       "intro": "Just enough that someone reading your profile knows who they are talking to.",
+      "next": "Finish",
+      "pending": "Finishing…"
+    },
+    "age": {
+      "title": "One last question",
+      "intro": "A short one, and the only one here with a legal answer.",
+      "legend": "Minimum age",
+      "description": "This platform is for people aged 16 and over. We ask you to confirm it — we never ask for your date of birth, because the answer is what matters and a birth date is something you would carry for life.",
+      "checkbox": "I confirm I am 16 or older.",
+      "note": "You can leave this for later. Until it is confirmed you can read, write drafts and talk to people — you just cannot publish anything where strangers can see it.",
       "finish": "Finish",
       "pending": "Finishing…"
     }
@@ -459,6 +479,12 @@
       "constraints": "JPEG, PNG, WebP or AVIF, up to {size} MB.",
       "submit": "Upload",
       "pending": "Uploading…"
+    },
+    "settings": {
+      "title": "Settings",
+      "privacy": "Privacy and your data",
+      "safety": "Blocked and muted",
+      "notifications": "Notification preferences"
     }
   },
   "upload": {
@@ -640,6 +666,11 @@
       "duplicateCategory": "Choose two different impact areas.",
       "participantNeedsSubject": "Give a name or a description for this participant.",
       "consentNotYours": "Consent belongs to the person named, not to you."
+    },
+    "sharing": {
+      "reached": "{count, plural, one {# person was helped} other {# people were helped}}",
+      "initiatedBy": "initiated by {name}",
+      "initiatedBySomeone": "initiated by somebody on Impact Network"
     }
   },
   "recognition": {
@@ -991,5 +1022,401 @@
       "declareFailed": "We could not save that. You may have declared this already.",
       "linkFailed": "That story could not be linked. It has to be one you wrote, and it cannot create a loop in the chain."
     }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "description": "What happened while you were away. Nothing here is designed to bring you back more often than you want.",
+    "new": "New",
+    "dismiss": "Dismiss",
+    "markAllRead": "Mark all as read",
+    "working": "Working…",
+    "empty": {
+      "title": "Nothing to catch up on",
+      "description": "You will hear from us when somebody offers help, accepts yours, or recognises something you did."
+    },
+    "types": {
+      "help_offered": "Somebody offered to help",
+      "help_accepted": "Your offer of help was accepted",
+      "recognition_received": "Somebody recognised something you did",
+      "impact_replicated": "Somebody carried your work further",
+      "community_joined": "Somebody joined a community you moderate",
+      "need_nearby": "A request appeared near you"
+    },
+    "typeHints": {
+      "help_offered": "When someone answers a request you posted.",
+      "help_accepted": "When the person you offered to help says yes.",
+      "recognition_received": "When somebody writes a recognition about you. You still decide whether it is ever shown.",
+      "impact_replicated": "When somebody does what you did, somewhere else.",
+      "community_joined": "Only for communities where you are a moderator.",
+      "need_nearby": "Only in your city, and only in areas you said you care about."
+    },
+    "channels": {
+      "in_app": "Here",
+      "email": "Email"
+    },
+    "preferences": {
+      "link": "Preferences",
+      "title": "Notification preferences",
+      "description": "Choose what reaches you, and where. Turning something off means it is never created, not merely hidden.",
+      "type": "What happened",
+      "tableCaption": "Notification types and the channels they can arrive on",
+      "note": "Notifications never carry the content of a story, a request or a message — only that something happened and where to look. That is what keeps a locked screen from saying more than it should.",
+      "save": "Save preferences",
+      "saved": "Your preferences have been saved.",
+      "channelNote": "Push notifications are not offered yet. When they are, they will appear here as a third choice — rather than as a switch that changes nothing."
+    },
+    "errors": {
+      "saveFailed": "We could not save that. Please try again."
+    }
+  },
+  "pwa": {
+    "label": "Install this app",
+    "title": "Add Impact Network to your home screen",
+    "body": "It opens like an app and works offline for the pages you have already seen.",
+    "action": "Add it",
+    "dismiss": "Not now"
+  },
+  "sharing": {
+    "title": "Share this",
+    "description": "The card leads with what happened. Your name is on it, small — the action is the part worth passing on.",
+    "reached": "{count, plural, one {# person was helped} other {# people were helped}}",
+    "initiatedBy": "initiated by {name}",
+    "initiatedBySomeone": "initiated by somebody on Impact Network",
+    "genericHeadline": "Make impact visible.",
+    "copyLink": "Copy link",
+    "copied": "Copied",
+    "privacyNote": "Only stories that are public, published, and free of anyone still deciding whether to be named can be shared. Photographs are never included.",
+    "targets": {
+      "whatsapp": "WhatsApp",
+      "linkedin": "LinkedIn",
+      "facebook": "Facebook",
+      "x": "X",
+      "copy": "Instagram"
+    }
+  },
+  "cities": {
+    "title": "Impact in {city}",
+    "description": "What people have done for one another here, documented by the people who did it.",
+    "empty": {
+      "title": "Nothing documented in {city} yet",
+      "description": "Public Impact Stories that name this place will appear here."
+    }
+  },
+  "safety": {
+    "report": {
+      "trigger": "Report",
+      "title": "Report this",
+      "description": "Tell us what is wrong and a person will look at it.",
+      "close": "Close",
+      "reason": "What is the problem?",
+      "details": "Anything else we should know",
+      "detailsHint": "What you saw, and where.",
+      "optional": "Optional",
+      "humanNote": "Nothing is removed automatically. A person reads every report and decides.",
+      "submit": "Send report",
+      "pending": "Sending…",
+      "received": "Thank you. A person will look at this."
+    },
+    "trust": {
+      "title": "What others have confirmed",
+      "description": "Each of these comes from things other people said or did — never from a score, and never bought.",
+      "signals": {
+        "recognized_for_helpfulness": "Recognised for helpfulness by {count} people",
+        "recognized_for_reliability": "Recognised for reliability by {count} people",
+        "recognized_for_kindness": "Recognised for kindness by {count} people",
+        "recognized_for_knowledge": "Recognised for knowledge by {count} people",
+        "recognized_for_mentoring": "Recognised for mentoring by {count} people",
+        "recognized_for_community_spirit": "Recognised for community spirit by {count} people",
+        "often_helps": "Has completed help {count} times",
+        "work_replicated": "Work copied elsewhere {count} times",
+        "community_builder": "Looks after {count, plural, one {a community} other {# communities}}"
+      }
+    },
+    "block": {
+      "block": "Block",
+      "unblock": "Unblock",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "blockNote": "Blocking is mutual: neither of you will see the other.",
+      "muteNote": "Muting is one-way and silent. They are not told.",
+      "pending": "Working…",
+      "muted": "Muted. Their posts will not reach you, and they are not told.",
+      "unmuted": "Unmuted. You will see their posts again.",
+      "cancel": "Cancel",
+      "close": "Close",
+      "confirmTitle": "Block this person?"
+    },
+    "privacy": {
+      "title": "Privacy and your data",
+      "description": "Everything you can do about what we hold, without asking anyone.",
+      "working": "Working…",
+      "age": {
+        "title": "Minimum age",
+        "description": "This platform is for people aged 16 and over. We ask you to confirm it — we do not ask for your date of birth, because the answer is what matters and a birth date is something you would carry for life.",
+        "checkbox": "I confirm I am 16 or older.",
+        "submit": "Confirm",
+        "confirmed": "Confirmed. Thank you."
+      },
+      "export": {
+        "title": "Take a copy",
+        "description": "Everything this product holds about you, as one file: your profile, your stories, your requests, your messages, and the recognitions you agreed to.",
+        "action": "Download my data",
+        "working": "Preparing…",
+        "failed": "We could not prepare that file. Please try again.",
+        "note": "The file is assembled in your browser and never passes through our logs."
+      },
+      "consent": {
+        "title": "Stop being named",
+        "description": "Pulls your name out of everything anybody else published about you. Their stories stay — they belong to the people who wrote them — but they stop saying who. This is separate from leaving, on purpose.",
+        "action": "Withdraw every consent",
+        "working": "Withdrawing…"
+      },
+      "delete": {
+        "title": "Delete your account",
+        "description": "Removes your profile and everything you wrote. This cannot be undone.",
+        "auditNote": "One thing survives: a record that a change happened, by whom and when. It contains none of your words, and keeping it is what lets somebody check a year from now that a confirmation was real.",
+        "reveal": "I want to delete my account",
+        "confirmationWord": "delete",
+        "confirmLabel": "Type {word} to confirm",
+        "cancel": "Keep my account",
+        "confirm": "Delete everything",
+        "working": "Deleting…"
+      },
+      "consentWithdrawn": "Done. Your name has been withdrawn everywhere."
+    },
+    "errors": {
+      "reportFailed": "We could not send that report. Please try again.",
+      "consentFailed": "We could not withdraw that. Please try again.",
+      "deleteFailed": "We could not delete the account. Please try again.",
+      "confirmationMismatch": "That did not match. Nothing has been deleted.",
+      "ageNotConfirmed": "Before anything of yours can go where strangers see it, please confirm you are 16 or older."
+    },
+    "age": {
+      "goToSettings": "Confirm your age"
+    },
+    "settings": {
+      "title": "Blocked and muted",
+      "description": "Everyone you have stepped away from, and the way back if you change your mind.",
+      "unknown": "Someone you blocked",
+      "since": "Since",
+      "blocked": {
+        "title": "Blocked",
+        "description": "Mutual. Neither of you can see the other anywhere in the product, and their name no longer appears here for the same reason.",
+        "empty": "You have not blocked anyone."
+      },
+      "muted": {
+        "title": "Muted",
+        "description": "One-way and silent. They were never told, and nothing they can do would show it.",
+        "empty": "You have not muted anyone."
+      }
+    }
+  },
+  "beta": {
+    "title": "You are on the waiting list",
+    "description": "Impact Network is running as a closed test with a single neighbourhood. We want to know whether this actually works for people before opening it to everyone.",
+    "why": "Why so small?",
+    "whyBody": "Because you cannot tell whether people are really helping each other when nobody knows anyone involved. Forty people in one place tell us more than four thousand everywhere.",
+    "account": "Your account stays. When we open, you will not have to sign up again.",
+    "leave": "Delete account",
+    "signOut": "Sign out",
+    "invited": "Were you invited? Sign in with exactly the address the invitation was sent to."
+  },
+  "staff": {
+    "title": "Reported content",
+    "description": "Every report is read by a person — this is that person. Every look into a case is logged.",
+    "empty": {
+      "title": "Nothing open",
+      "description": "No report is waiting for a decision."
+    },
+    "openedAt": "Reported",
+    "source": {
+      "report": "Reported by a person",
+      "automated": "Flagged automatically",
+      "proactive": "Opened by a moderator"
+    },
+    "status": {
+      "open": "Open",
+      "reviewing": "Reviewing",
+      "resolved": "Decided",
+      "dismissed": "Dismissed"
+    },
+    "review": "Review",
+    "caseTitle": "Review case",
+    "caseNote": "You are now looking at the reported content. Opening it is in the log.",
+    "subject": "The reported content",
+    "author": "Written by",
+    "anonymous": "Asked anonymously — you do not see who is behind it here either.",
+    "missing": "This content no longer exists.",
+    "decision": "Decision",
+    "resolution": "Reason",
+    "resolutionHint": "For the record. The person who reported it will not see this text.",
+    "actions": {
+      "dismiss": "Do nothing",
+      "dismissHint": "The content stays. The report is closed.",
+      "remove": "Remove the content",
+      "removeHint": "The content disappears from every view. This cannot be undone."
+    },
+    "working": "Saving…",
+    "done": "Decided.",
+    "denied": "This page is for moderation.",
+    "errors": {
+      "decisionFailed": "That could not be saved."
+    }
+  },
+  "metrics": {
+    "title": "The numbers",
+    "description": "Counted from what is already stored. There is no tracking, no sessions, no time-on-page — only things that happened between people.",
+    "window": "Last 30 days",
+    "northStar": "What matters",
+    "resolved_needs": "Resolved needs",
+    "resolved_needsHint": "Somebody asked, somebody helped, it worked.",
+    "meaningful_impact_actions": "Meaningful actions",
+    "meaningful_impact_actionsHint": "Confirmed impact, needs resolved with completed help, or initiatives somebody actually copied. Each one takes two people.",
+    "loop": "The loop",
+    "loopHint": "Proportions with their denominators. Below ten we show no rate — four needs are not a trend.",
+    "stages": {
+      "needs_receiving_help": "Needs somebody responded to",
+      "helped_needs_resolved": "Of those, resolved",
+      "stories_replicated": "Stories somebody copied",
+      "helpers_who_returned": "Helpers who came back",
+      "matched_offers_accepted": "Suggestions that became an accepted offer"
+    },
+    "events": "What happened",
+    "beta": "The closed test",
+    "beta_invited": "Invited",
+    "beta_claimed": "Arrived",
+    "tooFew": "too few",
+    "of": "of"
+  },
+  "assistant": {
+    "ask": "Ask for suggestions",
+    "working": "Reading…",
+    "notice": "Your draft is sent to OpenAI once for this. Nothing is stored there, nothing is published.",
+    "review": "Suggestions. You decide on each one — none of this applies itself.",
+    "apply": "Apply",
+    "applied": "Applied",
+    "replace": "Replace the text",
+    "keepYours": "Or keep your own words.",
+    "nothing": "Nothing to suggest here. Your text is fine as it is.",
+    "unavailable": "Suggestions are unavailable right now. The form works exactly as it did.",
+    "tooShort": "Write a couple of sentences first — before that there is nothing to sort.",
+    "fields": {
+      "category": "Impact area",
+      "secondaryCategory": "Second area",
+      "beneficiaryType": "Who was helped",
+      "activity": "What was done",
+      "clarified": "Put more clearly"
+    }
+  },
+  "matching": {
+    "title": "You may be able to help",
+    "description": "Requests that match what you told us about yourself. We only show what you could already find — in a different order.",
+    "empty": {
+      "title": "Nothing that fits right now",
+      "description": "As soon as somebody near you, or in your language, asks for something that matches, it will be here."
+    },
+    "why": "Why you are seeing this",
+    "reasons": {
+      "language": "You speak this language",
+      "help_interest": "You help with this kind of thing",
+      "same_city": "Same city",
+      "same_region": "Same region",
+      "remote": "Can be done remotely",
+      "experience": "You have finished something like this before"
+    },
+    "view": "Look",
+    "dismiss": "Not for me",
+    "dismissed": "Hidden",
+    "working": "One moment…",
+    "settings": {
+      "title": "Suggestions for you",
+      "description": "Turn this off and you stop getting suggestions. You can still browse and help with everything.",
+      "enabled": "Show me requests that match",
+      "saved": "Saved."
+    },
+    "privacy": "We use only what you told us: your languages, your areas, where you are, and what you have already finished. Nothing about you is guessed and nothing is sent to anybody else.",
+    "errors": {
+      "saveFailed": "That could not be saved."
+    }
+  },
+  "footprint": {
+    "title": "Impact footprint",
+    "description": "Five things that came of it. They are not added up — you cannot add people to months, and a total would be a score.",
+    "readerNote": "Counted from what you are allowed to see. Somebody else will see different numbers.",
+    "dimensions": {
+      "direct_impact": "People helped directly",
+      "community_contribution": "Communities contributed to",
+      "replication": "Initiatives that came of it",
+      "consistency": "Months in which something happened",
+      "recognition": "People who recognised the contribution"
+    },
+    "hints": {
+      "consistency": "Not a streak. A gap does not count against you — it is usually a move, an illness, or a hard year."
+    },
+    "units": {
+      "people": "people",
+      "communities": "communities",
+      "initiatives": "initiatives",
+      "months": "months",
+      "stories": "stories"
+    },
+    "empty": "Nothing documented yet."
+  },
+  "graph": {
+    "title": "What came of it",
+    "description": "Every link here is a documented action, not an intention.",
+    "root": "Where it started",
+    "people": "{count} people",
+    "boundary": "Branches leading into something you may not read simply end here."
+  },
+  "year": {
+    "title": "Your {year}",
+    "description": "What happened between you and other people this year. Yours, and only for you.",
+    "pick": "Year",
+    "metrics": {
+      "people_directly_helped": "People helped directly",
+      "people_who_recognized_you": "People recognised your contribution",
+      "initiatives_inspired": "Initiatives inspired by your actions",
+      "people_reached_indirectly": "People reached indirectly",
+      "communities_involved": "Communities involved",
+      "stories_documented": "Stories documented"
+    },
+    "stories": {
+      "title": "Your most meaningful stories",
+      "description": "The ones somebody else did something about: confirmed, recognised, or copied. Not the ones with the most reactions.",
+      "confirmed": "Confirmed by the person helped",
+      "recognized": "Recognised {count} times",
+      "replicated": "Copied {count} times",
+      "empty": "Nobody has responded to one of your stories this year yet.",
+      "notShareable": "Stays private"
+    },
+    "empty": {
+      "title": "Nothing for this year yet",
+      "description": "As soon as you document something, it will be here."
+    },
+    "share": {
+      "title": "Share this year",
+      "description": "Makes a link with the numbers — and only the numbers. No titles, no names, no stories. Counts only what is already public.",
+      "create": "Make a link",
+      "revoke": "Withdraw the link",
+      "active": "The link is live.",
+      "revoked": "The link has been withdrawn.",
+      "copy": "Copy link",
+      "copied": "Copied",
+      "working": "One moment…",
+      "excluded": "{count} private stories are not counted here — and will not be."
+    },
+    "errors": {
+      "shareFailed": "That could not be saved."
+    }
+  },
+  "shared": {
+    "title": "A year of impact",
+    "description": "Numbers from Impact Network. Only numbers.",
+    "gone": {
+      "title": "This link no longer works",
+      "description": "The person who made it withdrew it — or it never existed."
+    },
+    "cta": "What is this?"
   }
 }

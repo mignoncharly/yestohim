@@ -14,12 +14,30 @@ export interface FormState {
   message?: string;
   /** Keys per field name, for inline errors. */
   fieldErrors?: Record<string, string>;
+  /**
+   * A way out of the error, when there is one.
+   *
+   * Some refusals are not "try again" but "go and do this other thing first" —
+   * the age attestation is the clearest case. Telling somebody what is wrong
+   * without telling them where to fix it is how a correct error message
+   * becomes a dead end. `label` is a translation key like `message`; `href` is
+   * an in-app path that the locale-aware `Link` resolves.
+   */
+  action?: { href: string; label: string };
 }
 
 export const IDLE_FORM_STATE: FormState = { status: 'idle' };
 
 export function formError(message: string, fieldErrors?: Record<string, string>): FormState {
   return { status: 'error', message, fieldErrors };
+}
+
+/** An error the person can act on, with the one place that acts on it. */
+export function formErrorWithAction(
+  message: string,
+  action: { href: string; label: string },
+): FormState {
+  return { status: 'error', message, action };
 }
 
 export function formSuccess(message?: string): FormState {

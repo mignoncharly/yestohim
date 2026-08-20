@@ -17,11 +17,15 @@ import {
 } from '@/features/needs/queries';
 import { listImpactsByAuthor } from '@/features/impact/queries';
 import { getPublicAvatarUrl } from '@/features/profiles/avatar';
+import { ReportDialog } from '@/features/safety/components/report-dialog';
+import { SafetyControls } from '@/features/safety/components/safety-controls';
+import { hasMuted } from '@/features/safety/queries';
 import { Link } from '@/lib/i18n/navigation';
 import { uuidSchema } from '@/lib/validation/common';
 
 interface NeedPageProps {
   params: Promise<{ locale: string; id: string }>;
+  searchParams: Promise<{ from?: string }>;
 }
 
 /**
@@ -53,8 +57,9 @@ export async function generateMetadata({ params }: NeedPageProps): Promise<Metad
   };
 }
 
-export default async function NeedPage({ params }: NeedPageProps) {
+export default async function NeedPage({ params, searchParams }: NeedPageProps) {
   const { locale, id } = await params;
+  const { from } = await searchParams;
   setRequestLocale(locale);
 
   const parsed = uuidSchema.safeParse(id);
@@ -102,6 +107,18 @@ export default async function NeedPage({ params }: NeedPageProps) {
   const candidates = isRequester
     ? await resolutionCandidates(need.offers, viewer?.id ?? null)
     : [];
+
+  // Which of these helpers the requester has already muted, in one pass rather
+  // than one query per row.
+  const mutedHelpers = new Set(
+    (
+      await Promise.all(
+        visibleOffers.map(async (offer) =>
+          isRequester && (await hasMuted(offer.helperId)) ? offer.helperId : null,
+        ),
+      )
+    ).filter((id): id is string => id !== null),
+  );
 
   return (
     <div className="flex flex-col gap-6">
@@ -152,7 +169,9 @@ export default async function NeedPage({ params }: NeedPageProps) {
         ) : null}
       </article>
 
-      {canOffer ? <OfferHelpForm locale={locale} needId={need.id} /> : null}
+      {canOffer ? (
+        <OfferHelpForm locale={locale} needId={need.id} fromMatch={from === 'match'} />
+      ) : null}
 
       {visibleOffers.length > 0 ? (
         <section>
@@ -166,6 +185,22 @@ export default async function NeedPage({ params }: NeedPageProps) {
                 locale={locale}
                 offer={offer}
                 actor={isRequester ? 'requester' : 'helper'}
+                /* Only the requester gets controls over the other party, and
+                   that asymmetry is the anonymity working: on an anonymous
+                   Need the helper has no id to act on, because there is none
+                   in this data at all. Reporting the request itself is the
+                   helper's route, at the bottom of the page. */
+                safety={
+                  isRequester ? (
+                    <SafetyControls
+                      locale={locale}
+                      profileId={offer.helperId}
+                      isMuted={mutedHelpers.has(offer.helperId)}
+                      entityType="help_offer"
+                      entityId={offer.id}
+                    />
+                  ) : null
+                }
               >
                 {/* The thread opens once there is something to coordinate. */}
                 {offer.status !== 'declined' && offer.status !== 'withdrawn' ? (
@@ -199,6 +234,14 @@ export default async function NeedPage({ params }: NeedPageProps) {
           >
             {t('edit.title')}
           </Link>
+        </div>
+      ) : null}
+
+      {/* A request for help is the surface a scam would use, and until Phase 16
+          it was the surface with no way to say so. */}
+      {viewer && !isRequester ? (
+        <div className="flex justify-center border-t border-border-subtle pt-6">
+          <ReportDialog locale={locale} entityType="need" entityId={need.id} />
         </div>
       ) : null}
     </div>

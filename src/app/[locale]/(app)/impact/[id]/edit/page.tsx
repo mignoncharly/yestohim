@@ -7,7 +7,8 @@ import { Card } from '@/components/ui/card';
 import { requireProfile } from '@/features/auth/session';
 import { ImpactForm } from '@/features/impact/components/impact-form';
 import { MediaManager } from '@/features/impact/components/media-manager';
-import { deleteImpactAction, setImpactStatusAction } from '@/features/impact/actions';
+import { PublishPanel } from '@/features/impact/components/publish-panel';
+import { deleteImpactAction } from '@/features/impact/actions';
 import { getImpactDetail } from '@/features/impact/queries';
 import { listImpactCategories } from '@/features/profiles/queries';
 import { uuidSchema } from '@/lib/validation/common';
@@ -52,47 +53,6 @@ export default async function EditImpactPage({ params }: EditPageProps) {
         <DangerZone locale={locale} impactId={impact.id} />
       </div>
     </>
-  );
-}
-
-/**
- * Publishing is separate from saving.
- *
- * A story about another person should never go public on the same click that
- * wrote it, so the create action always produces a draft and this is the only
- * control that changes that.
- */
-async function PublishPanel({
-  locale,
-  impactId,
-  status,
-}: {
-  locale: string;
-  impactId: string;
-  status: string;
-}) {
-  const t = await getTranslations({ locale, namespace: 'impact.publish' });
-  const published = status === 'published';
-
-  return (
-    <Card as="section" tone="accent">
-      <h2 className="text-base font-semibold">{t(published ? 'publishedTitle' : 'draftTitle')}</h2>
-      <p className="mt-1 text-sm text-text-muted">
-        {t(published ? 'publishedBody' : 'draftBody')}
-      </p>
-
-      <form action={setImpactStatusAction} className="mt-4">
-        <input type="hidden" name="locale" value={locale} />
-        <input type="hidden" name="impactId" value={impactId} />
-        <input type="hidden" name="status" value={published ? 'draft' : 'published'} />
-        <SubmitButton
-          variant={published ? 'secondary' : 'primary'}
-          pendingLabel={t('pending')}
-        >
-          {t(published ? 'unpublish' : 'publish')}
-        </SubmitButton>
-      </form>
-    </Card>
   );
 }
 

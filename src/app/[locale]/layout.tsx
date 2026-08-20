@@ -4,6 +4,8 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import type { ReactNode } from 'react';
 import { THEME_INIT_SCRIPT } from '@/components/layout/theme-script';
+import { InstallInvitation } from '@/components/pwa/install-invitation';
+import { ServiceWorkerRegistrar } from '@/components/pwa/service-worker-registrar';
 import { ToastProvider } from '@/components/ui/toast';
 import { publicEnv } from '@/lib/env';
 import type { LocaleRouteProps } from '@/lib/i18n/metadata';
@@ -45,6 +47,14 @@ export async function generateMetadata({ params }: LocaleRouteProps): Promise<Me
     title: { default: `${t('name')} — ${t('tagline')}`, template: `%s · ${t('name')}` },
     description: t('description'),
     applicationName: t('name'),
+    // Standalone mode: the installed app should look like an app, not like a
+    // browser tab that lost its chrome.
+    appleWebApp: { capable: true, title: t('name'), statusBarStyle: 'default' },
+    manifest: '/manifest.webmanifest',
+    icons: {
+      icon: [{ url: '/favicon-32.png', sizes: '32x32', type: 'image/png' }],
+      apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+    },
     openGraph: {
       type: 'website',
       siteName: t('name'),
@@ -83,7 +93,11 @@ export default async function LocaleLayout({
       </head>
       <body>
         <NextIntlClientProvider>
-          <ToastProvider dismissLabel={t('dismiss')}>{children}</ToastProvider>
+          <ToastProvider dismissLabel={t('dismiss')}>
+            {children}
+            <ServiceWorkerRegistrar />
+            <InstallInvitation />
+          </ToastProvider>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -6,6 +6,7 @@ import { Card } from '@/components/ui/card';
 import { getSessionProfile } from '@/features/auth/session';
 import {
   AboutStep,
+  AgeStep,
   ContributionStep,
   HelpInterestsStep,
   InterestsStep,
@@ -19,12 +20,17 @@ import { cn } from '@/lib/utils/cn';
 /**
  * Onboarding.
  *
- * One route, four steps, the step in a query parameter. Each step is saved by
+ * One route, five steps, the step in a query parameter. Each step is saved by
  * its own action before the next appears, so this page only ever has to answer
  * "which question is next" — there is no draft state to carry, and closing the
  * tab loses nothing.
+ *
+ * The order is the product's order: what matters to you, how you would like to
+ * contribute, what help you could use, who you are — and only then the one
+ * question with a legal answer. Opening with "confirm you are 16" would make
+ * the first thing this product says to somebody a demand.
  */
-const STEPS = ['interests', 'contribute', 'help', 'about'] as const;
+const STEPS = ['interests', 'contribute', 'help', 'about', 'age'] as const;
 type Step = (typeof STEPS)[number];
 
 function stepFrom(value: unknown): Step {
@@ -171,6 +177,8 @@ function OnboardingScreen({
             languageChoices={languageChoices}
           />
         ) : null}
+
+        {step === 'age' ? <AgeStep locale={locale} /> : null}
       </Card>
     </div>
   );

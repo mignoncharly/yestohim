@@ -18,13 +18,14 @@ import {
 } from '@/lib/validation/profile';
 import {
   completeOnboardingAction,
+  finishOnboardingAction,
   saveContributionModesAction,
   saveHelpInterestsAction,
   saveInterestsAction,
 } from '../actions';
 
 /**
- * The four onboarding steps.
+ * The five onboarding steps.
  *
  * Each is its own form posting its own action, which is what makes the flow
  * resumable: the answer is in the database before the next question appears.
@@ -251,6 +252,49 @@ export function AboutStep({
         error={fieldError('languages')}
         {...counts}
       />
+
+      <StepActions nextLabel={t('next')} pendingLabel={t('pending')} />
+    </form>
+  );
+}
+
+/**
+ * Step 5 — the age floor.
+ *
+ * The checkbox is not `required`, and that is the whole design of this screen.
+ * The database refuses to let an unattested account publish anything publicly,
+ * so the consequence of skipping is real and immediate; making it a hard gate
+ * on finishing onboarding would turn an invitation into a form, and would put
+ * a legal declaration in front of somebody before they had seen anything the
+ * product does.
+ *
+ * The note under it says exactly what skipping costs, which is the part people
+ * are usually not told.
+ */
+export function AgeStep({ locale }: { locale: string }) {
+  const t = useTranslations('onboarding.age');
+  const [state, formAction] = useActionState(finishOnboardingAction, IDLE_FORM_STATE);
+
+  return (
+    <form action={formAction} className="flex flex-col gap-6">
+      <input type="hidden" name="locale" value={locale} />
+      <FormMessage state={state} />
+
+      <fieldset className="flex flex-col gap-3">
+        <legend className="text-sm font-medium text-text-strong">{t('legend')}</legend>
+        <p className="text-pretty text-sm text-text-muted">{t('description')}</p>
+
+        <label className="flex items-start gap-3 text-sm">
+          <input
+            type="checkbox"
+            name="ageConfirmed"
+            className="mt-0.5 size-4 shrink-0 rounded border-border-strong accent-[var(--accent)]"
+          />
+          <span>{t('checkbox')}</span>
+        </label>
+      </fieldset>
+
+      <p className="text-pretty text-xs text-text-muted">{t('note')}</p>
 
       <StepActions nextLabel={t('finish')} pendingLabel={t('pending')} />
     </form>

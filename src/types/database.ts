@@ -27,6 +27,7 @@ import type {
   ImpactTrustState,
   Locale,
   MembershipState,
+  ModerationSource,
   NeedAudience,
   NeedStatus,
   NeedUrgency,
@@ -35,6 +36,7 @@ import type {
   ReplicationStatus,
   ReportReason,
   ReportStatus,
+  StaffRole,
   VisibilityLevel,
 } from '@/lib/validation/enums';
 
@@ -56,6 +58,12 @@ type Timestamps = {
 
 export type ProfileRow = Timestamps & {
   id: string;
+  /**
+   * When the person attested to meeting the minimum age. Deliberately not a
+   * date of birth: the product needs the answer, not a lifelong identifier.
+   */
+  age_confirmed_at: string | null;
+  age_floor: number;
   display_name: string | null;
   mission: string | null;
   avatar_path: string | null;
@@ -66,6 +74,8 @@ export type ProfileRow = Timestamps & {
   visibility: VisibilityLevel;
   status: EntityStatus;
   is_discoverable: boolean;
+  /** Phase 11. Opt-out from being shown Needs they might be able to help with. */
+  matching_enabled: boolean;
   onboarding_completed_at: string | null;
   deleted_at: string | null;
 };
@@ -171,6 +181,11 @@ export type HelpOfferRow = Timestamps & {
   accepted_at: string | null;
   completed_at: string | null;
   resulting_impact_id: string | null;
+  /**
+   * Phase 11. Whether this offer began from a recommendation — the only thing
+   * matching records, so that it can be judged on help rather than clicks.
+   */
+  from_match: boolean;
 };
 
 export type RecognitionRow = Timestamps & {
@@ -293,6 +308,166 @@ export type ProfileLanguageRow = {
  * agreed to nothing — the most sensitive row in the schema. Readable only by
  * the nominator and, after claiming, the person themselves.
  */
+/**
+ * Per-type, per-channel notification choices.
+ *
+ * An absent row means the defaults — on for in-app and email, off for push —
+ * so a new account is not silent and a new notification type needs no backfill.
+ */
+export type ProfileBlockRow = {
+  blocker_id: string;
+  blocked_id: string;
+  reason: string | null;
+  created_at: string;
+};
+
+export type ProfileMuteRow = {
+  muter_id: string;
+  muted_id: string;
+  created_at: string;
+};
+
+/**
+ * A reach restriction — "shadow moderation", with the paperwork that makes it
+ * legitimate. `reason` and `policy_ref` are not nullable, and every row writes
+ * an audit event.
+ */
+export type ProfileRestrictionRow = {
+  id: string;
+  profile_id: string;
+  reason: string;
+  policy_ref: string;
+  imposed_by: string;
+  expires_at: string | null;
+  lifted_at: string | null;
+  lifted_by: string | null;
+  created_at: string;
+};
+
+
+/**
+ * Reported or automatically flagged content awaiting a human.
+ *
+ * `signals` holds categories and scores only — never the content that was
+ * screened. A moderation table containing a second copy of a private story
+ * would put it outside the policies that govern the original.
+ */
+export type ModerationCaseRow = Timestamps & {
+  id: string;
+  entity_type: EntityType;
+  entity_id: string;
+  reported_by: string | null;
+  source: ModerationSource;
+  reason: ReportReason;
+  signals: Json;
+  status: ReportStatus;
+  reviewed_by: string | null;
+  resolution: string | null;
+  resolved_at: string | null;
+};
+
+/**
+ * Phase 11. What `needs_for_me` returns.
+ *
+ * No author, no requester, nothing about the person who asked — the shape is
+ * the privacy guarantee, so it is worth reading it as one.
+ */
+export type NeedMatchRow = {
+  need_id: string;
+  title: string;
+  description: string;
+  category_id: string | null;
+  urgency: NeedUrgency;
+  city: string | null;
+  region: string | null;
+  is_remote: boolean;
+  created_at: string;
+  reasons: string[];
+  strength: number;
+};
+
+export type NeedMatchDismissalRow = {
+  profile_id: string;
+  need_id: string;
+  dismissed_at: string;
+};
+
+/** Phase 13. */
+export type PersonRippleRow = {
+  direct_people: number;
+  inspired_people: number;
+  replicated_initiatives: number;
+  indirect_people: number;
+  communities: number;
+};
+
+export type ImpactGraphNodeRow = {
+  impact_id: string;
+  parent_impact_id: string | null;
+  title: string;
+  city: string | null;
+  depth: number;
+  people_count: number;
+  is_root: boolean;
+};
+
+export type MeaningfulStoryRow = {
+  impact_id: string;
+  title: string;
+  happened_on: string | null;
+  people_count: number;
+  confirmed: boolean;
+  recognitions: number;
+  replications: number;
+  is_shareable: boolean;
+};
+
+export type YearShareRow = {
+  profile_id: string;
+  year: number;
+  token: string;
+  created_at: string;
+  revoked_at: string | null;
+};
+
+/** Phase 10. Staff membership is granted out of band; a client only reads it. */
+
+export type PlatformStaffRow = {
+  profile_id: string;
+  role: StaffRole;
+  granted_by: string | null;
+  granted_at: string;
+  revoked_at: string | null;
+  note: string | null;
+};
+
+export type PlatformSettingsRow = {
+  id: boolean;
+  closed_beta: boolean;
+  updated_at: string;
+};
+
+/** The content behind a moderation case, as `moderation_case_subject` returns it. */
+export type ModerationSubjectRow = {
+  entity_type: EntityType;
+  entity_id: string;
+  author_id: string | null;
+  title: string | null;
+  body: string | null;
+  visibility: VisibilityLevel;
+  status: string;
+  created_at: string;
+};
+
+export type NotificationPreferenceRow = {
+  profile_id: string;
+  notification_type: string;
+  in_app: boolean;
+  email: boolean;
+  push: boolean;
+  updated_at: string;
+};
+
 export type HeroNominationRow = Timestamps & {
   id: string;
   recognition_id: string;
@@ -492,6 +667,42 @@ export interface Database {
           Relationship<'impacts_community_id_fkey', 'community_id', 'communities'>,
         ]
       >;
+      profile_blocks: TableDefinition<
+        ProfileBlockRow,
+        InsertOf<ProfileBlockRow, 'blocker_id' | 'blocked_id'>,
+        UpdateOf<ProfileBlockRow>,
+        [
+          Relationship<'profile_blocks_blocker_id_fkey', 'blocker_id', 'profiles'>,
+          Relationship<'profile_blocks_blocked_id_fkey', 'blocked_id', 'profiles'>,
+        ]
+      >;
+      profile_mutes: TableDefinition<
+        ProfileMuteRow,
+        InsertOf<ProfileMuteRow, 'muter_id' | 'muted_id'>,
+        UpdateOf<ProfileMuteRow>,
+        [
+          Relationship<'profile_mutes_muter_id_fkey', 'muter_id', 'profiles'>,
+          Relationship<'profile_mutes_muted_id_fkey', 'muted_id', 'profiles'>,
+        ]
+      >;
+      profile_restrictions: TableDefinition<
+        ProfileRestrictionRow,
+        InsertOf<ProfileRestrictionRow, 'profile_id' | 'reason' | 'policy_ref' | 'imposed_by'>,
+        UpdateOf<ProfileRestrictionRow>,
+        [Relationship<'profile_restrictions_profile_id_fkey', 'profile_id', 'profiles'>]
+      >;
+      moderation_cases: TableDefinition<
+        ModerationCaseRow,
+        InsertOf<ModerationCaseRow, 'entity_type' | 'entity_id' | 'reason'>,
+        UpdateOf<ModerationCaseRow>,
+        [Relationship<'moderation_cases_reported_by_fkey', 'reported_by', 'profiles'>]
+      >;
+      notification_preferences: TableDefinition<
+        NotificationPreferenceRow,
+        InsertOf<NotificationPreferenceRow, 'profile_id' | 'notification_type'>,
+        UpdateOf<NotificationPreferenceRow>,
+        [Relationship<'notification_preferences_profile_id_fkey', 'profile_id', 'profiles'>]
+      >;
       hero_nominations: TableDefinition<
         HeroNominationRow,
         InsertOf<
@@ -607,6 +818,26 @@ export interface Database {
         InsertOf<AuditLogRow, 'event_type' | 'entity_type'>,
         UpdateOf<AuditLogRow>
       >;
+      platform_staff: TableDefinition<
+        PlatformStaffRow,
+        InsertOf<PlatformStaffRow, 'profile_id'>,
+        UpdateOf<PlatformStaffRow>
+      >;
+      platform_settings: TableDefinition<
+        PlatformSettingsRow,
+        InsertOf<PlatformSettingsRow, 'id'>,
+        UpdateOf<PlatformSettingsRow>
+      >;
+      need_match_dismissals: TableDefinition<
+        NeedMatchDismissalRow,
+        InsertOf<NeedMatchDismissalRow, 'profile_id' | 'need_id'>,
+        UpdateOf<NeedMatchDismissalRow>
+      >;
+      year_shares: TableDefinition<
+        YearShareRow,
+        InsertOf<YearShareRow, 'profile_id' | 'year'>,
+        UpdateOf<YearShareRow>
+      >;
     };
     Views: {
       needs_public: {
@@ -655,6 +886,32 @@ export interface Database {
         Returns: boolean;
       };
       claim_hero_nominations: { Args: Record<string, never>; Returns: number };
+      mark_notifications_read: { Args: Record<string, never>; Returns: number };
+      is_blocked_with: { Args: { p_other_id: string }; Returns: boolean };
+      has_muted: { Args: { p_other_id: string }; Returns: boolean };
+      is_restricted: { Args: { p_profile_id: string }; Returns: boolean };
+      file_report: {
+        Args: {
+          p_entity_type: EntityType;
+          p_entity_id: string;
+          p_reason: ReportReason;
+          p_details?: string | null;
+        };
+        Returns: string;
+      };
+      /** Evidence-derived labels. A function, never a stored score. */
+      trust_signals: {
+        Args: { p_profile_id: string };
+        Returns: { signal: string; evidence_count: number }[];
+      };
+      export_my_data: { Args: Record<string, never>; Returns: Json };
+      withdraw_all_consent: { Args: Record<string, never>; Returns: number };
+      delete_my_account: { Args: Record<string, never>; Returns: undefined };
+      purge_expired_data: { Args: Record<string, never>; Returns: Json };
+      wants_notification: {
+        Args: { p_profile_id: string; p_type: string; p_channel?: string };
+        Returns: boolean;
+      };
       impact_relation_would_cycle: {
         Args: { p_parent_id: string; p_child_id: string };
         Returns: boolean;
@@ -700,6 +957,62 @@ export interface Database {
         Args: { p_impact_id: string };
         Returns: ImpactTrustState;
       };
+      /** Phase 10. */
+      is_platform_staff: { Args: { p_role?: StaffRole }; Returns: boolean };
+      has_beta_access: { Args: Record<string, never>; Returns: boolean };
+      moderation_case_subject: {
+        Args: { p_case_id: string };
+        Returns: ModerationSubjectRow[];
+      };
+      resolve_moderation_case: {
+        Args: {
+          p_case_id: string;
+          p_status: ReportStatus;
+          p_action?: string;
+          p_resolution?: string;
+        };
+        Returns: ModerationCaseRow;
+      };
+      product_metrics: {
+        Args: { p_from?: string; p_to?: string };
+        Returns: { metric: string; value: number }[];
+      };
+      loop_health: {
+        Args: { p_from?: string; p_to?: string };
+        Returns: { stage: string; numerator: number; denominator: number }[];
+      };
+      /** Phase 11. */
+      needs_for_me: {
+        Args: { p_limit?: number };
+        Returns: NeedMatchRow[];
+      };
+      dismiss_need_match: { Args: { p_need_id: string }; Returns: undefined };
+      /**
+       * Phase 13. All reader-scoped, all derived, none stored — see the
+       * migration for why a footprint is five rows in five units rather than
+       * one row with a total.
+       */
+      person_ripple: { Args: { p_profile_id: string }; Returns: PersonRippleRow[] };
+      impact_footprint: {
+        Args: { p_profile_id: string };
+        Returns: { dimension: string; value: number; unit: string }[];
+      };
+      impact_graph: {
+        Args: { p_impact_id: string; p_depth?: number };
+        Returns: ImpactGraphNodeRow[];
+      };
+      year_of_impact: {
+        Args: { p_year: number };
+        Returns: { metric: string; value: number; unit: string }[];
+      };
+      meaningful_stories: {
+        Args: { p_year: number; p_limit?: number };
+        Returns: MeaningfulStoryRow[];
+      };
+      shared_year: {
+        Args: { p_token: string };
+        Returns: { metric: string; value: number; unit: string }[];
+      };
     };
     Enums: {
       app_locale: Locale;
@@ -720,12 +1033,14 @@ export interface Database {
       membership_state: MembershipState;
       community_join_policy: CommunityJoinPolicy;
       contribution_mode: ContributionMode;
+      moderation_source: ModerationSource;
       impact_relation_type: ImpactRelationType;
       replication_status: ReplicationStatus;
       report_reason: ReportReason;
       report_status: ReportStatus;
       entity_status: EntityStatus;
       entity_type: EntityType;
+      staff_role: StaffRole;
     };
   };
 }

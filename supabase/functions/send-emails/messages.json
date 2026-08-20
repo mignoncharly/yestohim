@@ -1,0 +1,114 @@
+{
+  "_comment": [
+    "Email copy, in the three interface languages.",
+    "",
+    "It lives here rather than in src/locales because the sender is a Deno",
+    "function deployed on its own and must not depend on the Next.js bundle.",
+    "tests/unit/email-copy.test.ts asserts this file covers every notification",
+    "type in every locale, so the two cannot drift apart silently.",
+    "",
+    "The rule every line here obeys: a subject says what kind of thing happened",
+    "and nothing about who, what or where. These arrive on lock screens, in",
+    "shared mailboxes and over shoulders. The link is behind the reader's own",
+    "session, which is where the details belong."
+  ],
+  "de": {
+    "brand": "Impact",
+    "greeting": "Hallo",
+    "cta": "Ansehen",
+    "footerNote": "Du bekommst diese E-Mail, weil du sie in deinen Benachrichtigungseinstellungen aktiviert hast.",
+    "preferences": "Benachrichtigungen verwalten",
+    "types": {
+      "help.offered": {
+        "subject": "Jemand möchte bei deiner Anfrage helfen",
+        "body": "Jemand hat auf eine deiner Anfragen geantwortet. Wer und was, steht in der App."
+      },
+      "help.accepted": {
+        "subject": "Deine Hilfe wurde angenommen",
+        "body": "Dein Hilfsangebot wurde angenommen. Die Einzelheiten findest du in der App."
+      },
+      "recognition.received": {
+        "subject": "Jemand möchte dich öffentlich würdigen",
+        "body": "Jemand hat eine Würdigung für dich geschrieben. Sie wird erst sichtbar, wenn du zustimmst."
+      },
+      "impact.replicated": {
+        "subject": "Etwas von dir wurde weitergetragen",
+        "body": "Jemand hat eine deiner Aktionen an einem anderen Ort wiederholt."
+      },
+      "community.joined": {
+        "subject": "Neues in einer deiner Gemeinschaften",
+        "body": "In einer Gemeinschaft, die du betreust, gibt es eine neue Mitgliedschaft."
+      },
+      "need.nearby": {
+        "subject": "In deiner Nähe wird um Hilfe gebeten",
+        "body": "In deiner Stadt oder Region wurde um Hilfe gebeten."
+      }
+    }
+  },
+  "fr": {
+    "brand": "Impact",
+    "greeting": "Bonjour",
+    "cta": "Voir",
+    "footerNote": "Vous recevez cet e-mail parce que vous l'avez activé dans vos préférences de notification.",
+    "preferences": "Gérer les notifications",
+    "types": {
+      "help.offered": {
+        "subject": "Quelqu'un propose de vous aider",
+        "body": "Quelqu'un a répondu à l'une de vos demandes. Qui et quoi, c'est dans l'application."
+      },
+      "help.accepted": {
+        "subject": "Votre aide a été acceptée",
+        "body": "Votre proposition d'aide a été acceptée. Les détails sont dans l'application."
+      },
+      "recognition.received": {
+        "subject": "Quelqu'un souhaite vous remercier publiquement",
+        "body": "Quelqu'un a écrit une reconnaissance à votre sujet. Elle ne paraîtra qu'avec votre accord."
+      },
+      "impact.replicated": {
+        "subject": "Quelque chose que vous avez fait a essaimé",
+        "body": "Quelqu'un a repris l'une de vos actions ailleurs."
+      },
+      "community.joined": {
+        "subject": "Du nouveau dans une de vos communautés",
+        "body": "Une communauté dont vous vous occupez a une nouvelle adhésion."
+      },
+      "need.nearby": {
+        "subject": "Une demande d'aide près de chez vous",
+        "body": "Quelqu'un demande de l'aide dans votre ville ou votre région."
+      }
+    }
+  },
+  "en": {
+    "brand": "Impact",
+    "greeting": "Hello",
+    "cta": "Open",
+    "footerNote": "You are getting this because you turned it on in your notification preferences.",
+    "preferences": "Manage notifications",
+    "types": {
+      "help.offered": {
+        "subject": "Someone offered to help with your request",
+        "body": "Someone answered one of your requests. Who, and what they said, is in the app."
+      },
+      "help.accepted": {
+        "subject": "Your help was accepted",
+        "body": "Your offer to help was accepted. The details are in the app."
+      },
+      "recognition.received": {
+        "subject": "Someone wants to recognise you publicly",
+        "body": "Someone wrote a recognition about you. Nothing appears until you agree to it."
+      },
+      "impact.replicated": {
+        "subject": "Something you did has spread",
+        "body": "Someone repeated one of your actions somewhere else."
+      },
+      "community.joined": {
+        "subject": "Something happened in one of your communities",
+        "body": "A community you look after has a new membership."
+      },
+      "need.nearby": {
+        "subject": "Someone near you is asking for help",
+        "body": "A request for help was posted in your city or region."
+      }
+    }
+  }
+}

@@ -12,7 +12,8 @@
     "needs": "Bedarfe",
     "people": "Menschen",
     "communities": "Gemeinschaften",
-    "profile": "Profil"
+    "profile": "Profil",
+    "notifications": "Benachrichtigungen"
   },
   "header": {
     "actionsLabel": "Sprache und Darstellung"
@@ -22,7 +23,6 @@
     "title": "Was möchtest du tun?",
     "description": "Drei Wege mitzumachen. Um Hilfe zu bitten zählt genauso viel, wie Hilfe anzubieten.",
     "close": "Schließen",
-    "comingSoon": "Kommt bald",
     "intents": {
       "need": {
         "title": "Ich brauche Hilfe",
@@ -261,6 +261,16 @@
       "digital_inclusion": "Digitale Teilhabe",
       "open_knowledge": "Offenes Wissen",
       "local_life": "Leben vor Ort"
+    },
+    "reportReason": {
+      "spam": "Spam oder Werbung",
+      "harassment": "Belästigung",
+      "scam": "Betrug oder Geldforderung",
+      "privacy_violation": "Gibt private Informationen preis",
+      "fake_impact": "Beschreibt Hilfe, die es nicht gab",
+      "hate_speech": "Hassrede",
+      "child_safety": "Gefährdet ein Kind",
+      "other": "Etwas anderes"
     }
   },
   "validation": {
@@ -382,6 +392,16 @@
     "about": {
       "title": "Ein wenig über dich",
       "intro": "Gerade genug, damit jemand beim Lesen deines Profils weiß, mit wem er es zu tun hat.",
+      "next": "Fertig",
+      "pending": "Wird abgeschlossen…"
+    },
+    "age": {
+      "title": "Eine letzte Frage",
+      "intro": "Kurz — und die einzige hier, auf die es eine rechtliche Antwort gibt.",
+      "legend": "Mindestalter",
+      "description": "Diese Plattform ist für Menschen ab 16 Jahren. Wir bitten dich, das zu bestätigen — nach deinem Geburtsdatum fragen wir nie, denn es zählt die Antwort, und ein Geburtsdatum trägst du ein Leben lang mit dir.",
+      "checkbox": "Ich bestätige, dass ich 16 Jahre oder älter bin.",
+      "note": "Du kannst das auch später erledigen. Bis dahin kannst du lesen, Entwürfe schreiben und mit Menschen sprechen — nur veröffentlichen, wo Fremde es sehen, geht noch nicht.",
       "finish": "Fertig",
       "pending": "Wird abgeschlossen…"
     }
@@ -459,6 +479,12 @@
       "constraints": "JPEG, PNG, WebP oder AVIF, bis zu {size} MB.",
       "submit": "Hochladen",
       "pending": "Wird hochgeladen…"
+    },
+    "settings": {
+      "title": "Einstellungen",
+      "privacy": "Privatsphäre und deine Daten",
+      "safety": "Blockiert und stummgeschaltet",
+      "notifications": "Benachrichtigungen"
     }
   },
   "upload": {
@@ -640,6 +666,11 @@
       "duplicateCategory": "Wähle zwei verschiedene Wirkungsbereiche.",
       "participantNeedsSubject": "Gib einen Namen oder eine Beschreibung für diese Person an.",
       "consentNotYours": "Die Zustimmung gehört der genannten Person, nicht dir."
+    },
+    "sharing": {
+      "reached": "{count, plural, one {# Person wurde geholfen} other {# Menschen wurde geholfen}}",
+      "initiatedBy": "angestoßen von {name}",
+      "initiatedBySomeone": "angestoßen von jemandem im Impact Network"
     }
   },
   "recognition": {
@@ -991,5 +1022,401 @@
       "declareFailed": "Das konnte nicht gespeichert werden. Vielleicht hast du das schon erklärt.",
       "linkFailed": "Diese Geschichte ließ sich nicht verlinken. Sie muss von dir sein und darf keine Schleife in der Kette erzeugen."
     }
+  },
+  "notifications": {
+    "title": "Benachrichtigungen",
+    "description": "Was passiert ist, während du weg warst. Nichts hier ist dafür gemacht, dich öfter zurückzuholen, als du möchtest.",
+    "new": "Neu",
+    "dismiss": "Ausblenden",
+    "markAllRead": "Alle als gelesen markieren",
+    "working": "Wird ausgeführt…",
+    "empty": {
+      "title": "Nichts nachzuholen",
+      "description": "Du hörst von uns, wenn jemand Hilfe anbietet, deine annimmt oder etwas anerkennt, das du getan hast."
+    },
+    "types": {
+      "help_offered": "Jemand hat Hilfe angeboten",
+      "help_accepted": "Dein Hilfsangebot wurde angenommen",
+      "recognition_received": "Jemand hat etwas anerkannt, das du getan hast",
+      "impact_replicated": "Jemand hat deine Arbeit weitergetragen",
+      "community_joined": "Jemand ist einer Gemeinschaft beigetreten, die du moderierst",
+      "need_nearby": "In deiner Nähe ist eine Anfrage aufgetaucht"
+    },
+    "typeHints": {
+      "help_offered": "Wenn jemand auf eine Anfrage von dir antwortet.",
+      "help_accepted": "Wenn die Person, der du geholfen hast, zustimmt.",
+      "recognition_received": "Wenn jemand eine Anerkennung über dich schreibt. Ob sie je gezeigt wird, entscheidest weiterhin du.",
+      "impact_replicated": "Wenn jemand anderswo tut, was du getan hast.",
+      "community_joined": "Nur für Gemeinschaften, die du moderierst.",
+      "need_nearby": "Nur in deiner Stadt und nur in Bereichen, die dir wichtig sind."
+    },
+    "channels": {
+      "in_app": "Hier",
+      "email": "E-Mail"
+    },
+    "preferences": {
+      "link": "Einstellungen",
+      "title": "Benachrichtigungseinstellungen",
+      "description": "Wähle, was dich erreicht und wo. Etwas auszuschalten heißt, dass es gar nicht erst entsteht — nicht nur, dass es verborgen wird.",
+      "type": "Was passiert ist",
+      "tableCaption": "Arten von Benachrichtigungen und die Kanäle, über die sie ankommen können",
+      "note": "Benachrichtigungen enthalten nie den Inhalt einer Geschichte, einer Anfrage oder einer Nachricht — nur, dass etwas passiert ist und wo du nachsehen kannst. Genau das verhindert, dass ein gesperrter Bildschirm mehr verrät, als er sollte.",
+      "save": "Einstellungen speichern",
+      "saved": "Deine Einstellungen wurden gespeichert.",
+      "channelNote": "Push-Benachrichtigungen gibt es noch nicht. Sobald es sie gibt, stehen sie hier als dritte Möglichkeit — statt als Schalter, der nichts bewirkt."
+    },
+    "errors": {
+      "saveFailed": "Das konnte nicht gespeichert werden. Bitte versuche es erneut."
+    }
+  },
+  "pwa": {
+    "label": "Diese App installieren",
+    "title": "Impact Network zum Startbildschirm hinzufügen",
+    "body": "Öffnet sich wie eine App und funktioniert offline für Seiten, die du schon gesehen hast.",
+    "action": "Hinzufügen",
+    "dismiss": "Jetzt nicht"
+  },
+  "sharing": {
+    "title": "Das teilen",
+    "description": "Die Karte stellt voran, was passiert ist. Dein Name steht klein darunter — weitergegeben gehört die Tat.",
+    "reached": "{count, plural, one {# Person wurde geholfen} other {# Menschen wurde geholfen}}",
+    "initiatedBy": "angestoßen von {name}",
+    "initiatedBySomeone": "angestoßen von jemandem im Impact Network",
+    "genericHeadline": "Wirkung sichtbar machen.",
+    "copyLink": "Link kopieren",
+    "copied": "Kopiert",
+    "privacyNote": "Teilen lassen sich nur Geschichten, die öffentlich und veröffentlicht sind und in denen niemand mehr überlegt, ob er genannt werden möchte. Fotos sind nie dabei.",
+    "targets": {
+      "whatsapp": "WhatsApp",
+      "linkedin": "LinkedIn",
+      "facebook": "Facebook",
+      "x": "X",
+      "copy": "Instagram"
+    }
+  },
+  "cities": {
+    "title": "Wirkung in {city}",
+    "description": "Was Menschen hier füreinander getan haben, festgehalten von denen, die es getan haben.",
+    "empty": {
+      "title": "In {city} ist noch nichts festgehalten",
+      "description": "Öffentliche Wirkungsgeschichten, die diesen Ort nennen, erscheinen hier."
+    }
+  },
+  "safety": {
+    "report": {
+      "trigger": "Melden",
+      "title": "Das melden",
+      "description": "Sag uns, was nicht stimmt — ein Mensch sieht es sich an.",
+      "close": "Schließen",
+      "reason": "Worum geht es?",
+      "details": "Was wir sonst wissen sollten",
+      "detailsHint": "Was du gesehen hast, und wo.",
+      "optional": "Optional",
+      "humanNote": "Es wird nichts automatisch entfernt. Jede Meldung liest ein Mensch und entscheidet.",
+      "submit": "Meldung senden",
+      "pending": "Wird gesendet…",
+      "received": "Danke. Ein Mensch sieht sich das an."
+    },
+    "trust": {
+      "title": "Was andere bestätigt haben",
+      "description": "Jedes davon stammt aus dem, was andere gesagt oder getan haben — nie aus einer Punktzahl und nie gekauft.",
+      "signals": {
+        "recognized_for_helpfulness": "Von {count} Menschen für Hilfsbereitschaft anerkannt",
+        "recognized_for_reliability": "Von {count} Menschen für Verlässlichkeit anerkannt",
+        "recognized_for_kindness": "Von {count} Menschen für Freundlichkeit anerkannt",
+        "recognized_for_knowledge": "Von {count} Menschen für Fachwissen anerkannt",
+        "recognized_for_mentoring": "Von {count} Menschen für Begleitung anerkannt",
+        "recognized_for_community_spirit": "Von {count} Menschen für Gemeinsinn anerkannt",
+        "often_helps": "Hat {count}-mal Hilfe abgeschlossen",
+        "work_replicated": "Arbeit {count}-mal anderswo übernommen",
+        "community_builder": "Kümmert sich um {count, plural, one {eine Gemeinschaft} other {# Gemeinschaften}}"
+      }
+    },
+    "block": {
+      "block": "Blockieren",
+      "unblock": "Blockierung aufheben",
+      "mute": "Stummschalten",
+      "unmute": "Stummschaltung aufheben",
+      "blockNote": "Blockieren wirkt in beide Richtungen: Ihr seht einander nicht mehr.",
+      "muteNote": "Stummschalten wirkt nur für dich und bleibt unsichtbar. Die andere Person erfährt nichts davon.",
+      "pending": "Einen Moment…",
+      "muted": "Stummgeschaltet. Die Beiträge erreichen dich nicht mehr, und die Person erfährt nichts davon.",
+      "unmuted": "Stummschaltung aufgehoben. Du siehst die Beiträge wieder.",
+      "cancel": "Abbrechen",
+      "close": "Schließen",
+      "confirmTitle": "Diese Person blockieren?"
+    },
+    "privacy": {
+      "title": "Datenschutz und deine Daten",
+      "description": "Alles, was du über die Daten entscheiden kannst, ohne jemanden zu fragen.",
+      "working": "Wird ausgeführt…",
+      "age": {
+        "title": "Mindestalter",
+        "description": "Diese Plattform ist für Menschen ab 16. Wir bitten dich, das zu bestätigen — nach deinem Geburtsdatum fragen wir nicht, denn es zählt die Antwort, und ein Geburtsdatum trägt man ein Leben lang mit sich.",
+        "checkbox": "Ich bestätige, dass ich 16 oder älter bin.",
+        "submit": "Bestätigen",
+        "confirmed": "Bestätigt. Danke."
+      },
+      "export": {
+        "title": "Eine Kopie mitnehmen",
+        "description": "Alles, was hier über dich gespeichert ist, als eine Datei: dein Profil, deine Geschichten, deine Anfragen, deine Nachrichten und die Anerkennungen, denen du zugestimmt hast.",
+        "action": "Meine Daten herunterladen",
+        "working": "Wird vorbereitet…",
+        "failed": "Die Datei konnte nicht erstellt werden. Bitte versuche es erneut.",
+        "note": "Die Datei entsteht in deinem Browser und taucht in keinem unserer Logs auf."
+      },
+      "consent": {
+        "title": "Nicht mehr genannt werden",
+        "description": "Zieht deinen Namen aus allem heraus, was andere über dich veröffentlicht haben. Ihre Geschichten bleiben — sie gehören denen, die sie geschrieben haben — sagen aber nicht mehr, um wen es ging. Das ist bewusst etwas anderes als zu gehen.",
+        "action": "Alle Zustimmungen widerrufen",
+        "working": "Wird widerrufen…"
+      },
+      "delete": {
+        "title": "Konto löschen",
+        "description": "Entfernt dein Profil und alles, was du geschrieben hast. Das lässt sich nicht rückgängig machen.",
+        "auditNote": "Eines bleibt: ein Vermerk, dass eine Änderung passiert ist, von wem und wann. Er enthält keines deiner Worte, und dass er bleibt, macht ein Jahr später überprüfbar, dass eine Bestätigung echt war.",
+        "reveal": "Ich möchte mein Konto löschen",
+        "confirmationWord": "löschen",
+        "confirmLabel": "Tippe {word}, um zu bestätigen",
+        "cancel": "Konto behalten",
+        "confirm": "Alles löschen",
+        "working": "Wird gelöscht…"
+      },
+      "consentWithdrawn": "Erledigt. Dein Name wurde überall zurückgezogen."
+    },
+    "errors": {
+      "reportFailed": "Die Meldung konnte nicht gesendet werden. Bitte versuche es erneut.",
+      "consentFailed": "Das konnte nicht widerrufen werden. Bitte versuche es erneut.",
+      "deleteFailed": "Das Konto konnte nicht gelöscht werden. Bitte versuche es erneut.",
+      "confirmationMismatch": "Das stimmte nicht überein. Es wurde nichts gelöscht.",
+      "ageNotConfirmed": "Bevor etwas von dir dorthin geht, wo Fremde es sehen: Bitte bestätige, dass du 16 Jahre oder älter bist."
+    },
+    "age": {
+      "goToSettings": "Alter bestätigen"
+    },
+    "settings": {
+      "title": "Blockiert und stummgeschaltet",
+      "description": "Alle, von denen du Abstand genommen hast — und der Weg zurück, falls du es dir anders überlegst.",
+      "unknown": "Eine blockierte Person",
+      "since": "Seit",
+      "blocked": {
+        "title": "Blockiert",
+        "description": "Gegenseitig. Ihr seht einander nirgends mehr im Produkt — deshalb steht hier auch der Name nicht mehr.",
+        "empty": "Du hast niemanden blockiert."
+      },
+      "muted": {
+        "title": "Stummgeschaltet",
+        "description": "Nur für dich und unsichtbar. Die Person wurde nie benachrichtigt, und nichts würde es ihr zeigen.",
+        "empty": "Du hast niemanden stummgeschaltet."
+      }
+    }
+  },
+  "beta": {
+    "title": "Du stehst auf der Warteliste",
+    "description": "Impact Network läuft gerade als geschlossener Test mit einer einzigen Nachbarschaft. Wir wollen erst wissen, ob das hier für Menschen wirklich funktioniert, bevor wir es für alle öffnen.",
+    "why": "Warum so klein?",
+    "whyBody": "Weil sich nicht messen lässt, ob Menschen einander wirklich helfen, wenn niemand die Beteiligten kennt. Vierzig Menschen an einem Ort sagen uns mehr als viertausend überall.",
+    "account": "Dein Konto bleibt bestehen. Wenn wir öffnen, brauchst du dich nicht neu anzumelden.",
+    "leave": "Konto löschen",
+    "signOut": "Abmelden",
+    "invited": "Du wurdest eingeladen? Dann melde dich mit genau der Adresse an, an die die Einladung ging."
+  },
+  "staff": {
+    "title": "Gemeldete Inhalte",
+    "description": "Jede Meldung liest ein Mensch — das hier ist der Mensch. Jeder Blick in einen Fall wird protokolliert.",
+    "empty": {
+      "title": "Nichts offen",
+      "description": "Keine Meldung wartet auf eine Entscheidung."
+    },
+    "openedAt": "Gemeldet",
+    "source": {
+      "report": "Von einem Menschen gemeldet",
+      "automated": "Automatisch aufgefallen",
+      "proactive": "Von einer moderierenden Person eröffnet"
+    },
+    "status": {
+      "open": "Offen",
+      "reviewing": "In Prüfung",
+      "resolved": "Entschieden",
+      "dismissed": "Verworfen"
+    },
+    "review": "Ansehen",
+    "caseTitle": "Fall prüfen",
+    "caseNote": "Du siehst jetzt den gemeldeten Inhalt. Dass du ihn geöffnet hast, steht im Protokoll.",
+    "subject": "Der gemeldete Inhalt",
+    "author": "Verfasst von",
+    "anonymous": "Anonym gestellt — wer dahintersteht, siehst du auch hier nicht.",
+    "missing": "Der Inhalt existiert nicht mehr.",
+    "decision": "Entscheidung",
+    "resolution": "Begründung",
+    "resolutionHint": "Für das Protokoll. Die meldende Person sieht diesen Text nicht.",
+    "actions": {
+      "dismiss": "Nichts unternehmen",
+      "dismissHint": "Der Inhalt bleibt. Die Meldung wird geschlossen.",
+      "remove": "Inhalt entfernen",
+      "removeHint": "Der Inhalt verschwindet aus allen Ansichten. Das lässt sich nicht rückgängig machen."
+    },
+    "working": "Wird gespeichert…",
+    "done": "Entschieden.",
+    "denied": "Diese Seite ist für die Moderation.",
+    "errors": {
+      "decisionFailed": "Das ließ sich nicht speichern."
+    }
+  },
+  "metrics": {
+    "title": "Zahlen",
+    "description": "Gezählt aus dem, was ohnehin gespeichert ist. Es gibt kein Tracking, keine Sitzungen, keine Verweildauer — nur Dinge, die zwischen Menschen passiert sind.",
+    "window": "Letzte 30 Tage",
+    "northStar": "Worauf es ankommt",
+    "resolved_needs": "Gelöste Anliegen",
+    "resolved_needsHint": "Jemand hat gefragt, jemand hat geholfen, es hat funktioniert.",
+    "meaningful_impact_actions": "Bedeutsame Taten",
+    "meaningful_impact_actionsHint": "Bestätigte Wirkung, gelöste Anliegen mit abgeschlossener Hilfe, oder tatsächlich übernommene Initiativen. Jede braucht zwei Menschen.",
+    "loop": "Der Kreislauf",
+    "loopHint": "Anteile mit ihrem Nenner. Unter zehn zeigen wir keine Quote — vier Anliegen sind kein Trend.",
+    "stages": {
+      "needs_receiving_help": "Anliegen, auf die jemand reagiert hat",
+      "helped_needs_resolved": "Davon gelöst",
+      "stories_replicated": "Geschichten, die jemand übernommen hat",
+      "helpers_who_returned": "Helfende, die wiedergekommen sind",
+      "matched_offers_accepted": "Vorschläge, aus denen ein angenommenes Angebot wurde"
+    },
+    "events": "Was passiert ist",
+    "beta": "Der geschlossene Test",
+    "beta_invited": "Eingeladen",
+    "beta_claimed": "Angekommen",
+    "tooFew": "zu wenige",
+    "of": "von"
+  },
+  "assistant": {
+    "ask": "Vorschläge holen",
+    "working": "Wird gelesen…",
+    "notice": "Dein Entwurf wird dafür einmalig an OpenAI geschickt. Nichts wird gespeichert, nichts wird veröffentlicht.",
+    "review": "Vorschläge. Du entscheidest bei jedem einzeln — nichts davon passiert von selbst.",
+    "apply": "Übernehmen",
+    "applied": "Übernommen",
+    "replace": "Text ersetzen",
+    "keepYours": "Oder behalte deine eigenen Worte.",
+    "nothing": "Dazu gibt es nichts vorzuschlagen. Dein Text ist in Ordnung.",
+    "unavailable": "Die Vorschläge sind gerade nicht erreichbar. Das Formular funktioniert normal weiter.",
+    "tooShort": "Schreib erst ein paar Sätze — vorher gibt es nichts einzuordnen.",
+    "fields": {
+      "category": "Wirkungsbereich",
+      "secondaryCategory": "Zweiter Bereich",
+      "beneficiaryType": "Wem geholfen wurde",
+      "activity": "Was getan wurde",
+      "clarified": "Klarer formuliert"
+    }
+  },
+  "matching": {
+    "title": "Hier könntest du helfen",
+    "description": "Anfragen, die zu dem passen, was du selbst angegeben hast. Wir zeigen dir nur, was du ohnehin finden könntest — in anderer Reihenfolge.",
+    "empty": {
+      "title": "Gerade nichts Passendes",
+      "description": "Sobald jemand in deiner Nähe oder in deiner Sprache um etwas bittet, das zu dir passt, steht es hier."
+    },
+    "why": "Warum du das siehst",
+    "reasons": {
+      "language": "Du sprichst diese Sprache",
+      "help_interest": "Du hilfst gern in diesem Bereich",
+      "same_city": "Gleiche Stadt",
+      "same_region": "Gleiche Region",
+      "remote": "Geht auch aus der Ferne",
+      "experience": "Du hast so etwas schon einmal zu Ende gebracht"
+    },
+    "view": "Ansehen",
+    "dismiss": "Nicht für mich",
+    "dismissed": "Ausgeblendet",
+    "working": "Einen Moment…",
+    "settings": {
+      "title": "Vorschläge für dich",
+      "description": "Wenn du das ausschaltest, bekommst du keine Vorschläge mehr. Finden und helfen kannst du weiterhin alles.",
+      "enabled": "Zeig mir passende Anfragen",
+      "saved": "Gespeichert."
+    },
+    "privacy": "Wir nutzen nur, was du selbst angegeben hast: deine Sprachen, deine Bereiche, deinen Ort und was du schon abgeschlossen hast. Über dich wird nichts geraten und nichts an Dritte geschickt.",
+    "errors": {
+      "saveFailed": "Das ließ sich nicht speichern."
+    }
+  },
+  "footprint": {
+    "title": "Wirkungsspur",
+    "description": "Fünf Dinge, die dabei herausgekommen sind. Sie werden nicht zusammengezählt — Menschen und Monate lassen sich nicht addieren, und eine Gesamtzahl wäre eine Punktzahl.",
+    "readerNote": "Gezählt wird, was du sehen darfst. Wer etwas anderes sehen darf, sieht andere Zahlen.",
+    "dimensions": {
+      "direct_impact": "Menschen direkt geholfen",
+      "community_contribution": "Gemeinschaften, zu denen etwas beigetragen wurde",
+      "replication": "Initiativen, die daraus entstanden sind",
+      "consistency": "Monate, in denen etwas passiert ist",
+      "recognition": "Menschen, die etwas anerkannt haben"
+    },
+    "hints": {
+      "consistency": "Keine Serie. Eine Pause zählt nicht gegen dich — sie ist meistens ein Umzug, eine Krankheit oder ein schweres Jahr."
+    },
+    "units": {
+      "people": "Menschen",
+      "communities": "Gemeinschaften",
+      "initiatives": "Initiativen",
+      "months": "Monate",
+      "stories": "Geschichten"
+    },
+    "empty": "Noch nichts festgehalten."
+  },
+  "graph": {
+    "title": "Was daraus geworden ist",
+    "description": "Jede Verbindung hier ist eine dokumentierte Handlung, keine Absicht.",
+    "root": "Der Anfang",
+    "people": "{count} Menschen",
+    "boundary": "Zweige, die in etwas übergehen, das du nicht lesen darfst, enden hier einfach."
+  },
+  "year": {
+    "title": "Dein Jahr {year}",
+    "description": "Was in diesem Jahr zwischen dir und anderen passiert ist. Nur deins, nur für dich.",
+    "pick": "Jahr",
+    "metrics": {
+      "people_directly_helped": "Menschen direkt geholfen",
+      "people_who_recognized_you": "Menschen haben deinen Beitrag anerkannt",
+      "initiatives_inspired": "Initiativen durch deine Handlungen entstanden",
+      "people_reached_indirectly": "Menschen indirekt erreicht",
+      "communities_involved": "Gemeinschaften beteiligt",
+      "stories_documented": "Geschichten festgehalten"
+    },
+    "stories": {
+      "title": "Deine bedeutsamsten Geschichten",
+      "description": "Die, bei denen jemand anderes etwas getan hat: bestätigt, anerkannt oder übernommen. Nicht die mit den meisten Reaktionen.",
+      "confirmed": "Von der begünstigten Person bestätigt",
+      "recognized": "{count}× anerkannt",
+      "replicated": "{count}× übernommen",
+      "empty": "In diesem Jahr hat noch niemand auf eine deiner Geschichten reagiert.",
+      "notShareable": "Bleibt privat"
+    },
+    "empty": {
+      "title": "Für dieses Jahr gibt es noch nichts",
+      "description": "Sobald du etwas festhältst, steht es hier."
+    },
+    "share": {
+      "title": "Dieses Jahr teilen",
+      "description": "Erzeugt einen Link mit den Zahlen — und nur den Zahlen. Keine Titel, keine Namen, keine Geschichten. Gezählt wird nur, was ohnehin öffentlich ist.",
+      "create": "Link erzeugen",
+      "revoke": "Link zurückziehen",
+      "active": "Der Link ist aktiv.",
+      "revoked": "Der Link ist zurückgezogen.",
+      "copy": "Link kopieren",
+      "copied": "Kopiert",
+      "working": "Einen Moment…",
+      "excluded": "{count} private Geschichten sind hier nicht mitgezählt — und werden es auch nicht."
+    },
+    "errors": {
+      "shareFailed": "Das ließ sich nicht speichern."
+    }
+  },
+  "shared": {
+    "title": "Ein Jahr voller Wirkung",
+    "description": "Zahlen aus dem Impact Network. Nur Zahlen.",
+    "gone": {
+      "title": "Dieser Link gilt nicht mehr",
+      "description": "Die Person, die ihn erstellt hat, hat ihn zurückgezogen — oder es gab ihn nie."
+    },
+    "cta": "Was ist das hier?"
   }
 }

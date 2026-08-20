@@ -12,17 +12,9 @@
  */
 
 import { createClient } from '@supabase/supabase-js';
-import { readFileSync } from 'node:fs';
+import { loadEnv } from '../setup/env.mjs';
 
-const env = Object.fromEntries(
-  readFileSync('.env.local', 'utf8')
-    .split('\n')
-    .filter((line) => line.includes('=') && !line.trimStart().startsWith('#'))
-    .map((line) => {
-      const index = line.indexOf('=');
-      return [line.slice(0, index).trim(), line.slice(index + 1).trim()];
-    }),
-);
+const env = loadEnv();
 
 const URL = env.NEXT_PUBLIC_SUPABASE_URL;
 const ANON = env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -63,6 +55,14 @@ async function main() {
     if (error) throw new Error(`${name}: ${error.message}`);
     person.id = data.user.id;
     created.push(data.user.id);
+
+    // Phase 9 added an age floor: publishing to a public surface requires the
+    // attestation a real signup collects. Setting it here keeps these suites
+    // exercising the flow a person can actually perform.
+    await admin
+      .from('profiles')
+      .update({ age_confirmed_at: new Date().toISOString() })
+      .eq('id', data.user.id);
 
     await admin.from('profiles').update({ city: person.city }).eq('id', person.id);
 

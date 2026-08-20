@@ -29,6 +29,11 @@ values
   (:'anna', 'anna@example.com', '{"display_name":"Anna","preferred_locale":"de"}'),
   (:'ben',  'ben@example.com',  '{"display_name":"Ben","preferred_locale":"fr"}');
 
+-- The age floor from Phase 9: publishing to a public surface requires the
+-- attestation a real signup collects. Set here as the owner, once, so the
+-- checks below exercise the flow a person can actually perform.
+update public.profiles set age_confirmed_at = now() where age_confirmed_at is null;
+
 -- 1. The new-user trigger created exactly one profile per account, with the
 --    display name and locale taken from the sign-up metadata.
 select 'trigger creates profiles' as check,
