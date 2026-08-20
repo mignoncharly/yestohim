@@ -2,6 +2,7 @@ import 'server-only';
 
 import { isSupabaseConfigured } from '@/lib/env';
 import { createClient } from '@/lib/supabase/server';
+import { decodeStringCursor, emptyPage, encodeCursor, toPage, type Page } from '@/lib/pagination';
 import type {
   CommunityJoinPolicy,
   CommunityRole,
@@ -99,21 +100,92 @@ function toSummary(row: CommunityRow): CommunitySummary {
  * by size is a league table, and a community that helps four people well is
  * not behind one that helps forty badly.
  */
-export async function listCommunities({
-  limit = 50,
-}: { limit?: number } = {}): Promise<CommunitySummary[]> {
+/**
+ * One page of communities, cursored on the name they are sorted by.
+ *
+ * Alphabetical, and the cursor follows the sort rather than the clock, so
+ * "show more" continues the alphabet instead of jumping to whatever was
+ * created next. Ordering by size or activity would be a league table.
+ */
+export async function listCommunitiesPage({
+  limit = 24,
+  cursor,
+}: { limit?: number; cursor?: string | null } = {}): Promise<Page<CommunitySummary>> {
+  if (!isSupabaseConfigured()) return emptyPage();
+
+  const supabase = await createClient();
+  let query = supabase
+    .from('communities')
+    .select(COMMUNITY_COLUMNS)
+    .is('deleted_at', null)
+    .eq('status', 'active');
+
+  const after = decodeStringCursor(cursor);
+  if (after) query = query.gt('name', after);
+
+  const { data } = await query.order('name', { ascending: true }).limit(limit + 1);
+
+  const rows = (data ?? []).map((row) => toSummary(row as CommunityRow));
+  return toPage(rows, limit, (community) => encodeCursor([community.name]));
+}
+
+/**
+ * Active communities in a place.
+ *
+ * Discover has promised this since Phase 5 with a card saying it "arrives in
+ * the next phase, with communities". Communities arrived in Phase 6.
+ */
+export async function listCommunitiesNear(
+  city: string | null,
+  region: string | null,
+  { limit = 6 }: { limit?: number } = {},
+): Promise<CommunitySummary[]> {
+  if (!isSupabaseConfigured() || (!city && !region)) return [];
+
+  const supabase = await createClient();
+  const { data, error } = await supabase.rpc('communities_near', {
+    p_city: city,
+    p_region: region,
+    p_limit: limit,
+  });
+
+  if (error || !data) return [];
+  return data.map((row) => toSummary(row as unknown as CommunityRow));
+}
+
+/**
+ * The communities one person belongs to.
+ *
+ * For the profile, which has carried a "communities arrive in a later phase"
+ * card since Phase 2 — for a feature that has existed since Phase 6.
+ *
+ * Only `active` memberships: a pending request is not a membership, and
+ * showing it on a public profile would announce that somebody asked to join a
+ * group that has not said yes. The policies also decide what comes back, so a
+ * private community this reader may not see contributes nothing — which means
+ * two people can legitimately see different lists on the same profile.
+ */
+export async function listMembershipsOf(
+  profileId: string,
+  { limit = 12 }: { limit?: number } = {},
+): Promise<CommunitySummary[]> {
   if (!isSupabaseConfigured()) return [];
 
   const supabase = await createClient();
   const { data } = await supabase
-    .from('communities')
-    .select(COMMUNITY_COLUMNS)
-    .is('deleted_at', null)
-    .eq('status', 'active')
-    .order('name', { ascending: true })
+    .from('community_members')
+    .select(`community:communities(${COMMUNITY_COLUMNS})`)
+    .eq('profile_id', profileId)
+    .eq('state', 'active')
     .limit(limit);
 
-  return (data ?? []).map((row) => toSummary(row as CommunityRow));
+  return (data ?? [])
+    .map((row) => {
+      const community = Array.isArray(row.community) ? row.community[0] : row.community;
+      return community ? toSummary(community as CommunityRow) : null;
+    })
+    .filter((community): community is CommunitySummary => community !== null)
+    .sort((a, b) => a.name.localeCompare(b.name));
 }
 
 export async function getCommunityBySlug(slug: string): Promise<CommunitySummary | null> {

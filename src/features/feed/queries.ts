@@ -2,6 +2,14 @@ import 'server-only';
 
 import { isSupabaseConfigured } from '@/lib/env';
 import { createClient } from '@/lib/supabase/server';
+import {
+  decodeCursor,
+  decodeStringCursor,
+  emptyPage,
+  encodeCursor,
+  toPage,
+  type Page,
+} from '@/lib/pagination';
 import type {
   EntityType,
   ImpactCategorySlug,
@@ -131,24 +139,49 @@ async function decorate(
 }
 
 /**
- * The home feed.
+ * The home feed, one page at a time.
  *
- * Ordered by relevance first and recency second — not by recency alone, which
- * would reward posting often, and not by any measure of attention, which would
- * reward writing for attention.
+ * Ordered by relevance first and recency second — not by recency alone,
+ * which would reward posting often, and not by any measure of attention,
+ * which would reward writing for attention.
+ *
+ * Through `activity_feed_page()` rather than a filtered select, because the
+ * cursor spans three columns — relevance, then time, then the event id — and
+ * PostgREST cannot express a row-value comparison. All three are needed:
+ * relevance is a small integer and ties constantly, `occurred_at` can tie in a
+ * busy second, and the id is what finally makes the order total. A cursor
+ * missing its last component is a cursor that loops.
  */
-export async function getFeed({ limit = 30 }: { limit?: number } = {}): Promise<FeedItem[]> {
-  if (!isSupabaseConfigured()) return [];
+export async function getFeedPage({
+  limit = 30,
+  cursor,
+  eventTypes,
+}: {
+  limit?: number;
+  cursor?: string | null;
+  eventTypes?: readonly string[];
+} = {}): Promise<Page<FeedItem>> {
+  if (!isSupabaseConfigured()) return emptyPage();
 
+  const parts = decodeCursor(cursor);
   const supabase = await createClient();
-  const { data } = await supabase
-    .from('activity_feed')
-    .select(FEED_COLUMNS)
-    .order('relevance', { ascending: false })
-    .order('occurred_at', { ascending: false })
-    .limit(limit);
 
-  return decorate(supabase, (data ?? []) as FeedRow[]);
+  // One more than the page holds, so "is there a next page" is answered by
+  // what came back rather than by a second count against the same policies.
+  const { data } = await supabase.rpc('activity_feed_page', {
+    p_event_types: eventTypes ? [...eventTypes] : undefined,
+    p_after_relevance: typeof parts?.[0] === 'number' ? parts[0] : undefined,
+    p_after_occurred_at: typeof parts?.[1] === 'string' ? parts[1] : undefined,
+    p_after_event_id: typeof parts?.[2] === 'number' ? parts[2] : undefined,
+    p_limit: limit + 1,
+  });
+
+  const rows = (data ?? []) as FeedRow[];
+  const page = toPage(rows, limit, (row) =>
+    encodeCursor([row.relevance, row.occurred_at, row.event_id]),
+  );
+
+  return { items: await decorate(supabase, page.items), nextCursor: page.nextCursor };
 }
 
 /** One slice of the feed, for the Discover sections. */
@@ -186,6 +219,30 @@ export async function getNeedsNear(
 
   const supabase = await createClient();
   const { data } = await supabase.rpc('needs_near', {
+    p_city: city,
+    p_region: region,
+    p_limit: limit,
+  });
+
+  return data ?? [];
+}
+
+/**
+ * Published stories in the same place.
+ *
+ * The roadmap asks for Needs, Impact, Communities and Activities near me;
+ * `needs_near()` was the only one of the four that existed. Same coarseness,
+ * same refusal to imply a distance the schema cannot support.
+ */
+export async function getImpactsNear(
+  city: string | null,
+  region: string | null,
+  { limit = 6 }: { limit?: number } = {},
+) {
+  if (!isSupabaseConfigured() || (!city && !region)) return [];
+
+  const supabase = await createClient();
+  const { data } = await supabase.rpc('impacts_near', {
     p_city: city,
     p_region: region,
     p_limit: limit,
@@ -234,36 +291,76 @@ export async function getMyReactions(
  * and sorting by volume would be one.
  */
 export async function getActivePeople({ limit = 8 }: { limit?: number } = {}) {
-  if (!isSupabaseConfigured()) return [];
+  const page = await getActivePeoplePage({ limit });
+  return page.items;
+}
+
+/**
+ * One page of people, cursored on the event that put them there.
+ *
+ * The dedupe is what makes this awkward and also what makes it right: a person
+ * who wrote four stories yesterday appears once, so a page of twenty people is
+ * an unknown number of events. The cursor is therefore the timestamp of the
+ * last event *considered*, not the last person shown — position in the event
+ * stream, which is the thing that is actually ordered.
+ *
+ * A generous scan factor covers the dedupe. A prolific week from one author
+ * could otherwise fill a page with a single person and return no cursor, which
+ * would end the list early and look like there was nobody else.
+ */
+export async function getActivePeoplePage({
+  limit = 24,
+  cursor,
+}: { limit?: number; cursor?: string | null } = {}): Promise<
+  Page<{
+    id: string;
+    display_name: string | null;
+    mission: string | null;
+    avatar_path: string | null;
+    city: string | null;
+  }>
+> {
+  if (!isSupabaseConfigured()) return emptyPage();
 
   const supabase = await createClient();
-  const { data } = await supabase
+  let query = supabase
     .from('activity_feed')
     .select('actor_id, occurred_at')
     .eq('event_type', 'impact.created')
-    .not('actor_id', 'is', null)
+    .not('actor_id', 'is', null);
+
+  const after = decodeStringCursor(cursor);
+  if (after) query = query.lt('occurred_at', after);
+
+  const { data } = await query
     .order('occurred_at', { ascending: false })
-    .limit(60);
+    .limit(Math.max(limit * 5, 60));
 
   const seen = new Set<string>();
-  const ordered: string[] = [];
+  const ordered: { id: string; occurredAt: string }[] = [];
   for (const row of data ?? []) {
     if (row.actor_id && !seen.has(row.actor_id)) {
       seen.add(row.actor_id);
-      ordered.push(row.actor_id);
+      ordered.push({ id: row.actor_id, occurredAt: row.occurred_at });
     }
-    if (ordered.length >= limit) break;
+    // One more than the page, so the extra entry answers "is there more".
+    if (ordered.length > limit) break;
   }
 
-  if (ordered.length === 0) return [];
+  if (ordered.length === 0) return emptyPage();
+
+  const page = toPage(ordered, limit, (entry) => encodeCursor([entry.occurredAt]));
 
   const { data: profiles } = await supabase
     .from('profiles')
     .select('id, display_name, mission, avatar_path, city')
-    .in('id', ordered);
+    .in('id', page.items.map((entry) => entry.id));
 
   // Preserves recency order; `in` returns rows in whatever order it likes.
-  return ordered
-    .map((id) => (profiles ?? []).find((p) => p.id === id))
-    .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  return {
+    items: page.items
+      .map((entry) => (profiles ?? []).find((profile) => profile.id === entry.id))
+      .filter((profile): profile is NonNullable<typeof profile> => Boolean(profile)),
+    nextCursor: page.nextCursor,
+  };
 }

@@ -93,15 +93,59 @@ const files = [
     .map((name) => join('supabase/tests', name)),
 ];
 
+/**
+ * A check that came back false.
+ *
+ * The suites are written as `select 'claim' as check, <boolean> as passed`, so
+ * a failure is a row whose second column is `f`. psql reports that as an
+ * ordinary result and exits 0 — which meant, until Phase 18 found it, that a
+ * **failing policy check did not fail `db:test`**. The run printed
+ * "every policy check holds" underneath a row that said otherwise.
+ *
+ * That is worse than the skip Phase 17 fixed. A suite that is not run is at
+ * least honest about it; one that runs, disagrees and reports success is how a
+ * privacy regression ships.
+ *
+ * The `raise exception` style checks in the same files always did fail the
+ * run, because psql aborts on those. This is the other half.
+ */
+function failedChecks(output) {
+  return output
+    .split('\n')
+    .filter((line) => /\|\s*f\s*$/.test(line))
+    .map((line) => line.trim());
+}
+
+let failures = 0;
+
 for (const file of files) {
   // One transaction per file: the checks use `set local role` to switch
   // identity, which is only meaningful inside a transaction block.
-  const result = psql(targetUrl.href, ['-q', '--single-transaction', '-f', file]);
+  const result = psql(targetUrl.href, ['-q', '--single-transaction', '-f', file], {
+    capture: true,
+  });
+
+  const output = `${result.stdout ?? ''}${result.stderr ?? ''}`;
+  process.stdout.write(output);
+
   if (result.status !== 0) {
     console.error(`\ndb:test FAILED in ${file}`);
     process.exit(1);
   }
-  console.log(`  ok  ${file}`);
+
+  const failed = failedChecks(output);
+  if (failed.length > 0) {
+    failures += failed.length;
+    console.error(`\n  FAIL  ${file}`);
+    for (const line of failed) console.error(`        ${line}`);
+  } else {
+    console.log(`  ok  ${file}`);
+  }
+}
+
+if (failures > 0) {
+  console.error(`\ndb:test FAILED — ${failures} policy check(s) came back false.`);
+  process.exit(1);
 }
 
 console.log('\ndb:test passed — migrations apply and every policy check holds.');

@@ -2,6 +2,8 @@ import 'server-only';
 
 import { isSupabaseConfigured } from '@/lib/env';
 import { createClient } from '@/lib/supabase/server';
+import { decodeStringCursor, emptyPage, encodeCursor, toPage, type Page } from '@/lib/pagination';
+import type { ResolvedNeedFilters } from '@/lib/validation/filters';
 import type {
   HelpOfferStatus,
   ImpactCategorySlug,
@@ -154,23 +156,73 @@ async function withAuthors(
   });
 }
 
-export async function listOpenNeeds({
-  limit = 30,
-}: { limit?: number } = {}): Promise<NeedSummary[]> {
-  if (!isSupabaseConfigured()) return [];
+/**
+ * Open requests, filtered and paginated.
+ *
+ * The form has collected category, place, language, urgency and remote since
+ * Phase 4 and the list offered no way to filter by any of them; past the first
+ * thirty rows there was nothing at all.
+ *
+ * The filters are applied in the query rather than in JavaScript, which is not
+ * only about speed: filtering a page after fetching it would return fewer than
+ * `limit` rows and make "is there more" unanswerable. The cursor is
+ * `created_at`, which is the sort key — with the id as a tiebreak, because two
+ * requests written in the same microsecond would otherwise hide each other.
+ *
+ * `category` arrives as a slug and is resolved to an id here, so a category
+ * key never reaches the browser.
+ */
+export async function listOpenNeedsPage({
+  limit = 20,
+  filters = {},
+}: {
+  limit?: number;
+  filters?: ResolvedNeedFilters;
+} = {}): Promise<Page<NeedSummary>> {
+  if (!isSupabaseConfigured()) return emptyPage();
 
   const supabase = await createClient();
-  const { data } = await supabase
+
+  let categoryId: string | null = null;
+  if (filters.category) {
+    const { data } = await supabase
+      .from('impact_categories')
+      .select('id')
+      .eq('slug', filters.category)
+      .maybeSingle();
+    // A slug that resolves to nothing must narrow to nothing rather than being
+    // silently ignored, which would show an unfiltered list under a filter
+    // chip that says otherwise.
+    if (!data) return emptyPage();
+    categoryId = data.id;
+  }
+
+  let query = supabase
     .from('needs_public')
     .select(NEED_COLUMNS)
-    .in('status', ['open', 'in_progress'])
+    .in('status', ['open', 'in_progress']);
+
+  if (categoryId) query = query.eq('category_id', categoryId);
+  if (filters.city) query = query.ilike('city', filters.city);
+  if (filters.region) query = query.ilike('region', filters.region);
+  if (filters.language) query = query.contains('language_codes', [filters.language]);
+  if (filters.urgency) query = query.eq('urgency', filters.urgency);
+  if (filters.remote !== undefined) query = query.eq('is_remote', filters.remote);
+
+  const after = decodeStringCursor(filters.cursor);
+  if (after) query = query.lt('created_at', after);
+
+  const { data } = await query
     .order('created_at', { ascending: false })
-    .limit(limit);
+    .order('id', { ascending: false })
+    .limit(limit + 1);
 
   const rows = (data ?? []) as Row[];
   const slugs = await categorySlugs(supabase, rows.map((r) => r.category_id as string | null));
   const needs = rows.map((row) => toSummary(row, slugs.get(row.category_id as string) ?? null));
-  return withAuthors(supabase, needs);
+  const page = toPage(needs, limit, (need) => encodeCursor([need.createdAt]));
+
+  return { items: await withAuthors(supabase, page.items), nextCursor: page.nextCursor };
 }
 
 /** The viewer's own requests, in every state including withdrawn. */

@@ -5,7 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { buttonClassName } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
-import { CommunityIcon, HelpingHandIcon, RepeatIcon } from '@/components/ui/icons';
+import { HelpingHandIcon } from '@/components/ui/icons';
 import { PrivacyIndicator } from '@/components/ui/privacy-indicator';
 import { Link } from '@/lib/i18n/navigation';
 import type { ProfileDetail } from '../queries';
@@ -28,12 +28,18 @@ export function ProfileView({
   isOwner,
   stories,
   recognitions,
+  communities,
+  ripple,
 }: {
   profile: ProfileDetail;
   isOwner: boolean;
   /** Rendered by the page, which owns the queries. */
   stories?: ReactNode;
   recognitions?: ReactNode;
+  /** Groups this person belongs to, as far as the reader may see them. */
+  communities?: ReactNode;
+  /** What their actions led to. */
+  ripple?: ReactNode;
 }) {
   const t = useTranslations('profile');
 
@@ -65,19 +71,14 @@ export function ProfileView({
         values={profile.contributionModes}
       />
 
-      {/* 4–7 — evidence. Nothing here is invented to fill the space. */}
+      {/* 4–7 — evidence. Nothing here is invented to fill the space.
+          Communities and Ripple were `PendingSection` cards saying they
+          "arrive in a later phase" for three phases after those features
+          shipped. They are now the real thing, rendered by the page. */}
       {stories}
       {recognitions}
-      <PendingSection
-        icon={<CommunityIcon />}
-        title={t('sections.communities')}
-        description={t('sections.communitiesPending')}
-      />
-      <PendingSection
-        icon={<RepeatIcon />}
-        title={t('sections.ripple')}
-        description={t('sections.ripplePending')}
-      />
+      {communities}
+      {ripple}
 
       {isOwner ? (
         <div className="flex justify-center pt-2">
@@ -175,37 +176,6 @@ function TaxonomyCard({
           ))}
         </ul>
       )}
-    </Card>
-  );
-}
-
-/**
- * A section whose content belongs to a later phase.
- *
- * It says what will live there in the product's own words. The alternative —
- * a "0 Impact Stories" counter — would turn an empty profile into a scoreboard
- * reading zero, which is the exact framing this product exists to avoid.
- */
-function PendingSection({
-  icon,
-  title,
-  description,
-}: {
-  icon: ReactNode;
-  title: string;
-  description: string;
-}) {
-  return (
-    <Card as="section">
-      <div className="flex items-start gap-3">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent-subtle text-accent-text [&>svg]:size-5">
-          {icon}
-        </span>
-        <div className="min-w-0">
-          <h2 className="text-base font-semibold">{title}</h2>
-          <p className="mt-1 text-pretty text-sm text-text-muted">{description}</p>
-        </div>
-      </div>
     </Card>
   );
 }

@@ -9,6 +9,8 @@ import { getSessionProfile } from '@/features/auth/session';
 import { FeedItemCard } from '@/features/feed/components/feed-item-card';
 import { getActivePeople, getFeedByEventType, getNeedsNear } from '@/features/feed/queries';
 import { getProfileDetail } from '@/features/profiles/queries';
+import { listCommunitiesNear } from '@/features/communities/queries';
+import { buttonClassName } from '@/components/ui/button';
 import { NeedCard } from '@/features/needs/components/need-card';
 import { getPublicAvatarUrl } from '@/features/profiles/avatar';
 import { Link } from '@/lib/i18n/navigation';
@@ -40,13 +42,20 @@ export default async function DiscoverPage({ params }: LocaleRouteProps) {
   const session = await getSessionProfile();
   const profile = session ? await getProfileDetail(session.id) : null;
 
-  const [nearby, replicable, spreading, people, t] = await Promise.all([
-    getNeedsNear(profile?.city ?? null, profile?.region ?? null, { limit: 6 }),
-    getFeedByEventType(['need.resolved'], { limit: 6 }),
-    getFeedByEventType(['impact.replicated'], { limit: 6 }),
-    getActivePeople({ limit: 6 }),
-    getTranslations({ locale, namespace: 'discover' }),
-  ]);
+  const [nearby, replicable, spreading, people, communities, recognitions, t] =
+    await Promise.all([
+      getNeedsNear(profile?.city ?? null, profile?.region ?? null, { limit: 6 }),
+      getFeedByEventType(['need.resolved'], { limit: 6 }),
+      getFeedByEventType(['impact.replicated'], { limit: 6 }),
+      getActivePeople({ limit: 6 }),
+      listCommunitiesNear(profile?.city ?? null, profile?.region ?? null, { limit: 6 }),
+      // Invisible Heroes, read from the one surface where it is safe to read
+      // it. A nomination is invisible until the person it names arrives and
+      // agrees, so what belongs here is not the queue of nominations — it is
+      // the recognitions people have already consented to publish.
+      getFeedByEventType(['recognition.created'], { limit: 4 }),
+      getTranslations({ locale, namespace: 'discover' }),
+    ]);
 
   const place = profile?.city ?? profile?.region ?? null;
 
@@ -132,10 +141,61 @@ export default async function DiscoverPage({ params }: LocaleRouteProps) {
           </ul>
         </Section>
 
-        {/* The two sections whose content belongs to Phase 6. They say what
-            will be here rather than showing an empty box with no explanation. */}
-        <PendingSection title={t('communitiesNear')} body={t('communitiesPending')} />
-        <PendingSection title={t('invisibleHeroes')} body={t('invisibleHeroesPending')} />
+        {/* The last two sections. Both said "arrives in the next phase, with
+            communities" for the three phases after communities arrived. */}
+        <Section
+          title={place ? t('communitiesNearPlace', { place }) : t('communitiesNear')}
+          hint={place ? t('communitiesNearHint') : t('setLocationHint')}
+          empty={t('nothingHere')}
+          isEmpty={communities.length === 0}
+        >
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {communities.map((community) => (
+              <Card as="li" key={community.id}>
+                <Link href={`/communities/${community.slug}`} className="block">
+                  <p className="font-medium text-text-strong">{community.name}</p>
+                  {community.description ? (
+                    <p className="mt-1 line-clamp-2 text-sm text-text-muted">
+                      {community.description}
+                    </p>
+                  ) : null}
+                  {community.city ? (
+                    <Badge tone="neutral" className="mt-2">
+                      {community.city}
+                    </Badge>
+                  ) : null}
+                </Link>
+              </Card>
+            ))}
+          </ul>
+        </Section>
+
+        <Section
+          title={t('invisibleHeroes')}
+          hint={t('invisibleHeroesHint')}
+          empty={t('invisibleHeroesEmpty')}
+          isEmpty={recognitions.length === 0}
+        >
+          <ul className="flex flex-col gap-4">
+            {recognitions.map((item) => (
+              <FeedItemCard key={item.eventId} item={item} />
+            ))}
+          </ul>
+        </Section>
+
+        {/* The route into it, for a reader who has just been shown what other
+            people wrote about somebody. This is the mechanism that keeps the
+            platform from rewarding only the people who write about themselves. */}
+        <Card as="section" tone="accent">
+          <h2 className="text-base font-semibold">{t('nominate.title')}</h2>
+          <p className="mt-1 text-pretty text-sm text-text-muted">{t('nominate.body')}</p>
+          <Link
+            href="/heroes"
+            className={buttonClassName({ variant: 'secondary', size: 'sm', className: 'mt-4' })}
+          >
+            {t('nominate.action')}
+          </Link>
+        </Card>
       </div>
     </>
   );
@@ -160,15 +220,6 @@ function Section({
       <p className="mb-4 mt-1 text-sm text-text-muted">{hint}</p>
       {isEmpty ? <p className="text-sm text-text-muted">{empty}</p> : children}
     </section>
-  );
-}
-
-function PendingSection({ title, body }: { title: string; body: string }) {
-  return (
-    <Card as="section">
-      <h2 className="text-base font-semibold">{title}</h2>
-      <p className="mt-1 text-pretty text-sm text-text-muted">{body}</p>
-    </Card>
   );
 }
 

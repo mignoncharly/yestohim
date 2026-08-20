@@ -29,9 +29,21 @@ import type { RippleFigures } from '../queries';
 export function RippleView({
   figures,
   className,
+  title,
+  intro,
+  nothingYet,
 }: {
   figures: RippleFigures;
   className?: string;
+  /**
+   * Overrides for the profile, where the same four figures are about a person
+   * rather than about one action. The shape of the claim is identical — four
+   * separate facts, no total — so the component is shared rather than copied;
+   * only the sentence around it changes.
+   */
+  title?: string;
+  intro?: string;
+  nothingYet?: string;
 }) {
   const t = useTranslations('ripple');
 
@@ -46,13 +58,13 @@ export function RippleView({
 
   return (
     <Card as="section" tone="accent" className={className}>
-      <h2 className="text-base font-semibold">{t('title')}</h2>
+      <h2 className="text-base font-semibold">{title ?? t('title')}</h2>
 
       {!spread ? (
-        <p className="mt-1 text-sm text-text-muted">{t('nothingYet')}</p>
+        <p className="mt-1 text-sm text-text-muted">{nothingYet ?? t('nothingYet')}</p>
       ) : (
         <>
-          <p className="mt-1 text-sm text-text-muted">{t('intro')}</p>
+          <p className="mt-1 text-sm text-text-muted">{intro ?? t('intro')}</p>
 
           <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
             <Rings />

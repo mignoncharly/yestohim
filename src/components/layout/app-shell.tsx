@@ -51,7 +51,7 @@ export function AppShell({ locale, children }: { locale: string; children: React
             {children}
           </main>
 
-          <ContextualPanel />
+          <ContextualPanel locale={locale} />
         </div>
       </div>
 

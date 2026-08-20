@@ -3,20 +3,26 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getSessionProfile } from '@/features/auth/session';
 import { ProfileView } from '@/features/profiles/components/profile-view';
+import { ProfileCommunities } from '@/features/profiles/components/profile-communities';
+import { RippleView } from '@/features/ripple/components/ripple-view';
+import { listMembershipsOf } from '@/features/communities/queries';
 import { getProfileDetail } from '@/features/profiles/queries';
 import { ImpactCard } from '@/features/impact/components/impact-card';
 import { RecognitionList } from '@/features/impact/components/recognition-list';
-import { listImpactsByAuthor, listRecognitionsFor } from '@/features/impact/queries';
+import { listImpactsByAuthorPage, listRecognitionsFor } from '@/features/impact/queries';
 import { Card } from '@/components/ui/card';
 import { SafetyControls } from '@/features/safety/components/safety-controls';
 import { TrustSignals } from '@/features/safety/components/trust-signals';
 import { hasMuted, listTrustSignals } from '@/features/safety/queries';
 import { FootprintPanel } from '@/features/footprint/components/footprint-panel';
-import { getFootprint } from '@/features/footprint/queries';
+import { getFootprint, getPersonRipple } from '@/features/footprint/queries';
 import { uuidSchema } from '@/lib/validation/common';
+import { readCursorParam } from '@/lib/pagination';
+import { ShowMore } from '@/components/ui/show-more';
 
 interface PersonPageProps {
   params: Promise<{ locale: string; id: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
 /**
@@ -47,24 +53,40 @@ export async function generateMetadata({ params }: PersonPageProps): Promise<Met
   };
 }
 
-export default async function PersonPage({ params }: PersonPageProps) {
+export default async function PersonPage({ params, searchParams }: PersonPageProps) {
   const { locale, id } = await params;
   setRequestLocale(locale);
+
+  const cursor = readCursorParam(await searchParams);
 
   const parsed = uuidSchema.safeParse(id);
   if (!parsed.success) notFound();
 
-  const [profile, viewer, stories, recognitions, signals, footprint, muted, t] =
-    await Promise.all([
-      getProfileDetail(parsed.data),
-      getSessionProfile(),
-      listImpactsByAuthor(parsed.data),
-      listRecognitionsFor(parsed.data),
-      listTrustSignals(parsed.data),
-      getFootprint(parsed.data),
-      hasMuted(parsed.data),
-      getTranslations({ locale, namespace: 'profile.sections' }),
-    ]);
+  const [
+    profile,
+    viewer,
+    stories,
+    recognitions,
+    signals,
+    footprint,
+    muted,
+    communities,
+    personRipple,
+    t,
+    common,
+  ] = await Promise.all([
+    getProfileDetail(parsed.data),
+    getSessionProfile(),
+    listImpactsByAuthorPage(parsed.data, { limit: 10, cursor }),
+    listRecognitionsFor(parsed.data),
+    listTrustSignals(parsed.data),
+    getFootprint(parsed.data),
+    hasMuted(parsed.data),
+    listMembershipsOf(parsed.data),
+    getPersonRipple(parsed.data),
+    getTranslations({ locale, namespace: 'profile.sections' }),
+    getTranslations({ locale, namespace: 'common' }),
+  ]);
 
   if (!profile) notFound();
 
@@ -86,19 +108,50 @@ export default async function PersonPage({ params }: PersonPageProps) {
       profile={profile}
       isOwner={isOwner}
       stories={
-        stories.length === 0 ? undefined : (
+        stories.items.length === 0 ? undefined : (
           <Card as="section">
             <h2 className="mb-4 text-base font-semibold">{t('stories')}</h2>
             <ul className="flex flex-col gap-4">
-              {stories.map((impact) => (
+              {stories.items.map((impact) => (
                 <ImpactCard key={impact.id} impact={impact} />
               ))}
             </ul>
+
+            <ShowMore
+              href={
+                stories.nextCursor
+                  ? `/people/${profile.id}?cursor=${encodeURIComponent(stories.nextCursor)}`
+                  : null
+              }
+              label={common('showMore')}
+              startHref={cursor ? `/people/${profile.id}` : undefined}
+              startLabel={common('backToStart')}
+            />
           </Card>
         )
       }
       recognitions={
         recognitions.length === 0 ? undefined : <RecognitionList recognitions={recognitions} />
+      }
+      communities={<ProfileCommunities communities={communities} isOwner={isOwner} />}
+      ripple={
+        personRipple ? (
+          <RippleView
+            figures={{
+              directPeople: personRipple.directPeople,
+              inspiredPeople: personRipple.inspiredPeople,
+              replicatedInitiatives: personRipple.replicatedInitiatives,
+              indirectPeople: personRipple.indirectPeople,
+              // Not part of a person's ripple: chain depth is a property of one
+              // story's lineage, and the deepest chain somebody happens to sit
+              // in is not a fact about them.
+              chainDepth: 0,
+            }}
+            title={t('ripple')}
+            intro={t('rippleHint')}
+            nothingYet={t('rippleEmpty')}
+          />
+        ) : null
       }
     />
 

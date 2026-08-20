@@ -9,10 +9,12 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { InfoIcon } from '@/components/ui/icons';
 import { requireProfile } from '@/features/auth/session';
 import { dismissNotificationAction, markAllReadAction } from '@/features/notifications/actions';
-import { listNotifications } from '@/features/notifications/queries';
+import { listNotificationsPage } from '@/features/notifications/queries';
 import { Link } from '@/lib/i18n/navigation';
 import { notificationHref } from '@/lib/validation/notification';
 import type { LocaleRouteProps } from '@/lib/i18n/metadata';
+import { readCursorParam } from '@/lib/pagination';
+import { ShowMore } from '@/components/ui/show-more';
 import { cn } from '@/lib/utils/cn';
 
 export async function generateMetadata({ params }: LocaleRouteProps): Promise<Metadata> {
@@ -29,17 +31,29 @@ export async function generateMetadata({ params }: LocaleRouteProps): Promise<Me
  * notification be safe on a lock screen and useful on this page: the sentence
  * only exists once somebody is signed in and looking at it.
  */
-export default async function NotificationsPage({ params }: LocaleRouteProps) {
+interface NotificationsPageProps extends LocaleRouteProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
+
+export default async function NotificationsPage({
+  params,
+  searchParams,
+}: NotificationsPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
   await requireProfile(locale, { next: '/notifications' });
 
-  const [items, t, format] = await Promise.all([
-    listNotifications(),
+  const cursor = readCursorParam(await searchParams);
+
+  const [page, t, format, common] = await Promise.all([
+    listNotificationsPage({ limit: 25, cursor }),
     getTranslations({ locale, namespace: 'notifications' }),
     getFormatter({ locale }),
+    getTranslations({ locale, namespace: 'common' }),
   ]);
+
+  const items = page.items;
 
   const unread = items.filter((item) => !item.readAt).length;
 
@@ -107,6 +121,17 @@ export default async function NotificationsPage({ params }: LocaleRouteProps) {
               </Card>
             ))}
           </ul>
+
+          <ShowMore
+            href={
+              page.nextCursor
+                ? `/notifications?cursor=${encodeURIComponent(page.nextCursor)}`
+                : null
+            }
+            label={common('showMore')}
+            startHref={cursor ? '/notifications' : undefined}
+            startLabel={common('backToStart')}
+          />
         </div>
       )}
     </>

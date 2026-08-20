@@ -58,7 +58,13 @@
     "cancel": "Annuler",
     "retry": "Réessayer",
     "back": "Retour à l'accueil",
-    "loading": "Chargement…"
+    "loading": "Chargement…",
+    "showMore": "Voir plus",
+    "backToStart": "Revenir au début",
+    "noMore": {
+      "title": "C’est tout",
+      "description": "Vous êtes arrivé au bout de cette liste."
+    }
   },
   "loop": {
     "title": "Comment l'impact se propage",
@@ -114,6 +120,11 @@
       "empty": {
         "title": "Aucune demande ouverte pour le moment",
         "description": "Quand quelqu'un demande de l'aide ici, cela apparaît en premier — avant tout ce que quelqu'un a déjà accompli."
+      },
+      "noMatches": {
+        "title": "Rien ne correspond à ces filtres",
+        "description": "Retirez-en un. Un résultat vide ne veut pas dire qu’il n’y a pas de demandes.",
+        "action": "Effacer les filtres"
       }
     },
     "people": {
@@ -122,7 +133,9 @@
       "empty": {
         "title": "Aucun profil pour l'instant",
         "description": "Un profil montre ce qui compte pour une personne et ce que d'autres ont confirmé à son sujet — jamais un score."
-      }
+      },
+      "someone": "Quelqu’un",
+      "ordering": "Classés selon qui a documenté quelque chose le plus récemment — pas selon la quantité. Un décompte serait un classement."
     },
     "communities": {
       "title": "Communautés",
@@ -449,15 +462,16 @@
       "contributesEmpty": "Rien de partagé pour le moment.",
       "contributesEmptyOwn": "Tu n'as encore rien choisi.",
       "stories": "Récits d'impact",
-      "storiesPending": "Des actions documentées et ce qui a changé grâce à elles. L'écriture arrive à la prochaine phase.",
       "recognitions": "Reconnu par",
       "recognitionsPending": "Ce que d'autres ont confirmé au sujet de cette personne. Ici, la considération se reçoit, elle ne se proclame pas.",
       "communities": "Communautés",
-      "communitiesPending": "Les quartiers et les groupes dont cette personne fait partie.",
       "ripple": "Ondes d'impact",
-      "ripplePending": "Qui a porté cela plus loin, et jusqu'où. Rien ici n'est un score.",
       "storiesEmptyOwn": "Tu n'as encore rien documenté. Un récit peut rester privé.",
-      "recognitionsEmptyOwn": "Rien pour l'instant. La reconnaissance est donnée par d'autres, tu ne peux donc pas l'ajouter toi-même ici."
+      "recognitionsEmptyOwn": "Rien pour l'instant. La reconnaissance est donnée par d'autres, tu ne peux donc pas l'ajouter toi-même ici.",
+      "communitiesHint": "Les groupes auxquels cette personne participe. Vous voyez ceux que vous avez le droit de voir, peut-être pas tous.",
+      "communitiesEmptyOwn": "Vous n’avez encore rejoint aucune communauté. C’est ce qui garde l’entraide locale.",
+      "rippleHint": "Ce qu’ont entraîné les actions documentées. Quatre faits distincts, délibérément pas additionnés.",
+      "rippleEmpty": "Rien pour l’instant. La plupart des actions aident les gens devant soi et s’arrêtent là, et c’est déjà complet."
     },
     "edit": {
       "title": "Modifier ton profil",
@@ -830,6 +844,16 @@
       "communityRequired": "Choisis la communauté à laquelle va cette demande.",
       "locationOrRemote": "Indique une ville, ou marque la demande comme réalisable à distance.",
       "tooManyLanguages": "Cela dépasse le maximum."
+    },
+    "filters": {
+      "title": "Affiner",
+      "clear": "Effacer",
+      "urgency": "Quand",
+      "where": "Où",
+      "language": "Langue",
+      "category": "Domaine",
+      "remoteOnly": "Possible à distance",
+      "inPerson": "Sur place"
     }
   },
   "feed": {
@@ -863,10 +887,17 @@
     "worthReplicatingHint": "Des demandes qui ont trouvé réponse, avec le récit de ce qui a réellement changé.",
     "spreadingNow": "De l'impact qui se propage",
     "spreadingNowHint": "Des choses que quelqu'un a refaites ailleurs. C'est la forme d'impact que cette plateforme souhaite le plus.",
-    "communitiesNear": "Communautés près de chez toi",
-    "communitiesPending": "Quartiers, associations et groupes qui organisent l'entraide. Les communautés arrivent à la prochaine phase.",
+    "communitiesNear": "Communautés",
     "invisibleHeroes": "Héros invisibles",
-    "invisibleHeroesPending": "Des personnes dont le travail n'a encore été écrit nulle part, proposées par quelqu'un qui l'a remarqué. Arrive avec les communautés à la prochaine phase."
+    "communitiesNearPlace": "Communautés près de {place}",
+    "communitiesNearHint": "Des groupes qui organisent l’entraide là où vous êtes. Par ordre alphabétique — jamais par taille.",
+    "invisibleHeroesHint": "Ce que des gens ont écrit sur quelqu’un d’autre. Chacune est ici parce que la personne nommée a donné son accord.",
+    "invisibleHeroesEmpty": "Personne n’a encore été reconnu publiquement.",
+    "nominate": {
+      "title": "Quelqu’un mérite d’être reconnu",
+      "body": "La plupart des gens qui font tenir un lieu n’écrivent jamais à ce sujet. Si vous en connaissez un, vous le pouvez.",
+      "action": "Reconnaître quelqu’un"
+    }
   },
   "community": {
     "someone": "Quelqu'un",
@@ -1418,5 +1449,39 @@
       "description": "La personne qui l’a créé l’a retiré — ou il n’a jamais existé."
     },
     "cta": "Qu’est-ce que c’est ?"
+  },
+  "search": {
+    "title": "Recherche",
+    "description": "Récits, demandes et communautés. Uniquement ce que vous avez le droit de lire.",
+    "label": "Rechercher",
+    "placeholder": "Chercher des récits, des demandes, des communautés",
+    "prompt": "Saisissez ce que vous cherchez.",
+    "results": "{count, plural, one {# résultat} other {# résultats}}",
+    "scopeNote": "Classés selon la correspondance des mots, et rien d’autre. Ni la date, ni le nombre de réactions.",
+    "empty": {
+      "title": "Rien trouvé pour « {query} »",
+      "description": "Essayez moins de mots, ou un autre. Les récits privés n’apparaissent jamais ici, quel qu’en soit l’auteur."
+    },
+    "kinds": {
+      "impact": "Récit d’impact",
+      "need": "Demande",
+      "community": "Communauté",
+      "profile": "Personne",
+      "recognition": "Reconnaissance",
+      "help_offer": "Proposition d’aide",
+      "community_member": "Adhésion",
+      "comment": "Commentaire"
+    }
+  },
+  "panel": {
+    "communities": {
+      "title": "Vos communautés"
+    },
+    "nearby": {
+      "title": "Des demandes que vous pourriez satisfaire",
+      "titleWithPlace": "Près de {place}",
+      "hint": "Ville et région seulement. Jamais une distance.",
+      "all": "Toutes les demandes"
+    }
   }
 }

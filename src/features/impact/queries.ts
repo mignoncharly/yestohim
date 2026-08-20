@@ -1,6 +1,13 @@
 import 'server-only';
 
 import { isSupabaseConfigured } from '@/lib/env';
+import {
+  decodeStringCursor,
+  emptyPage,
+  encodeCursor,
+  toPage,
+  type Page,
+} from '@/lib/pagination';
 import { createPrivateAssetUrl } from '@/lib/storage';
 import { createClient } from '@/lib/supabase/server';
 import type {
@@ -174,18 +181,38 @@ export async function listImpactsByAuthor(
   authorId: string,
   { limit = 20 }: { limit?: number } = {},
 ): Promise<ImpactSummary[]> {
-  if (!isSupabaseConfigured()) return [];
+  const page = await listImpactsByAuthorPage(authorId, { limit });
+  return page.items;
+}
+
+/**
+ * One page of somebody's stories, cursored on the time they were written.
+ *
+ * The profile showed twenty and stopped. For a person who has been documenting
+ * their work for a year, that is most of it unreachable on the one page that
+ * exists to show it.
+ */
+export async function listImpactsByAuthorPage(
+  authorId: string,
+  { limit = 10, cursor }: { limit?: number; cursor?: string | null } = {},
+): Promise<Page<ImpactSummary>> {
+  if (!isSupabaseConfigured()) return emptyPage();
 
   const supabase = await createClient();
-  const { data } = await supabase
+  let query = supabase
     .from('impacts')
     .select(IMPACT_COLUMNS)
     .eq('author_id', authorId)
-    .is('deleted_at', null)
-    .order('created_at', { ascending: false })
-    .limit(limit);
+    .is('deleted_at', null);
 
-  return (data ?? []).map(toSummary);
+  const after = decodeStringCursor(cursor);
+  if (after) query = query.lt('created_at', after);
+
+  const { data } = await query.order('created_at', { ascending: false }).limit(limit + 1);
+
+  return toPage((data ?? []).map(toSummary), limit, (impact) =>
+    encodeCursor([impact.createdAt]),
+  );
 }
 
 /** The public stream. Chronological for now; the ranked feed is Phase 5. */

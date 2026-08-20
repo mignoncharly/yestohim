@@ -62,7 +62,12 @@ test('a request is created anonymously and stays that way on screen', async ({ p
   await page.context().clearCookies();
   await signIn(page, hugo);
   await page.goto(`/de/needs/${needId}`);
-  await expect(page.getByText('Hilfe bei der Kita-Anmeldung')).toBeVisible();
+  // The heading specifically. Since Phase 18 the desktop contextual panel also
+  // lists nearby requests, so the title legitimately appears more than once on
+  // this page and a bare text match is ambiguous.
+  await expect(
+    page.getByRole('heading', { name: 'Hilfe bei der Kita-Anmeldung' }),
+  ).toBeVisible();
   await expect(page.getByText('Rita', { exact: false })).toHaveCount(0);
 });
 

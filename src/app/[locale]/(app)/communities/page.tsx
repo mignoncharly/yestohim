@@ -7,9 +7,11 @@ import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { CommunityIcon } from '@/components/ui/icons';
 import { PrivacyIndicator } from '@/components/ui/privacy-indicator';
-import { listCommunities } from '@/features/communities/queries';
+import { listCommunitiesPage } from '@/features/communities/queries';
 import { Link } from '@/lib/i18n/navigation';
 import { pageMetadata, type LocaleRouteProps } from '@/lib/i18n/metadata';
+import { readCursorParam } from '@/lib/pagination';
+import { ShowMore } from '@/components/ui/show-more';
 
 export async function generateMetadata({ params }: LocaleRouteProps): Promise<Metadata> {
   const { locale } = await params;
@@ -23,15 +25,27 @@ export async function generateMetadata({ params }: LocaleRouteProps): Promise<Me
  * would let a reader rank one against another — a group that helps four people
  * well is not behind one that helps forty badly.
  */
-export default async function CommunitiesPage({ params }: LocaleRouteProps) {
+interface CommunitiesPageProps extends LocaleRouteProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
+
+export default async function CommunitiesPage({
+  params,
+  searchParams,
+}: CommunitiesPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [communities, t, typeLabels] = await Promise.all([
-    listCommunities(),
+  const cursor = readCursorParam(await searchParams);
+
+  const [page, t, typeLabels, common] = await Promise.all([
+    listCommunitiesPage({ limit: 24, cursor }),
     getTranslations({ locale, namespace: 'pages.communities' }),
     getTranslations({ locale, namespace: 'taxonomy.communityType' }),
+    getTranslations({ locale, namespace: 'common' }),
   ]);
+
+  const communities = page.items;
 
   return (
     <>
@@ -58,6 +72,7 @@ export default async function CommunitiesPage({ params }: LocaleRouteProps) {
           }
         />
       ) : (
+        <div className="flex flex-col gap-4">
         <ul className="flex flex-col gap-4">
           {communities.map((community) => (
             <Card as="li" key={community.id} className="transition-colors hover:border-border-strong">
@@ -85,6 +100,18 @@ export default async function CommunitiesPage({ params }: LocaleRouteProps) {
             </Card>
           ))}
         </ul>
+
+        <ShowMore
+          href={
+            page.nextCursor
+              ? `/communities?cursor=${encodeURIComponent(page.nextCursor)}`
+              : null
+          }
+          label={common('showMore')}
+          startHref={cursor ? '/communities' : undefined}
+          startLabel={common('backToStart')}
+        />
+        </div>
       )}
     </>
   );

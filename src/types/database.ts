@@ -499,6 +499,20 @@ export type ActivityEventRow = {
 };
 
 /** One row of the feed, already filtered and ranked by the database. */
+/**
+ * One search hit. `slug` is populated for communities and null otherwise,
+ * because a community page is addressed by slug and everything else by id.
+ */
+export type SearchResultRow = {
+  kind: EntityType;
+  id: string;
+  slug: string | null;
+  title: string;
+  snippet: string | null;
+  city: string | null;
+  rank: number;
+};
+
 export type ActivityFeedRow = {
   event_id: number;
   event_type: string;
@@ -1012,6 +1026,32 @@ export interface Database {
       shared_year: {
         Args: { p_token: string };
         Returns: { metric: string; value: number; unit: string }[];
+      };
+      /**
+       * Phase 18. Local discovery for the other two things that have a place,
+       * a keyset page of the feed, and search.
+       */
+      impacts_near: {
+        Args: { p_city: string | null; p_region: string | null; p_limit?: number };
+        Returns: ImpactRow[];
+      };
+      communities_near: {
+        Args: { p_city: string | null; p_region: string | null; p_limit?: number };
+        Returns: CommunityRow[];
+      };
+      activity_feed_page: {
+        Args: {
+          p_event_types?: string[];
+          p_after_relevance?: number;
+          p_after_occurred_at?: string;
+          p_after_event_id?: number;
+          p_limit?: number;
+        };
+        Returns: ActivityFeedRow[];
+      };
+      search_everything: {
+        Args: { p_query: string; p_locale?: Locale; p_limit?: number };
+        Returns: SearchResultRow[];
       };
     };
     Enums: {

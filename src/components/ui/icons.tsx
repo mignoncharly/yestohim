@@ -42,6 +42,16 @@ export function HomeIcon(props: IconProps) {
   );
 }
 
+/** A magnifying glass. Search — Phase 18. */
+export function SearchIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <circle cx="10.8" cy="10.8" r="6.3" />
+      <path d="m15.5 15.5 4 4" />
+    </Icon>
+  );
+}
+
 export function CompassIcon(props: IconProps) {
   return (
     <Icon {...props}>

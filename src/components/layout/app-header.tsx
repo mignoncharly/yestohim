@@ -1,4 +1,7 @@
-import { useTranslations } from 'next-intl';
+import { getTranslations } from 'next-intl/server';
+import { SearchIcon } from '@/components/ui/icons';
+import { SearchForm } from '@/features/search/components/search-form';
+import { Link } from '@/lib/i18n/navigation';
 import { cn } from '@/lib/utils/cn';
 import { AccountMenu } from './account-menu';
 import { LocaleSwitcher } from './locale-switcher';
@@ -8,16 +11,22 @@ import { Wordmark } from './wordmark';
 /**
  * The top bar.
  *
- * It carries almost nothing on purpose: language, appearance, and who you are.
- * Search and notifications arrive with the phases that give them something to
- * point at, and until then the bar stays empty rather than showing controls
- * that do nothing.
+ * It carries almost nothing on purpose: search, language, appearance, and who
+ * you are. The comment here used to say search would arrive "with the phase
+ * that gives it something to point at"; that was Phase 18, and this is it.
+ *
+ * The box itself is only drawn from `sm` upwards. On a phone the header is
+ * fourteen accessible pixels of vertical space shared with a wordmark and
+ * three controls, and a text input in that row is a text input nobody can hit
+ * — so small screens get an icon that goes to `/search`, where the field has
+ * the whole page and is focused on arrival.
  *
  * The wordmark is mobile-only — on md and up the sidebar already carries it,
  * and repeating it would push the content column down for no reason.
  */
-export function AppHeader({ locale }: { locale: string }) {
-  const t = useTranslations('header');
+export async function AppHeader({ locale }: { locale: string }) {
+  const t = await getTranslations({ locale, namespace: 'header' });
+  const search = await getTranslations({ locale, namespace: 'search' });
 
   return (
     <header
@@ -31,11 +40,24 @@ export function AppHeader({ locale }: { locale: string }) {
         <Wordmark />
       </div>
 
+      <SearchForm locale={locale} className="hidden min-w-0 max-w-sm flex-1 sm:block" />
+
       <div
         role="group"
         aria-label={t('actionsLabel')}
         className="ml-auto flex items-center gap-2"
       >
+        <Link
+          href="/search"
+          aria-label={search('label')}
+          className={cn(
+            'flex size-9 items-center justify-center rounded-full sm:hidden',
+            'text-text-muted transition-colors hover:text-text-strong',
+          )}
+        >
+          <SearchIcon className="size-5" />
+        </Link>
+
         <LocaleSwitcher />
         <ThemeToggle />
         <AccountMenu locale={locale} />

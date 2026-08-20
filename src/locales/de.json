@@ -58,7 +58,13 @@
     "cancel": "Abbrechen",
     "retry": "Erneut versuchen",
     "back": "Zurück zur Startseite",
-    "loading": "Wird geladen…"
+    "loading": "Wird geladen…",
+    "showMore": "Mehr anzeigen",
+    "backToStart": "Zurück zum Anfang",
+    "noMore": {
+      "title": "Das war alles",
+      "description": "Du bist am Ende dieser Liste angekommen."
+    }
   },
   "loop": {
     "title": "Wie Wirkung sich ausbreitet",
@@ -114,6 +120,11 @@
       "empty": {
         "title": "Gerade keine offenen Anfragen",
         "description": "Wenn hier jemand um Hilfe bittet, erscheint das zuerst — noch vor allem, was jemand bereits geleistet hat."
+      },
+      "noMatches": {
+        "title": "Nichts passt zu diesen Filtern",
+        "description": "Nimm einen davon weg. Ein leeres Ergebnis heißt nicht, dass es keine Anfragen gibt.",
+        "action": "Filter zurücksetzen"
       }
     },
     "people": {
@@ -122,7 +133,9 @@
       "empty": {
         "title": "Noch keine Profile",
         "description": "Profile zeigen, was jemandem wichtig ist und was andere über ihn bestätigt haben — niemals eine Punktzahl."
-      }
+      },
+      "someone": "Jemand",
+      "ordering": "Sortiert danach, wer zuletzt etwas festgehalten hat — nicht danach, wie viel. Eine Anzahl wäre eine Rangliste."
     },
     "communities": {
       "title": "Gemeinschaften",
@@ -449,15 +462,16 @@
       "contributesEmpty": "Noch nichts angegeben.",
       "contributesEmptyOwn": "Du hast noch nichts gewählt.",
       "stories": "Wirkungsgeschichten",
-      "storiesPending": "Dokumentierte Taten und was sich dadurch verändert hat. Das Schreiben kommt in der nächsten Phase.",
       "recognitions": "Anerkannt von",
       "recognitionsPending": "Was andere über diese Person bestätigt haben. Ansehen wird hier vergeben, nie behauptet.",
       "communities": "Gemeinschaften",
-      "communitiesPending": "Die Nachbarschaften und Gruppen, zu denen diese Person gehört.",
       "ripple": "Wirkungskreise",
-      "ripplePending": "Wer das weitergetragen hat und wie weit es reichte. Nichts davon ist eine Punktzahl.",
       "storiesEmptyOwn": "Du hast noch nichts festgehalten. Eine Geschichte darf privat bleiben.",
-      "recognitionsEmptyOwn": "Noch nichts. Anerkennung wird von anderen vergeben, deshalb kannst du sie hier nicht selbst hinzufügen."
+      "recognitionsEmptyOwn": "Noch nichts. Anerkennung wird von anderen vergeben, deshalb kannst du sie hier nicht selbst hinzufügen.",
+      "communitiesHint": "Gruppen, in denen diese Person mitmacht. Du siehst die, die du sehen darfst — vielleicht nicht alle.",
+      "communitiesEmptyOwn": "Du bist noch in keiner Gemeinschaft. Sie sind der Grund, warum Hilfe vor Ort bleibt.",
+      "rippleHint": "Was aus den festgehaltenen Taten wurde. Vier verschiedene Tatsachen, bewusst nicht zusammengezählt.",
+      "rippleEmpty": "Noch nichts. Die meisten Taten helfen den Menschen vor einem und hören dort auf, und das ist etwas Vollständiges."
     },
     "edit": {
       "title": "Profil bearbeiten",
@@ -830,6 +844,16 @@
       "communityRequired": "Wähle die Gemeinschaft, an die diese Anfrage geht.",
       "locationOrRemote": "Gib eine Stadt an, oder markiere die Anfrage als aus der Ferne machbar.",
       "tooManyLanguages": "Das sind mehr, als möglich sind."
+    },
+    "filters": {
+      "title": "Eingrenzen",
+      "clear": "Zurücksetzen",
+      "urgency": "Wie bald",
+      "where": "Wo",
+      "language": "Sprache",
+      "category": "Bereich",
+      "remoteOnly": "Geht auch aus der Ferne",
+      "inPerson": "Vor Ort"
     }
   },
   "feed": {
@@ -863,10 +887,17 @@
     "worthReplicatingHint": "Anfragen, die beantwortet wurden, mit der Geschichte dessen, was sich verändert hat.",
     "spreadingNow": "Wirkung, die sich gerade ausbreitet",
     "spreadingNowHint": "Dinge, die jemand anderswo noch einmal getan hat. Genau davon möchte diese Plattform mehr.",
-    "communitiesNear": "Gemeinschaften in deiner Nähe",
-    "communitiesPending": "Nachbarschaften, Vereine und Gruppen, die gegenseitige Hilfe organisieren. Gemeinschaften kommen in der nächsten Phase.",
+    "communitiesNear": "Gemeinschaften",
     "invisibleHeroes": "Unsichtbare Held:innen",
-    "invisibleHeroesPending": "Menschen, deren Wirken noch niemand aufgeschrieben hat, vorgeschlagen von jemandem, dem es aufgefallen ist. Kommt mit den Gemeinschaften in der nächsten Phase."
+    "communitiesNearPlace": "Gemeinschaften in der Nähe von {place}",
+    "communitiesNearHint": "Gruppen, die dort, wo du bist, gegenseitige Hilfe organisieren. Alphabetisch — nie nach Größe.",
+    "invisibleHeroesHint": "Was Menschen über andere geschrieben haben. Jede einzelne steht hier, weil die genannte Person zugestimmt hat.",
+    "invisibleHeroesEmpty": "Bisher wurde noch niemand öffentlich gewürdigt.",
+    "nominate": {
+      "title": "Jemand hat Anerkennung verdient",
+      "body": "Die meisten Menschen, die einen Ort am Laufen halten, schreiben nie selbst darüber. Wenn du so jemanden kennst, kannst du es tun.",
+      "action": "Jemanden würdigen"
+    }
   },
   "community": {
     "someone": "Jemand",
@@ -1418,5 +1449,39 @@
       "description": "Die Person, die ihn erstellt hat, hat ihn zurückgezogen — oder es gab ihn nie."
     },
     "cta": "Was ist das hier?"
+  },
+  "search": {
+    "title": "Suche",
+    "description": "Geschichten, Anfragen und Gemeinschaften. Nur das, was du lesen darfst.",
+    "label": "Suchen",
+    "placeholder": "Geschichten, Anfragen, Gemeinschaften durchsuchen",
+    "prompt": "Gib etwas ein, wonach du suchen möchtest.",
+    "results": "{count, plural, one {# Treffer} other {# Treffer}}",
+    "scopeNote": "Sortiert danach, wie gut die Wörter passen — und nach sonst nichts. Nicht danach, wie neu etwas ist, und nicht danach, wie viele reagiert haben.",
+    "empty": {
+      "title": "Nichts gefunden für „{query}“",
+      "description": "Versuch es mit weniger Wörtern oder einem anderen. Private Geschichten tauchen hier nie auf, von wem auch immer."
+    },
+    "kinds": {
+      "impact": "Wirkungsgeschichte",
+      "need": "Anfrage",
+      "community": "Gemeinschaft",
+      "profile": "Mensch",
+      "recognition": "Würdigung",
+      "help_offer": "Hilfsangebot",
+      "community_member": "Mitgliedschaft",
+      "comment": "Kommentar"
+    }
+  },
+  "panel": {
+    "communities": {
+      "title": "Deine Gemeinschaften"
+    },
+    "nearby": {
+      "title": "Anfragen, die du beantworten könntest",
+      "titleWithPlace": "In der Nähe von {place}",
+      "hint": "Nur Stadt und Region. Nie eine Entfernung.",
+      "all": "Alle Anfragen"
+    }
   }
 }

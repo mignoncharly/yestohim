@@ -2,6 +2,7 @@ import 'server-only';
 
 import { isSupabaseConfigured } from '@/lib/env';
 import { createClient } from '@/lib/supabase/server';
+import { decodeStringCursor, emptyPage, encodeCursor, toPage, type Page } from '@/lib/pagination';
 import type { EntityType } from '@/lib/validation/enums';
 import {
   CHANNEL_DEFAULTS,
@@ -33,19 +34,30 @@ export interface PreferenceRow {
  * comes back carries ids and counters — the words a person reads are composed
  * from the type, in their own language, on their own screen.
  */
-export async function listNotifications({
-  limit = 50,
-}: { limit?: number } = {}): Promise<NotificationView[]> {
-  if (!isSupabaseConfigured()) return [];
+/**
+ * One page of the notification list.
+ *
+ * Cursored on `created_at`, which is also the sort. Fifty was the old ceiling
+ * and past it a person's own history simply stopped — the one list in the
+ * product where that is least defensible, because it is entirely about them.
+ */
+export async function listNotificationsPage({
+  limit = 25,
+  cursor,
+}: { limit?: number; cursor?: string | null } = {}): Promise<Page<NotificationView>> {
+  if (!isSupabaseConfigured()) return emptyPage();
 
   const supabase = await createClient();
-  const { data } = await supabase
+  let query = supabase
     .from('notifications')
-    .select('id, type, entity_type, entity_id, payload, read_at, created_at')
-    .order('created_at', { ascending: false })
-    .limit(limit);
+    .select('id, type, entity_type, entity_id, payload, read_at, created_at');
 
-  return (data ?? []).map((row) => ({
+  const after = decodeStringCursor(cursor);
+  if (after) query = query.lt('created_at', after);
+
+  const { data } = await query.order('created_at', { ascending: false }).limit(limit + 1);
+
+  const rows = (data ?? []).map((row) => ({
     id: row.id,
     type: row.type as NotificationType,
     entityType: row.entity_type,
@@ -54,6 +66,8 @@ export async function listNotifications({
     readAt: row.read_at,
     createdAt: row.created_at,
   }));
+
+  return toPage(rows, limit, (item) => encodeCursor([item.createdAt]));
 }
 
 export async function countUnread(): Promise<number> {

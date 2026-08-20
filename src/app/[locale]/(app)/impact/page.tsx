@@ -6,8 +6,10 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { SparkIcon } from '@/components/ui/icons';
 import { getSessionProfile } from '@/features/auth/session';
 import { ImpactCard } from '@/features/impact/components/impact-card';
-import { listImpactsByAuthor } from '@/features/impact/queries';
+import { listImpactsByAuthorPage } from '@/features/impact/queries';
 import { Link } from '@/lib/i18n/navigation';
+import { readCursorParam } from '@/lib/pagination';
+import { ShowMore } from '@/components/ui/show-more';
 import type { LocaleRouteProps } from '@/lib/i18n/metadata';
 
 export async function generateMetadata({ params }: LocaleRouteProps): Promise<Metadata> {
@@ -22,7 +24,11 @@ export async function generateMetadata({ params }: LocaleRouteProps): Promise<Me
  * Drafts are listed here and nowhere else: a story about someone else should
  * be easy to leave unfinished, and hard to publish by accident.
  */
-export default async function MyImpactsPage({ params }: LocaleRouteProps) {
+interface ImpactPageProps extends LocaleRouteProps {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}
+
+export default async function ImpactPage({ params, searchParams }: ImpactPageProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
@@ -48,7 +54,12 @@ export default async function MyImpactsPage({ params }: LocaleRouteProps) {
     );
   }
 
-  const impacts = await listImpactsByAuthor(session.id);
+  const cursor = readCursorParam(await searchParams);
+  const [page, common] = await Promise.all([
+    listImpactsByAuthorPage(session.id, { limit: 15, cursor }),
+    getTranslations({ locale, namespace: 'common' }),
+  ]);
+  const impacts = page.items;
 
   return (
     <>
@@ -75,11 +86,20 @@ export default async function MyImpactsPage({ params }: LocaleRouteProps) {
           }
         />
       ) : (
-        <ul className="flex flex-col gap-4">
-          {impacts.map((impact) => (
-            <ImpactCard key={impact.id} impact={impact} showStatus />
-          ))}
-        </ul>
+        <div className="flex flex-col gap-4">
+          <ul className="flex flex-col gap-4">
+            {impacts.map((impact) => (
+              <ImpactCard key={impact.id} impact={impact} showStatus />
+            ))}
+          </ul>
+
+          <ShowMore
+            href={page.nextCursor ? `/impact?cursor=${encodeURIComponent(page.nextCursor)}` : null}
+            label={common('showMore')}
+            startHref={cursor ? '/impact' : undefined}
+            startLabel={common('backToStart')}
+          />
+        </div>
       )}
     </>
   );

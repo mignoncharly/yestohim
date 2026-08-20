@@ -58,7 +58,13 @@
     "cancel": "Cancel",
     "retry": "Try again",
     "back": "Back to home",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "showMore": "Show more",
+    "backToStart": "Back to the start",
+    "noMore": {
+      "title": "That is everything",
+      "description": "You have reached the end of this list."
+    }
   },
   "loop": {
     "title": "How impact spreads",
@@ -114,6 +120,11 @@
       "empty": {
         "title": "No open requests right now",
         "description": "When someone asks for help here it appears first, before anything anyone has already achieved."
+      },
+      "noMatches": {
+        "title": "Nothing matches those filters",
+        "description": "Try removing one of them. An empty result is not the same as no requests.",
+        "action": "Clear the filters"
       }
     },
     "people": {
@@ -122,7 +133,9 @@
       "empty": {
         "title": "No profiles yet",
         "description": "Profiles show what someone cares about and what others have confirmed about them — never a score."
-      }
+      },
+      "someone": "Someone",
+      "ordering": "Ordered by who documented something most recently — not by how much. A count would be a leaderboard."
     },
     "communities": {
       "title": "Communities",
@@ -449,15 +462,16 @@
       "contributesEmpty": "Nothing shared yet.",
       "contributesEmptyOwn": "You have not chosen any yet.",
       "stories": "Impact Stories",
-      "storiesPending": "Documented actions and what changed because of them. Writing them arrives in the next phase.",
       "recognitions": "Recognised by",
       "recognitionsPending": "What other people confirmed about this person. Standing here is given, never claimed.",
       "communities": "Communities",
-      "communitiesPending": "The neighbourhoods and groups this person is part of.",
       "ripple": "Impact Ripple",
-      "ripplePending": "Who carried this further, and where it reached. Nothing here is a score.",
       "storiesEmptyOwn": "You have not documented anything yet. A story can stay private.",
-      "recognitionsEmptyOwn": "Nothing yet. Recognition is given by other people, so it is not something you can add here."
+      "recognitionsEmptyOwn": "Nothing yet. Recognition is given by other people, so it is not something you can add here.",
+      "communitiesHint": "Groups they take part in. You see the ones you are allowed to see, which may not be all of them.",
+      "communitiesEmptyOwn": "You have not joined a community yet. They are how help stays local.",
+      "rippleHint": "What their documented actions led to. Four separate facts, deliberately not added together.",
+      "rippleEmpty": "Nothing yet. Most actions help the people in front of you and stop there, and that is a whole thing."
     },
     "edit": {
       "title": "Edit your profile",
@@ -830,6 +844,16 @@
       "communityRequired": "Choose the community this request goes to.",
       "locationOrRemote": "Give a city, or mark the request as something that can be done remotely.",
       "tooManyLanguages": "That is more than the maximum."
+    },
+    "filters": {
+      "title": "Narrow it down",
+      "clear": "Clear",
+      "urgency": "How soon",
+      "where": "Where",
+      "language": "Language",
+      "category": "Area",
+      "remoteOnly": "Can be done remotely",
+      "inPerson": "In person"
     }
   },
   "feed": {
@@ -863,10 +887,17 @@
     "worthReplicatingHint": "Requests that were answered, with the story of what actually changed attached.",
     "spreadingNow": "Impact spreading now",
     "spreadingNowHint": "Things somebody did again somewhere else. This is the form of impact this platform most wants more of.",
-    "communitiesNear": "Communities near you",
-    "communitiesPending": "Neighbourhoods, associations and groups that organise mutual help. Communities arrive in the next phase.",
+    "communitiesNear": "Communities",
     "invisibleHeroes": "Invisible heroes",
-    "invisibleHeroesPending": "People whose work nobody has written down yet, nominated by someone who noticed. Arrives with communities in the next phase."
+    "communitiesNearPlace": "Communities near {place}",
+    "communitiesNearHint": "Groups that organise mutual help where you are. Listed alphabetically — never by size.",
+    "invisibleHeroesHint": "What people wrote about somebody else. Every one of these is here because the person named agreed to it.",
+    "invisibleHeroesEmpty": "Nobody has been recognised publicly yet.",
+    "nominate": {
+      "title": "Someone deserves recognition",
+      "body": "Most of the people who make a place work never write about it themselves. If you know one, you can.",
+      "action": "Recognise someone"
+    }
   },
   "community": {
     "someone": "Someone",
@@ -1418,5 +1449,39 @@
       "description": "The person who made it withdrew it — or it never existed."
     },
     "cta": "What is this?"
+  },
+  "search": {
+    "title": "Search",
+    "description": "Stories, requests and communities. Only what you are allowed to read.",
+    "label": "Search",
+    "placeholder": "Search stories, requests, communities",
+    "prompt": "Type something to search for.",
+    "results": "{count, plural, one {# result} other {# results}}",
+    "scopeNote": "Results are ranked by how well the words match, and by nothing else. Not by how recent they are, not by how many people reacted.",
+    "empty": {
+      "title": "Nothing found for “{query}”",
+      "description": "Try fewer words, or a different one. Private stories never appear here, whoever wrote them."
+    },
+    "kinds": {
+      "impact": "Impact Story",
+      "need": "Request",
+      "community": "Community",
+      "profile": "Person",
+      "recognition": "Recognition",
+      "help_offer": "Offer of help",
+      "community_member": "Membership",
+      "comment": "Comment"
+    }
+  },
+  "panel": {
+    "communities": {
+      "title": "Your communities"
+    },
+    "nearby": {
+      "title": "Requests you could answer",
+      "titleWithPlace": "Near {place}",
+      "hint": "City and region only. Never a distance.",
+      "all": "All requests"
+    }
   }
 }

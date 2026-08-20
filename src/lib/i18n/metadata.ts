@@ -1,7 +1,23 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import type { ShellPage } from '@/components/layout/shell-placeholder';
 import { routing } from './routing';
+
+/**
+ * The primary destinations, each with a `pages.<name>` namespace.
+ *
+ * This list used to live in `ShellPlaceholder`, the Phase 1 scaffolding whose
+ * own docstring said it "disappears with the last of them". Phase 18 built
+ * `/people` for real and deleted it; the type stayed, because it is a genuine
+ * contract between the router and the message catalogue, and it was only ever
+ * housed in that file by accident of being written there first.
+ */
+export type ShellPage =
+  | 'home'
+  | 'discover'
+  | 'needs'
+  | 'people'
+  | 'communities'
+  | 'profile';
 
 /**
  * Route params shared by every page under `src/app/[locale]`.
