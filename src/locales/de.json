@@ -512,32 +512,221 @@
     }
   },
   "legal": {
-    "draftNotice": "Dieses Dokument wird noch geschrieben.",
-    "draftBody": "Der vollständige Text entsteht vor dem Start gemeinsam mit einer Rechtsberatung. Was hier steht, ist das, was heute tatsächlich für die Anwendung gilt — damit niemand etwas Ungeschriebenem zustimmen muss.",
-    "contact": "Fragen dazu kannst du uns schicken, ein Mensch antwortet.",
+    "contact": "Fragen dazu kannst du uns schicken, und ein Mensch antwortet.",
     "terms": {
       "title": "Nutzungsbedingungen",
       "description": "Wofür diese Plattform da ist und was von allen erwartet wird, die sie nutzen.",
-      "todayTitle": "Was heute gilt",
-      "points": {
-        "purpose": "Diese Plattform hält fest, welche Hilfe Menschen geben und bekommen. Sie ist kein Ort für Werbung, Wahlkampf oder Verkauf.",
-        "conduct": "Behandle die Menschen hier so, wie du sie in deiner eigenen Straße behandeln würdest. Belästigung, Betrug und das Ausnutzen einer Notlage beenden ein Konto.",
-        "content": "Was du schreibst, bleibt deins. Du gibst uns nur, was nötig ist, um es den Menschen zu zeigen, die du ausgewählt hast.",
-        "termination": "Du kannst dein Konto jederzeit schließen, und wir löschen, was dir gehört."
-      }
+      "sections": [
+        {
+          "title": "Was das hier ist",
+          "body": [
+            "Ein Ort, um festzuhalten, welche Hilfe Menschen geben und bekommen: eine Geschichte über etwas, das du für jemanden getan hast, eine Bitte um etwas, das du brauchst, eine Würdigung für jemanden, der dir geholfen hat.",
+            "Kein Marktplatz, keine Spendenplattform, kein Kampagnenwerkzeug und kein Ort für Werbung. Es gibt hier keine Zahlungsfunktion, und jemanden zu bitten, außerhalb der Plattform Geld zu schicken, ist einer der Gründe, aus denen ein Konto endet.",
+            "Auch kein Wettbewerb. Es gibt keine Follower-Zahlen, keine Punkte, keine Ranglisten — und es wird sie nicht geben. Das ist eine Produktentscheidung und nicht ein Versprechen über ein Feature, und sie ist der Grund, warum einige naheliegende Funktionen fehlen."
+          ]
+        },
+        {
+          "title": "Wer mitmachen darf",
+          "body": [
+            "Du musst 16 Jahre oder älter sein. Wir bitten dich einmal, das zu bestätigen, und fragen nie nach deinem Geburtsdatum — es zählt die Antwort, und ein Geburtsdatum trägst du ein Leben lang mit dir.",
+            "Bis du bestätigt hast, kannst du lesen, Entwürfe schreiben und mit Menschen sprechen; nur veröffentlichen, wo Fremde es sehen, geht noch nicht.",
+            "Du brauchst ein Konto, und es muss deins sein. Ein Konto, das jemand anderen vortäuscht, wird entfernt."
+          ]
+        },
+        {
+          "title": "Was du schreibst, bleibt deins",
+          "body": [
+            "Alle Rechte an dem, was du schreibst und hochlädst, bleiben bei dir. Wir beanspruchen kein Eigentum daran und lizenzieren es an niemanden weiter.",
+            "Du erlaubst uns, es zu speichern und den Menschen zu zeigen, die deine Sichtbarkeitseinstellung benennt — und sonst niemandem. Diese Erlaubnis endet, wenn du den Inhalt löschst oder dein Konto schließt.",
+            "Eine Ausnahme sei klar gesagt, denn sie ist das Einzige, was dein Weggehen überdauert: ein Nachweis, dass eine Änderung stattgefunden hat, von wem und wann. Er enthält keines deiner Worte. Dass es ihn gibt, ist der Grund, warum in einem Jahr jemand prüfen kann, dass eine Bestätigung echt war."
+          ]
+        },
+        {
+          "title": "Über andere Menschen schreiben",
+          "body": [
+            "Das meiste, was hier passiert, betrifft jemand anderen. Das ist der Sinn der Sache — und der Teil, der Regeln braucht.",
+            "Du darfst eine andere Person nur mit ihrem Einverständnis nennen. Eine Würdigung für jemanden oder eine Geschichte, die die Person nennt, der geholfen wurde, ist für alle unsichtbar, bis diese Person zustimmt. Jemanden zu nennen, der noch nicht hier ist, hält Namen und Adresse für begrenzte Zeit und löscht dann beides.",
+            "Schreibe nicht über ein Kind. Erwachsene dürfen über das Familienleben schreiben; was niemand darf, ist ein Profil über einen Menschen anlegen, der nicht zustimmen kann.",
+            "Wenn jemand aus etwas herausgenommen werden möchte, das du geschrieben hast, kann er das selbst tun — die Zustimmung zurückzuziehen nimmt den Namen heraus und lässt deine Schilderung des Geschehens unangetastet."
+          ]
+        },
+        {
+          "title": "Was ein Konto beendet",
+          "body": [
+            "Belästigung. Betrug, einschließlich der Bitte, irgendwohin Geld zu schicken. Die Not eines Menschen ausnutzen. Hassrede. Private Informationen anderer veröffentlichen. Hilfe schildern, die nicht stattgefunden hat.",
+            "Ebenso, diese Plattform für Kampagnen, Anwerbung, Verkauf oder Sammlungen für eine Organisation zu nutzen, die es nicht gibt.",
+            "Nichts wird automatisch entfernt. Ein Mensch liest jede Meldung und entscheidet, und die Entscheidung wird festgehalten."
+          ]
+        },
+        {
+          "title": "Moderation",
+          "body": [
+            "Öffentliche Inhalte werden automatisch geprüft, bevor ein Mensch sie überhaupt ansieht, und das Höchste, was diese Prüfung bewirken kann, ist ein Fall für einen Menschen. Sie kann nichts entfernen, verbergen oder einschränken.",
+            "Private Geschichten, Entwürfe, gemeinschaftsinterne Inhalte und Gespräche zwischen zwei Menschen werden dieser Prüfung nie übergeben. Etwas, das du gemeldet hast, schon — unabhängig von der Sichtbarkeit, weil ohnehin ein Mensch es lesen wird.",
+            "Wenn eine moderierende Person entscheidet, bleibt der Inhalt entweder stehen oder wird entfernt. Es gibt kein heimliches Ausblenden und keine stille Reichweitenkürzung, weil es keinen Reichweitenmechanismus gibt, den man kürzen könnte."
+          ]
+        },
+        {
+          "title": "Gehen",
+          "body": [
+            "Du kannst dein Konto jederzeit in den Privatsphäre-Einstellungen schließen. Damit werden dein Profil und alles, was du geschrieben hast, entfernt.",
+            "Unabhängig davon kannst du deine Zustimmung, in Inhalten anderer genannt zu werden, zurückziehen, ohne zu gehen. Den eigenen Namen aus einer fremden Geschichte nehmen zu wollen, ist nicht dasselbe wie gehen zu wollen, und euch zwischen beidem wählen zu lassen, wäre ein Dark Pattern."
+          ]
+        },
+        {
+          "title": "Was wir nicht versprechen",
+          "body": [
+            "Dieser Dienst wird so bereitgestellt, wie er ist. Wir garantieren nicht, dass er verfügbar ist, dass jemand auf deine Anfrage antwortet oder dass hier angebotene Hilfe auch geleistet wird.",
+            "Wir sind an dem, was du mit einer anderen Person vereinbarst, nicht beteiligt. Fremde zu treffen, Hilfe anzunehmen und Hilfe zu geben sind deine Entscheidungen, und die übliche Vorsicht gilt hier wie überall sonst.",
+            "Nichts in diesen Bedingungen beschränkt die Haftung für Tod oder Körperverletzung durch Fahrlässigkeit, für Vorsatz oder grobe Fahrlässigkeit oder für anderes, das nach geltendem Recht nicht beschränkt werden kann."
+          ]
+        },
+        {
+          "title": "Änderungen und geltendes Recht",
+          "body": [
+            "Wenn sich diese Bedingungen wesentlich ändern, erfährst du das, bevor die Änderung wirksam wird; das Konto weiter zu nutzen, ist die Zustimmung dazu.",
+            "Es gilt deutsches Recht, und die zwingenden Verbraucherschutzvorschriften deines Wohnsitzlandes gelten unabhängig davon."
+          ]
+        }
+      ]
     },
     "privacy": {
       "title": "Datenschutzhinweise",
-      "description": "Was erhoben wird, warum, und was du dagegen tun kannst.",
-      "todayTitle": "Was heute gilt",
-      "points": {
-        "collected": "Eine E-Mail-Adresse, ein selbst gewählter Name und alles, was du deinem Profil hinzufügst. Sonst wird nichts über dich erhoben.",
-        "location": "Der Ort ist freiwillig und nie genauer als eine Stadt. Ein Feld für eine Straßenadresse gibt es in dieser Anwendung nirgends.",
-        "visibility": "Jeder Inhalt trägt eine Sichtbarkeitseinstellung, die die Datenbank durchsetzt — nicht nur die Oberfläche.",
-        "retention": "Deine Inhalte bleiben, bis du sie löschst oder dein Konto schließt. Betriebsdaten nicht: Rate-Limit-Verlauf wird nach 7 Tagen gelöscht, Prüfaufträge nach 30, Aufzeichnungen versendeter E-Mails nach 90 und der Nachweis, dass eine Benachrichtigung zugestellt wurde, nach einem Jahr. Eine nicht eingelöste Würdigung für jemanden, der nie dazugekommen ist, verfällt und wird mit der hinterlegten Adresse gelöscht. Ein nächtlicher Durchlauf erledigt das und hält fest, dass er gelaufen ist.",
-        "rights": "Du kannst exportieren, korrigieren und löschen, was dir gehört. Dass das von Anfang an möglich ist, prägt das Datenmodell."
-      }
-    }
+      "description": "Was erhoben wird, warum, wer es sonst sieht und was du dagegen tun kannst.",
+      "sections": [
+        {
+          "title": "Wer verantwortlich ist",
+          "body": [
+            "Verantwortlich im Sinne der DSGVO ist die im Impressum genannte Betreiberin oder der dort genannte Betreiber. Die Kontaktdaten stehen auf jener Seite.",
+            "Diese Hinweise beschreiben, was die Software tatsächlich tut. Wo eine Aufbewahrungsfrist in Tagen genannt ist, wird sie von einem nächtlichen Vorgang durchgesetzt, der festhält, dass er gelaufen ist."
+          ]
+        },
+        {
+          "title": "Was erhoben wird",
+          "body": [
+            "Für ein Konto: eine E-Mail-Adresse und ein Passwort, gehalten von unserem Authentifizierungsdienst. Das Passwort wird nie in einer für Menschen lesbaren Form gespeichert.",
+            "Weil du es hinzufügst: ein Anzeigename, ein Satz über dich, Stadt und Region, deine Sprachen, die Bereiche, die dir wichtig sind, und die Arten, wie du dich einbringen möchtest. Alles außer dem Namen ist freiwillig, und nichts davon muss deiner amtlichen Identität entsprechen.",
+            "Weil du es geschrieben hast: deine Geschichten, deine Anfragen, deine Hilfsangebote, deine Nachrichten innerhalb einer Anfrage und deine Würdigungen anderer Menschen.",
+            "Weil die Software funktionieren muss: welche Benachrichtigungen dir zugestellt wurden, ob eine E-Mail vom Mailanbieter angenommen wurde, und ein kurzlebiger Vermerk, wie oft du gepostet hast — das ist es, was ein einzelnes Konto daran hindert, die Plattform zu fluten.",
+            "Es gibt keinen Analysedienst, keine Werbe-ID, kein Tracking-Pixel, keine Sitzungsaufzeichnung und kein Drittanbieter-Skript irgendeiner Art. Nichts zählt, wer was angesehen hat. Die Zahlen, die die Betreiber sehen, werden aus Datensätzen gezählt, die ohnehin aus anderem Grund existieren.",
+            "Ortsangaben sind nie genauer als eine Stadt. Ein Feld für eine Straßenadresse gibt es in diesem Produkt nirgends — das ist eine Entscheidung über die Datenbank und nicht nur über die Formulare."
+          ]
+        },
+        {
+          "title": "Warum, und auf welcher Rechtsgrundlage",
+          "body": [
+            "Um dir das Konto und den Dienst zu geben, um den du gebeten hast — Art. 6 Abs. 1 lit. b DSGVO, Erfüllung eines Vertrags. Das umfasst dein Profil, deine Inhalte, die Sichtbarkeitseinstellungen, die entscheiden, wer sie sieht, und die Benachrichtigungen über Dinge, die dich betreffen.",
+            "Weil du zugestimmt hast — Art. 6 Abs. 1 lit. a DSGVO. In der Geschichte oder Würdigung eines anderen genannt zu werden, geschieht nur mit deiner ausdrücklichen Zustimmung, und du kannst sie jederzeit zurückziehen, ohne zu gehen.",
+            "Weil wir ein berechtigtes Interesse an einer sicheren Plattform haben — Art. 6 Abs. 1 lit. f DSGVO. Das umfasst Moderation, die automatische Prüfung öffentlicher Inhalte, Blockieren und Stummschalten sowie die Ratenbegrenzung. Das Interesse ist, zu verhindern, dass eine Plattform für gegenseitige Hilfe gegen die Menschen verwendet wird, die hierherkommen, um Hilfe zu suchen; die Abwägung ist, dass all das nur Inhalte betrifft, die ohnehin zu Fremden unterwegs sind, und dass keine automatische Prüfung mehr tun kann, als einen Menschen um einen Blick zu bitten.",
+            "Zur Erfüllung einer rechtlichen Verpflichtung — Art. 6 Abs. 1 lit. c DSGVO — soweit eine besteht, etwa bei einer rechtmäßigen Auskunftsanfrage."
+          ]
+        },
+        {
+          "title": "Besondere Kategorien von Daten",
+          "body": [
+            "Wirkungsgeschichten und Anfragen auf dieser Plattform berühren häufig Gesundheit, Aufenthaltsstatus, finanzielle Not, Religion und familiäre Umstände. Darum geht es bei gegenseitiger Hilfe, und so zu tun, als wäre es anders, wäre der falsche Weg, das hier zu bauen.",
+            "Wenn du so etwas öffentlich veröffentlichst, verarbeiten wir es auf Grundlage von Art. 9 Abs. 2 lit. e DSGVO — Daten, die du offensichtlich selbst öffentlich gemacht hast. Wenn jemand anderes dich nennt, ist die Grundlage deine ausdrückliche Einwilligung nach Art. 9 Abs. 2 lit. a; deshalb erscheint nichts, bevor du zustimmst.",
+            "Das ist auch der Grund für die Sichtbarkeitseinstellungen und für die Möglichkeit, anonym zu fragen. Bei einer anonymen Anfrage ist in den Daten, die die Oberfläche liest, überhaupt keine Autorenidentität enthalten — nicht verborgen, sondern nicht vorhanden.",
+            "Und es ist der Grund, warum private und gemeinschaftsinterne Inhalte nie an die automatische Moderationsprüfung gehen. Eine private Geschichte über den Aufenthaltsstatus eines Menschen an einen externen Dienst zu senden, wäre eine Offenlegung und keine Sicherheitsmaßnahme."
+          ]
+        },
+        {
+          "title": "Wer es sonst sehen kann",
+          "body": [
+            "Jeder Inhalt trägt eine Sichtbarkeitseinstellung, und die Datenbank setzt sie durch, nicht die Oberfläche. Öffentlich heißt: alle, auch nicht angemeldete Menschen. Gemeinschaft heißt: die Mitglieder der Gruppe, zu der er gehört. Privat heißt: du.",
+            "Öffentliche Inhalte werden von Suchmaschinen erfasst: Geschichten, Gemeinschaften und Stadtseiten. Hilfeanfragen nicht, und Profile ebenfalls nicht.",
+            "Andere Mitglieder sehen, was deine Einstellungen erlauben, und nicht mehr. Die Betreiber sehen aggregierte Zahlen und können den konkreten Inhalt eines Moderationsfalls lesen, solange er offen ist — jeder solche Blick wird mit Namen festgehalten."
+          ]
+        },
+        {
+          "title": "Wer für uns verarbeitet",
+          "body": [
+            "Supabase — Hosting, Datenbank, Dateispeicher und Authentifizierung. Dort liegt im Wesentlichen alles oben Beschriebene. Gehostet in der im Impressum genannten Region.",
+            "Resend — E-Mail-Versand. Erhält deine E-Mail-Adresse und die Nachricht, die bewusst aus einem Satz besteht, der sagt, welche Art Sache passiert ist, und aus einem Link. Nie den Inhalt einer Geschichte, einer Anfrage oder einer Nachricht.",
+            "OpenAI — die automatische Prüfung öffentlicher Inhalte und der optionale Schreibassistent. Erhält Titel und Text von Inhalten, die bereits öffentlich sind oder die jemand gemeldet hat, und sonst nichts: keinen Namen, keine Kennung, keinen Ort, keine Gemeinschaft. Diese Inhalte werden nicht zum Training von Modellen verwendet.",
+            "Der Hosting-Anbieter der Anwendung selbst, der Anfragen verarbeitet und dabei IP-Adressen im Transit sieht.",
+            "Alle handeln ausschließlich auf unsere Weisung im Rahmen eines Auftragsverarbeitungsvertrags. Soweit außerhalb des EWR verarbeitet wird, geschieht das auf Grundlage der Standardvertragsklauseln der Europäischen Kommission."
+          ]
+        },
+        {
+          "title": "Wie lange es aufbewahrt wird",
+          "body": [
+            "Deine Inhalte bleiben, bis du sie entfernst oder dein Konto schließt. Nichts verfällt von selbst, und nichts wird an einem Ort archiviert, an den du nicht kommst.",
+            "Betriebsdaten verfallen sehr wohl, und das sind die tatsächlichen Fristen: Ratenbegrenzungs-Verlauf nach 7 Tagen, Moderations-Prüfaufträge nach 30 Tagen, der Vermerk einer versendeten E-Mail nach 90 Tagen, Aufzeichnungen über Ausfälle von Drittdiensten nach 90 Tagen und der Nachweis, dass eine Benachrichtigung zugestellt wurde, nach einem Jahr.",
+            "Eine Würdigung, die jemanden nennt, der nie dazugekommen ist, verfällt nach ihrer Frist und wird zusammen mit der hinterlegten Adresse gelöscht. Die E-Mail-Adresse eines Fremden auf Zuruf Dritter unbefristet zu halten, tut diese Plattform nicht.",
+            "Ein nächtlicher Vorgang setzt jede dieser Fristen durch und hält fest, dass er gelaufen ist — das ist der Unterschied zwischen einer Aufbewahrungsregel und einer Behauptung darüber."
+          ]
+        },
+        {
+          "title": "Cookies und was auf deinem Gerät gespeichert wird",
+          "body": [
+            "Es gibt keine Werbe- oder Analyse-Cookies, weil es weder Werbung noch Analyse gibt.",
+            "Ein Cookie hält deine Sitzung, damit du angemeldet bleibst. Es ist unbedingt erforderlich — ohne es gibt es keinen angemeldeten Zustand — und es wird beim Abmelden entfernt.",
+            "Der lokale Speicher deines Browsers hält deine Sprache und die Einstellung hell oder dunkel. Diese verlassen dein Gerät nie und sind für uns nicht lesbar.",
+            "Wenn du die App installierst, legt ein Service Worker statische Dateien und eine Offline-Seite im Cache ab. Er speichert nie eine Inhaltsseite: jede Ansicht hier ist persönlich, und eine zwischengespeicherte überdauert das Abmelden und liegt in einem geteilten Browserprofil."
+          ]
+        },
+        {
+          "title": "Deine Rechte",
+          "body": [
+            "Du kannst alles, was dieses Produkt über dich hält, als eine Datei in deinen Privatsphäre-Einstellungen herunterladen. Sie wird in deinem Browser zusammengestellt und läuft nicht durch unsere Protokolle.",
+            "Du kannst alles auf deinem Profil jederzeit korrigieren und dein Konto samt Inhalten selbst löschen.",
+            "Du kannst deine Zustimmung, in Inhalten anderer genannt zu werden, zurückziehen, ohne zu gehen, und du kannst der Verarbeitung auf Grundlage berechtigter Interessen widersprechen.",
+            "Du hast das Recht, dich bei einer Datenschutz-Aufsichtsbehörde in dem Land zu beschweren, in dem du lebst oder arbeitest. Dafür musst du uns nicht vorher informieren."
+          ]
+        },
+        {
+          "title": "Wenn etwas schiefgeht",
+          "body": [
+            "Werden personenbezogene Daten so offengelegt, dass für jemanden ein Risiko entsteht, wird die Aufsichtsbehörde innerhalb von 72 Stunden nach Kenntnis benachrichtigt, und die Betroffenen werden direkt informiert, wenn das Risiko für sie hoch ist.",
+            "Angesichts dessen, was Menschen hier schreiben, geht diese Einschätzung davon aus, dass eine Offenlegung schwerwiegend ist. Eine durchgesickerte Geschichte über ein Aufenthaltsverfahren ist nicht dieselbe Art von Vorfall wie eine durchgesickerte Einkaufsliste."
+          ]
+        },
+        {
+          "title": "Änderungen",
+          "body": [
+            "Wenn sich diese Hinweise wesentlich ändern, erfährst du das, bevor die Änderung wirksam wird — statt auf einer Seite, der du bereits zugestimmt hast, ein neues Datum vorzufinden."
+          ]
+        }
+      ]
+    },
+    "updated": "Zuletzt aktualisiert am {date}.",
+    "updatedDate": "21. August 2026",
+    "contactWith": "Fragen dazu kannst du an {email} schicken, und ein Mensch antwortet.",
+    "impressum": {
+      "title": "Impressum",
+      "description": "Angaben gemäß §5 DDG.",
+      "notConfigured": "Für diese Installation wurden keine Betreiberangaben hinterlegt. Wer sie betreibt, muss sie setzen, bevor der Dienst öffentlich zugänglich gemacht wird — siehe docs/legal.md.",
+      "labels": {
+        "operator": "Betrieben von",
+        "address": "Anschrift",
+        "email": "E-Mail",
+        "representative": "Vertreten durch",
+        "register": "Registereintrag",
+        "vatId": "Umsatzsteuer-Identifikationsnummer",
+        "dpo": "Datenschutzbeauftragte Person",
+        "supervisoryAuthority": "Aufsichtsbehörde",
+        "responsible": "Verantwortlich für den Inhalt"
+      },
+      "sections": [
+        {
+          "title": "Streitbeilegung",
+          "body": [
+            "Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung bereit: ec.europa.eu/consumers/odr.",
+            "Wir sind nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen, und tun das auch nicht."
+          ]
+        },
+        {
+          "title": "Haftung für Inhalte und Links",
+          "body": [
+            "Die Inhalte, die Menschen hier veröffentlichen, sind ihre eigenen. Für eigene Inhalte sind wir nach den allgemeinen Gesetzen verantwortlich; wir sind nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen — auch wenn wir öffentliche Inhalte automatisch prüfen und auf Meldungen reagieren.",
+            "Wird uns eine konkrete Rechtsverletzung bekannt, entfernen wir den Inhalt umgehend.",
+            "Links auf andere Websites führen zu Inhalten, über die wir keine Kontrolle haben. Dafür sind deren Betreiber verantwortlich."
+          ]
+        }
+      ]
+    },
+    "footerLabel": "Rechtliches"
   },
   "impact": {
     "unknownAuthor": "Jemand",

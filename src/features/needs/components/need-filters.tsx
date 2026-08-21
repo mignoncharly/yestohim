@@ -165,7 +165,14 @@ function Chip({
     <li>
       <Link
         href={href}
-        aria-pressed={selected}
+        /*
+         * `aria-current`, not `aria-pressed`. These are links that navigate to
+         * a filtered URL, not toggle buttons, and `aria-pressed` on an anchor
+         * is invalid ARIA — axe rates it critical, and a screen reader is
+         * entitled to ignore it entirely. `aria-current` says the thing that
+         * is actually true: this is the view you are looking at.
+         */
+        aria-current={selected ? true : undefined}
         className={cn(
           'inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm',
           'transition-colors duration-150 ease-gentle',

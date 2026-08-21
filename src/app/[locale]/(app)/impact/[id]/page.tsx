@@ -21,6 +21,7 @@ import {
 } from '@/features/ripple/queries';
 import { listImpactsByAuthor } from '@/features/impact/queries';
 import { ReportDialog } from '@/features/safety/components/report-dialog';
+import { StructuredData } from '@/components/layout/structured-data';
 import { ShareCard } from '@/features/sharing/components/share-card';
 import { isShareable } from '@/features/sharing/shareable';
 import { absoluteUrl } from '@/lib/env';
@@ -131,19 +132,16 @@ export default async function ImpactPage({ params }: ImpactPageProps) {
         something the page would not show a stranger.
       */}
       {shareable ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Article',
-              headline: impact.title,
-              datePublished: impact.publishedAt ?? undefined,
-              author: impact.authorName
-                ? { '@type': 'Person', name: impact.authorName }
-                : undefined,
-              url: absoluteUrl(`/${locale}/impact/${impact.id}`),
-            }),
+        <StructuredData
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: impact.title,
+            datePublished: impact.publishedAt ?? undefined,
+            author: impact.authorName
+              ? { '@type': 'Person', name: impact.authorName }
+              : undefined,
+            url: absoluteUrl(`/${locale}/impact/${impact.id}`),
           }}
         />
       ) : null}

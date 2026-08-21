@@ -6,6 +6,7 @@ import { EmptyState } from '@/components/ui/empty-state';
 import { CompassIcon } from '@/components/ui/icons';
 import { ImpactCard } from '@/features/impact/components/impact-card';
 import { listPublicImpactsInCity } from '@/features/sharing/queries';
+import { StructuredData } from '@/components/layout/structured-data';
 import { absoluteUrl } from '@/lib/env';
 import { routing } from '@/lib/i18n/routing';
 
@@ -79,21 +80,18 @@ export default async function CityPage({ params }: CityPageProps) {
         anything the page itself would not show a stranger.
       */}
       {stories.length > 0 ? (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'ItemList',
-              name: t('title', { city: titleCase(name) }),
-              numberOfItems: stories.length,
-              itemListElement: stories.slice(0, 20).map((story, index) => ({
-                '@type': 'ListItem',
-                position: index + 1,
-                url: absoluteUrl(`/${locale}/impact/${story.id}`),
-                name: story.title,
-              })),
-            }),
+        <StructuredData
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'ItemList',
+            name: t('title', { city: titleCase(name) }),
+            numberOfItems: stories.length,
+            itemListElement: stories.slice(0, 20).map((story, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              url: absoluteUrl(`/${locale}/impact/${story.id}`),
+              name: story.title,
+            })),
           }}
         />
       ) : null}

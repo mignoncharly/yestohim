@@ -48,11 +48,22 @@ export async function ContextualPanel({ locale }: { locale: string }) {
   return (
     <aside
       aria-label={t('title')}
+      /*
+       * Focusable because it scrolls. A scrollable region whose content has no
+       * focusable child cannot be scrolled from the keyboard at all in Safari,
+       * which for this column means its whole content is unreachable — and the
+       * signed-out version is six paragraphs with no links in it. axe calls
+       * this `scrollable-region-focusable` and it was the one finding of the
+       * Phase 20 pass, on every page, because this panel is on every page.
+       */
+      tabIndex={0}
       className={cn(
         // Hidden below xl: a tablet has no room for a third column, and
         // squeezing one in is how a desktop layout becomes a stretched phone.
         'hidden xl:block xl:w-80 xl:shrink-0',
         'sticky top-14 h-[calc(100dvh-3.5rem)] overflow-y-auto px-6 py-8',
+        'focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2',
+        'focus-visible:outline-focus-ring',
       )}
     >
       {/* Suspended so the panel's two queries never delay the page beside it.

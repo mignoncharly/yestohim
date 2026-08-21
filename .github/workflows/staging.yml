@@ -95,6 +95,10 @@ jobs:
         run: npm run test:live
 
       - name: Browser suites
+        # Includes the CSP scan and the axe accessibility pass, both of which
+        # need a real browser and a running application. An automated axe run
+        # catches perhaps a third of what matters — it is the floor, not the
+        # ceiling, and `tests/e2e/accessibility.spec.ts` says so.
         run: |
           npx playwright install --with-deps chromium
           npx playwright test

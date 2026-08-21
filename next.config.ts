@@ -31,9 +31,17 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns,
   },
-  // Security headers. Content-Security-Policy is intentionally deferred until
-  // the set of third-party origins is final (Phase 8/10); everything that can
-  // be set safely today is set today.
+  /*
+   * The static security headers.
+   *
+   * Content-Security-Policy is *not* here, and cannot be: it carries a nonce
+   * that has to differ on every response, and this function runs once at build
+   * time. It is set in `src/proxy.ts` from `src/lib/security/csp.ts`.
+   *
+   * `X-Frame-Options` stays even though the CSP's `frame-ancestors 'none'`
+   * supersedes it — the header is understood by things that do not implement
+   * CSP, and it costs a line.
+   */
   async headers() {
     return [
       {

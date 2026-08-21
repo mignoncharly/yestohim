@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -10,6 +11,7 @@ import { ToastProvider } from '@/components/ui/toast';
 import { publicEnv } from '@/lib/env';
 import type { LocaleRouteProps } from '@/lib/i18n/metadata';
 import { routing } from '@/lib/i18n/routing';
+import { NONCE_HEADER } from '@/lib/security/csp';
 import '../globals.css';
 
 /**
@@ -84,12 +86,17 @@ export default async function LocaleLayout({
 
   const t = await getTranslations({ locale, namespace: 'common' });
 
+  // The nonce the proxy minted for this response. Reading it makes every route
+  // under this layout dynamic, which is the price of a CSP that constrains
+  // inline scripts rather than allowing all of them — see lib/security/csp.
+  const nonce = (await headers()).get(NONCE_HEADER) ?? undefined;
+
   return (
     // The theme attribute is written by the inline script below before React
     // sees the document, so the server and client markup differ by design.
     <html lang={locale} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body>
         <NextIntlClientProvider>

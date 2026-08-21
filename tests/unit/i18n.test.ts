@@ -101,6 +101,17 @@ const TAXONOMY_VALUES: Record<TaxonomyNamespace, readonly string[]> = {
   emailFrequency: EMAIL_FREQUENCIES,
 };
 
+/** True when every string reachable inside a value is non-empty. */
+function isFilled(value: unknown): boolean {
+  if (typeof value === 'string') return value.trim().length > 0;
+  if (Array.isArray(value)) return value.length > 0 && value.every(isFilled);
+  if (value && typeof value === 'object') {
+    const entries = Object.values(value as Record<string, unknown>);
+    return entries.length > 0 && entries.every(isFilled);
+  }
+  return false;
+}
+
 describe('message catalogues', () => {
   it('exist for every supported locale', () => {
     expect(Object.keys(CATALOGUES).sort()).toEqual([...LOCALES].sort());
@@ -120,6 +131,19 @@ describe('message catalogues', () => {
   it.each(LOCALES)('has no blank or placeholder values in %s', (locale) => {
     const blank = flatten(CATALOGUES[locale]).filter((key) => {
       const value = resolve(CATALOGUES[locale], key);
+
+      /*
+       * Most values are strings. The legal documents are arrays of sections,
+       * each with a title and a list of paragraphs, because a privacy notice
+       * is prose rather than labels and numbering its paragraphs as keys would
+       * make it unreadable to whoever has to edit it.
+       *
+       * `flatten` treats an array as a leaf, so the key-parity check above
+       * still catches a section list missing from French. This is the other
+       * half: every string inside one has to be non-empty.
+       */
+      if (Array.isArray(value)) return !isFilled(value);
+
       return typeof value !== 'string' || value.trim().length === 0;
     });
 

@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl';
 import { AppHeader } from './app-header';
 import { BottomNav } from './bottom-nav';
 import { ContextualPanel } from './contextual-panel';
+import { LegalFooter } from './legal-footer';
 import { SidebarNav } from './sidebar-nav';
 
 /**
@@ -49,6 +50,11 @@ export function AppShell({ locale, children }: { locale: string; children: React
             className="mx-auto w-full min-w-0 max-w-3xl flex-1 px-4 pb-28 pt-6 sm:px-6 md:pb-12 lg:px-8"
           >
             {children}
+
+            {/* Two clicks to the operator from anywhere, which is what §5 DDG
+                asks for. Inside the content column so it scrolls with the
+                page rather than competing with it. */}
+            <LegalFooter locale={locale} />
           </main>
 
           <ContextualPanel locale={locale} />

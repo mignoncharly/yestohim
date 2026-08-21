@@ -21,6 +21,10 @@ import type { ScreeningTrigger } from './scope';
  * the correct direction to fail in for a product where the alternative is
  * refusing to let somebody ask for help because a third party is down.
  *
+ * Phase 20 extended what reaches it: community names and descriptions,
+ * profile bios and recognitions are public free text and were read by nothing.
+ * Conversations are still excluded, and that reasoning is unchanged.
+ *
  * It runs in the application rather than in an Edge Function — unlike the
  * email sender — because screening's rules are not trivial. `scope.ts` decides
  * what may be sent to a third party at all, `screen.ts` holds a prompt written
@@ -172,8 +176,51 @@ async function loadContent(
     };
   }
 
-  // Profiles, offers and everything else reach the queue only through a
-  // report, and a report already put a case in front of a person. Screening
-  // them is Phase 20's decision, not something to do quietly here.
+  if (entityType === 'profile') {
+    const { data } = await admin
+      .from('profiles')
+      .select('display_name, mission, visibility, status, is_discoverable, deleted_at')
+      .eq('id', entityId)
+      .maybeSingle();
+
+    if (!data || data.deleted_at || !data.mission) return null;
+
+    // The bio, and not the name. A display name is not content, and a
+    // classifier asked to judge one produces exactly the false positives that
+    // make a moderation queue unreadable.
+    return {
+      title: null,
+      body: data.mission,
+      // A profile that has stopped being discoverable has stopped being a
+      // public surface, whatever it was when the job was queued.
+      visibility: data.is_discoverable ? data.visibility : 'private',
+      status: 'published' as const,
+    };
+  }
+
+  if (entityType === 'recognition') {
+    const { data } = await admin
+      .from('recognitions')
+      .select('message, visibility, status, consent_state, deleted_at')
+      .eq('id', entityId)
+      .maybeSingle();
+
+    if (!data || data.deleted_at) return null;
+
+    // Consent withdrawn between the enqueue and now means it is no longer
+    // published to anybody, so there is nothing to screen and nothing to send.
+    const consented = data.consent_state === 'granted' || data.consent_state === 'not_required';
+
+    return {
+      title: null,
+      body: data.message,
+      visibility: consented ? data.visibility : 'private',
+      status: data.status,
+    };
+  }
+
+  // Offers and everything else reach the queue only through a report, and a
+  // report already put a case in front of a person. A private conversation is
+  // deliberately never read by a machine — see `scope.ts`.
   return null;
 }

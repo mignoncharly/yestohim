@@ -512,32 +512,221 @@
     }
   },
   "legal": {
-    "draftNotice": "This document is still being written.",
-    "draftBody": "The full text is prepared with legal counsel before launch. What follows is what is actually true of the product today, so that nobody has to agree to something unwritten.",
     "contact": "Questions about any of this can be sent to us and a person will answer.",
     "terms": {
       "title": "Terms of use",
       "description": "What this platform is for, and what is expected of everyone using it.",
-      "todayTitle": "What applies today",
-      "points": {
-        "purpose": "This platform documents help people give and receive. It is not a place to advertise, campaign or sell.",
-        "conduct": "Treat the people here as you would treat them in your own street. Harassment, scams and exploiting someone's difficulty end an account.",
-        "content": "What you write stays yours. You give us only what is needed to show it to the people you chose.",
-        "termination": "You can close your account at any time, and we will delete what is yours."
-      }
+      "sections": [
+        {
+          "title": "What this is",
+          "body": [
+            "This is a place to write down help that people give and receive: a story about something you did for somebody, a request for something you need, a recognition of somebody who helped you.",
+            "It is not a marketplace, a fundraising platform, a campaigning tool or a place to advertise. There is no payment mechanism here, and asking somebody to send money off-platform is one of the things that ends an account.",
+            "It is also not a competition. There are no follower counts, no scores, no rankings and no leaderboards, and there will not be any. That is a product decision rather than a promise about a feature, and it is the reason several obvious features are missing."
+          ]
+        },
+        {
+          "title": "Who may use it",
+          "body": [
+            "You must be 16 or older. We ask you to confirm this once and we never ask for your date of birth — the answer is what matters, and a birth date is an identifier you would carry for life.",
+            "Until you have confirmed it you can read, write drafts and talk to people; what you cannot do is publish anything where strangers can see it.",
+            "You need one account, and it must be yours. An account created to impersonate somebody else is removed."
+          ]
+        },
+        {
+          "title": "What you write stays yours",
+          "body": [
+            "You keep every right you have in what you write and upload. We do not claim ownership of it and we do not license it to anybody else.",
+            "You give us permission to store it and to show it to the people your visibility setting names — and to nobody else. That permission ends when you delete the content or close your account.",
+            "One exception is worth stating plainly, because it is the only thing that survives you leaving: an audit record that a change happened, by whom and when. It contains none of your words. Keeping it is what lets somebody check a year from now that a confirmation was real."
+          ]
+        },
+        {
+          "title": "Writing about other people",
+          "body": [
+            "Most of what happens here involves somebody else. That is the point, and it is also the part that needs rules.",
+            "You may name another person only with their agreement. A recognition addressed to somebody, or a story that names the person it helped, is invisible to everybody until that person says yes. Naming somebody who is not here yet holds their name and address for a limited time and then deletes both.",
+            "Do not write about a child. Adults may write about family life; what nobody may do is build a profile of a person who cannot consent.",
+            "If somebody asks to be taken out of something you wrote, they can do it themselves — withdrawing consent pulls their name out and leaves your account of what happened intact."
+          ]
+        },
+        {
+          "title": "What ends an account",
+          "body": [
+            "Harassment. Scams, including asking anybody to send money anywhere. Exploiting somebody's difficulty. Hate speech. Publishing another person's private information. Describing help that did not happen.",
+            "So does using this platform to campaign, to recruit, to sell, or to collect on behalf of an organisation that does not exist.",
+            "Nothing is removed automatically. A person reads every report and decides, and the decision is recorded."
+          ]
+        },
+        {
+          "title": "Moderation",
+          "body": [
+            "Public content is checked automatically before a person ever looks at it, and what that check can do is open a case for a human. It cannot remove, hide or restrict anything.",
+            "Private stories, drafts, community-only content and conversations between two people are never sent to that check. Something you reported is, whatever its visibility, because a person is going to read it anyway.",
+            "When a moderator decides, the outcome is either that the content stays or that it is removed. There is no shadow-banning and no quiet reduction in reach, because there is no reach mechanism to reduce."
+          ]
+        },
+        {
+          "title": "Leaving",
+          "body": [
+            "You can close your account at any time from your privacy settings. It removes your profile and everything you wrote.",
+            "Separately, you can withdraw your consent to being named in anybody else's content without leaving. Wanting your name out of somebody's story is not the same as wanting to leave, and making you choose between them would be a dark pattern."
+          ]
+        },
+        {
+          "title": "What we do not promise",
+          "body": [
+            "This service is provided as it is. We do not guarantee that it is available, that anybody will answer your request, or that help offered here will be given.",
+            "We are not a party to anything you arrange with another person. Meeting a stranger, accepting help and giving it are your decisions, and the ordinary care you would take anywhere else applies here.",
+            "Nothing in these terms limits liability for death or personal injury caused by negligence, for intent or gross negligence, or anything else that cannot be limited under the applicable law."
+          ]
+        },
+        {
+          "title": "Changes, and the law that applies",
+          "body": [
+            "If these terms change in a way that matters, you will be told before the change takes effect, and continuing to use the account is how you accept it.",
+            "German law applies, and the mandatory consumer protections of the country you live in apply regardless of that."
+          ]
+        }
+      ]
     },
     "privacy": {
       "title": "Privacy notice",
-      "description": "What is collected, why, and what you can do about it.",
-      "todayTitle": "What applies today",
-      "points": {
-        "collected": "An email address, a name you chose, and whatever you decide to add to your profile. Nothing else is collected about you.",
-        "location": "Location is voluntary and never finer than a city. There is no field for a street address anywhere in this product.",
-        "visibility": "Every piece of content carries a visibility setting that the database enforces, not just the interface.",
-        "retention": "Your content stays until you remove it or close your account. Operational records do not: rate-limit history is deleted after 7 days, screening jobs after 30, records of emails we sent after 90, and the record that a notification was delivered after a year. An unclaimed recognition naming somebody who never joined expires and is deleted with the address it held. A nightly sweep does this, and writes down that it ran.",
-        "rights": "You can export what is yours, correct it, or delete it. Building this in from the start is why the data model looks the way it does."
-      }
-    }
+      "description": "What is collected, why, who else sees it, and what you can do about it.",
+      "sections": [
+        {
+          "title": "Who is responsible",
+          "body": [
+            "The operator named in the Impressum is the controller for the personal data described here. Their contact details are on that page.",
+            "This notice describes what the software actually does. Where it names a retention window in days, that window is enforced by a job that runs nightly and records that it ran."
+          ]
+        },
+        {
+          "title": "What is collected",
+          "body": [
+            "To have an account: an email address and a password, held by our authentication provider. The password is never stored in a form anybody can read.",
+            "Because you chose to add it: a display name, a sentence about yourself, a city and region, the languages you speak, the areas you care about and the ways you would like to contribute. All of it is optional except the name, and none of it is required to be your legal identity.",
+            "Because you wrote it: your stories, your requests, your offers of help, your messages inside a request, and your recognitions of other people.",
+            "Because the software has to work: which notifications you have been sent, whether an email was accepted by the mail provider, and a short-lived record of how often you have posted, which is what stops one account flooding the platform.",
+            "There is no analytics service, no advertising identifier, no tracking pixel, no session recorder and no third-party script of any kind. Nothing counts who looked at what. The numbers the operators see are counted from rows that already exist for another reason.",
+            "Location is never finer than a city. There is no field for a street address anywhere in this product, which is a decision about the database and not only about the forms."
+          ]
+        },
+        {
+          "title": "Why, and on what legal basis",
+          "body": [
+            "To give you the account and the service you asked for — Article 6(1)(b) GDPR, performance of a contract. This covers your profile, your content, the visibility settings that decide who sees it, and the notifications about things that happen to you.",
+            "Because you agreed — Article 6(1)(a) GDPR. Being named in somebody else's story or recognition happens only with your explicit agreement, and you can withdraw it at any time without leaving.",
+            "Because we have a legitimate interest in the platform being safe — Article 6(1)(f) GDPR. This covers moderation, the automated check on public content, blocking and muting, and the rate limits. The interest is keeping a mutual-aid platform from being used against the people who come here for help; the balance is that these apply to content already headed for strangers, and that no automated check can do anything but ask a person to look.",
+            "To meet a legal obligation — Article 6(1)(c) GDPR — where one applies, such as responding to a lawful request."
+          ]
+        },
+        {
+          "title": "Sensitive information",
+          "body": [
+            "Impact stories and requests on this platform frequently touch health, immigration status, financial difficulty, religion and family circumstances. That is what mutual aid is about, and pretending otherwise would be the wrong way to build this.",
+            "Where you publish such a thing publicly, we process it on the basis of Article 9(2)(e) GDPR — information you have manifestly made public yourself. Where somebody else names you, the basis is your explicit consent under Article 9(2)(a), which is why nothing appears until you agree.",
+            "This is also the reason for the visibility settings and for the anonymity option on a request. A request marked anonymous carries no author identity at all in the data the interface reads — not hidden, absent.",
+            "It is also why private and community-only content is never sent to the automated moderation check. Sending a private story about somebody's immigration status to an external service would be a disclosure, not a safety measure."
+          ]
+        },
+        {
+          "title": "Who else can see it",
+          "body": [
+            "Every piece of content carries a visibility setting, and the database enforces it rather than the interface. Public means anyone including people who are not signed in. Community means the members of the group it belongs to. Private means you.",
+            "Public content is indexed by search engines: stories, communities and city pages. Requests for help are not, and neither are profiles.",
+            "Other members of the platform see what your settings allow and nothing more. The people running the platform can see aggregate counts, and can read the specific content of a moderation case while it is open — every such look is recorded with their name against it."
+          ]
+        },
+        {
+          "title": "Who processes it for us",
+          "body": [
+            "Supabase — hosting, the database, file storage and authentication. It holds essentially everything described above. Hosted in the region named in the Impressum.",
+            "Resend — sending email. It receives your email address and the message, which is deliberately a sentence saying what kind of thing happened and a link. It never receives the content of a story, a request or a message.",
+            "OpenAI — the automated check on public content, and the optional writing assistant. It receives the title and body of content that is already public, or that somebody has reported, and nothing else: no name, no identifier, no location, no community. It is not used to train models on this content.",
+            "The hosting provider for the application itself, which processes requests and therefore sees IP addresses in transit.",
+            "Each of these acts only on our instructions under a data processing agreement. Where processing happens outside the EEA it is covered by the European Commission's standard contractual clauses."
+          ]
+        },
+        {
+          "title": "How long it is kept",
+          "body": [
+            "Your content stays until you remove it or close your account. Nothing expires on its own and nothing is archived somewhere you cannot reach.",
+            "Operational records do expire, and these are the actual windows: rate-limit history after 7 days, moderation screening jobs after 30 days, the record of an email we sent after 90 days, records of third-party service failures after 90 days, and the record that a notification was delivered after one year.",
+            "A recognition naming somebody who never joined expires after its window and is deleted together with the address it held. Holding a stranger's email indefinitely on a third party's say-so is not something this platform does.",
+            "A nightly job enforces every one of those and writes down that it ran, which is the difference between a retention policy and a retention claim."
+          ]
+        },
+        {
+          "title": "Cookies and what is stored on your device",
+          "body": [
+            "There are no advertising or analytics cookies, because there is no advertising and no analytics.",
+            "One cookie holds your session so you stay signed in. It is strictly necessary — without it there is no signed-in state — and it is removed when you sign out.",
+            "Your browser's local storage holds your language and light-or-dark preference. These never leave your device and are not readable by us.",
+            "If you install the app, a service worker caches static files and an offline page. It never caches a page of content: every screen here is personal, and a cached one survives sign-out and sits in a shared browser profile."
+          ]
+        },
+        {
+          "title": "Your rights",
+          "body": [
+            "You can download everything this product holds about you, as one file, from your privacy settings. It is assembled in your browser and does not pass through our logs.",
+            "You can correct anything on your profile at any time, and you can delete your account and its content yourself.",
+            "You can withdraw your consent to being named in other people's content without leaving, and you can object to processing based on legitimate interests.",
+            "You have the right to complain to a data protection supervisory authority in the country where you live or work. Doing so does not require telling us first."
+          ]
+        },
+        {
+          "title": "If something goes wrong",
+          "body": [
+            "If personal data is exposed in a way likely to put somebody at risk, the supervisory authority is notified within 72 hours of us becoming aware, and the people affected are told directly where the risk to them is high.",
+            "Given what people write here, that assessment starts from the assumption that exposure is serious. A leaked story about an immigration case is not the same kind of incident as a leaked shopping list."
+          ]
+        },
+        {
+          "title": "Changes",
+          "body": [
+            "If this notice changes in a way that matters, you will be told before the change takes effect rather than finding a new date at the top of a page you have already agreed to."
+          ]
+        }
+      ]
+    },
+    "updated": "Last updated {date}.",
+    "updatedDate": "21 August 2026",
+    "contactWith": "Questions about any of this can be sent to {email} and a person will answer.",
+    "impressum": {
+      "title": "Legal notice",
+      "description": "Who operates this service, as required by §5 DDG.",
+      "notConfigured": "This deployment has not been given its operator details. Whoever runs it must set them before it is made available to the public — see docs/legal.md.",
+      "labels": {
+        "operator": "Operated by",
+        "address": "Address",
+        "email": "Email",
+        "representative": "Represented by",
+        "register": "Register entry",
+        "vatId": "VAT identification number",
+        "dpo": "Data protection officer",
+        "supervisoryAuthority": "Supervisory authority",
+        "responsible": "Responsible for the content"
+      },
+      "sections": [
+        {
+          "title": "Disputes",
+          "body": [
+            "The European Commission provides a platform for online dispute resolution at ec.europa.eu/consumers/odr.",
+            "We are not obliged to take part in dispute resolution proceedings before a consumer arbitration board, and we do not do so."
+          ]
+        },
+        {
+          "title": "Liability for content and links",
+          "body": [
+            "The content people publish here is theirs. We are responsible for our own content under the general laws, and we are not obliged to monitor what other people transmit or store — although we do check public content automatically and act on reports.",
+            "Where a specific infringement is brought to our attention, we remove the content promptly.",
+            "Links to other websites lead to content we do not control. Their operators are responsible for it."
+          ]
+        }
+      ]
+    },
+    "footerLabel": "Legal"
   },
   "impact": {
     "unknownAuthor": "Someone",

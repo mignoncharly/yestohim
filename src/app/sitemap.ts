@@ -24,7 +24,7 @@ export const revalidate = 3600;
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (publicEnv.NEXT_PUBLIC_APP_ENV !== 'production') return [];
 
-  const staticPaths = ['', '/discover', '/communities', '/terms', '/privacy'];
+  const staticPaths = ['', '/discover', '/communities', '/terms', '/privacy', '/impressum'];
   const entries: MetadataRoute.Sitemap = staticPaths.map((path) => localised(path, 0.5));
 
   if (!isSupabaseConfigured()) return entries;
