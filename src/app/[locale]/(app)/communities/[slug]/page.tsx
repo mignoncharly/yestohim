@@ -78,9 +78,16 @@ export async function generateMetadata({ params }: CommunityPageProps): Promise<
 /**
  * One community.
  *
- * The roadmap's seven sections: About, Members, Needs, Impact Stories,
- * Initiatives, Upcoming activities, Impact. The last two belong to phases that
- * do not exist yet and say so rather than showing an empty box.
+ * Five sections: About, Impact, Needs, Impact Stories, Members.
+ *
+ * The roadmap lists seven. Initiatives and Upcoming activities belong to Phase
+ * 12, which is deferred, and they stood here for four phases as cards saying
+ * so. Phase 21 removed them: a permanently pending section reads as an
+ * unfinished product rather than a scoped one, and a person who has never read
+ * the roadmap has no way to tell the difference.
+ *
+ * They are not deleted as ideas — `docs/implementation-plan-phases-16-21.md`
+ * records the deferral and why. What is gone is the seam.
  *
  * What a visitor sees is decided by the policies, not here: a private community
  * returns nothing at all, its member list is invisible from outside, and the
@@ -272,16 +279,6 @@ export default async function CommunityPage({ params }: CommunityPageProps) {
           </ul>
         </Card>
       ) : null}
-
-      {/* The two sections whose features belong to later phases. */}
-      <Card as="section">
-        <h2 className="text-base font-semibold">{t('sections.initiatives')}</h2>
-        <p className="mt-1 text-sm text-text-muted">{t('sections.initiativesPending')}</p>
-      </Card>
-      <Card as="section">
-        <h2 className="text-base font-semibold">{t('sections.activities')}</h2>
-        <p className="mt-1 text-sm text-text-muted">{t('sections.activitiesPending')}</p>
-      </Card>
 
       {/* A community name and description are public free text written by one
           person about a group of people. Somewhere to say so. */}

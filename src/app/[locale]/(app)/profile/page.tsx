@@ -9,6 +9,11 @@ import { SignOutButton } from '@/features/auth/components/sign-out-button';
 import { getSessionProfile } from '@/features/auth/session';
 import { ProfileView } from '@/features/profiles/components/profile-view';
 import { ProfileCommunities } from '@/features/profiles/components/profile-communities';
+import { ConnectionsSection } from '@/features/connections/components/connections-section';
+import {
+  listMyConnections,
+  listPendingAcknowledgements,
+} from '@/features/connections/queries';
 import { RippleView } from '@/features/ripple/components/ripple-view';
 import { getProfileDetail } from '@/features/profiles/queries';
 import { ConsentQueue } from '@/features/impact/components/consent-queue';
@@ -89,6 +94,8 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
     communities,
     personRipple,
     common,
+    connections,
+    pendingAcknowledgements,
   ] = await Promise.all([
     getProfileDetail(session.id),
     listImpactsByAuthorPage(session.id, { limit: 10, cursor }),
@@ -108,6 +115,8 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
     listMembershipsOf(session.id),
     getPersonRipple(session.id),
     getTranslations({ locale, namespace: 'common' }),
+    listMyConnections(),
+    listPendingAcknowledgements(),
   ]);
 
   if (!profile) {
@@ -177,6 +186,13 @@ export default async function ProfilePage({ params, searchParams }: ProfilePageP
           <RecognitionList recognitions={recognitions} emptyHint={t('recognitionsEmptyOwn')} />
         }
         communities={<ProfileCommunities communities={communities} isOwner={true} />}
+        connections={
+          <ConnectionsSection
+            locale={locale}
+            connections={connections}
+            pending={pendingAcknowledgements}
+          />
+        }
         ripple={
           personRipple ? (
             <RippleView

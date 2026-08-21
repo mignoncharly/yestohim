@@ -13,6 +13,8 @@ import {
   HELP_OFFER_STATUSES,
   IMPACT_CATEGORY_SLUGS,
   IMPACT_TRUST_STATES,
+  COMMUNITY_VISIBILITY_LEVELS,
+  CONNECTION_STATUSES,
   EMAIL_FREQUENCIES,
   LOCALES,
   MODERATION_SOURCES,
@@ -99,6 +101,7 @@ const TAXONOMY_VALUES: Record<TaxonomyNamespace, readonly string[]> = {
   impactCategory: IMPACT_CATEGORY_SLUGS,
   moderationSource: MODERATION_SOURCES,
   emailFrequency: EMAIL_FREQUENCIES,
+  connectionStatus: CONNECTION_STATUSES,
 };
 
 /** True when every string reachable inside a value is non-empty. */
@@ -143,6 +146,12 @@ describe('message catalogues', () => {
        * half: every string inside one has to be non-empty.
        */
       if (Array.isArray(value)) return !isFilled(value);
+
+      // One deliberate empty string: `connections.hintByStatus.none` is the
+      // state in which the control renders nothing at all, so there is no
+      // sentence to write. Listing it here rather than inventing copy for a
+      // screen nobody sees.
+      if (key === 'connections.hintByStatus.none') return false;
 
       return typeof value !== 'string' || value.trim().length === 0;
     });
@@ -190,10 +199,20 @@ const DYNAMIC_KEYS: { prefix: string; values: readonly string[]; source: string 
   // Components iterating a TypeScript constant.
   { prefix: 'community.roles', values: COMMUNITY_ROLES, source: 'communities/[slug]/page.tsx' },
   {
+    // Only two, since Phase 21. A community's audience is its membership;
+    // "my connections" is not a coherent audience for a group that outlives
+    // whoever created it, and a check constraint enforces that.
     prefix: 'community.create.visibilityExplainer',
-    values: VISIBILITY_LEVELS,
+    values: COMMUNITY_VISIBILITY_LEVELS,
     source: 'community-form.tsx',
   },
+  { prefix: 'connections.action', values: CONNECTION_STATUSES, source: 'connection-control.tsx' },
+  {
+    prefix: 'connections.hintByStatus',
+    values: CONNECTION_STATUSES,
+    source: 'connection-control.tsx',
+  },
+  { prefix: 'connections.status', values: CONNECTION_STATUSES, source: 'taxonomy' },
   {
     prefix: 'impact.visibilityExplainer',
     values: VISIBILITY_LEVELS,

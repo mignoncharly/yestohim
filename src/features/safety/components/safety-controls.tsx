@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { SubmitButton } from '@/components/forms/submit-button';
 import { useToast } from '@/components/ui/toast';
-import type { EntityType } from '@/lib/validation/enums';
+import type { REPORTABLE_ENTITY_TYPES } from '@/lib/validation/enums';
 import { blockAction, toggleMuteAction } from '../actions';
 import { ReportDialog } from './report-dialog';
 
@@ -44,7 +44,7 @@ export function SafetyControls({
   profileId: string;
   isMuted: boolean;
   /** What the report is about, when it is not the person themselves. */
-  entityType?: EntityType;
+  entityType?: (typeof REPORTABLE_ENTITY_TYPES)[number];
   entityId?: string;
 }) {
   const t = useTranslations('safety.block');

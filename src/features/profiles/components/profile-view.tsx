@@ -29,6 +29,7 @@ export function ProfileView({
   stories,
   recognitions,
   communities,
+  connections,
   ripple,
 }: {
   profile: ProfileDetail;
@@ -38,6 +39,12 @@ export function ProfileView({
   recognitions?: ReactNode;
   /** Groups this person belongs to, as far as the reader may see them. */
   communities?: ReactNode;
+  /**
+   * The owner's own connections. Rendered only on their own profile — there is
+   * no query that would answer "who is this stranger connected to", and that
+   * absence is the design rather than an omission.
+   */
+  connections?: ReactNode;
   /** What their actions led to. */
   ripple?: ReactNode;
 }) {
@@ -78,6 +85,7 @@ export function ProfileView({
       {stories}
       {recognitions}
       {communities}
+      {connections}
       {ripple}
 
       {isOwner ? (

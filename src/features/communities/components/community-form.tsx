@@ -12,7 +12,7 @@ import { IDLE_FORM_STATE } from '@/lib/forms/state';
 import {
   COMMUNITY_JOIN_POLICIES,
   COMMUNITY_TYPES,
-  VISIBILITY_LEVELS,
+  COMMUNITY_VISIBILITY_LEVELS,
   type VisibilityLevel,
 } from '@/lib/validation/enums';
 import {
@@ -143,7 +143,7 @@ export function CommunityForm({ locale }: { locale: string }) {
                 value={visibility}
                 onChange={(event) => setVisibility(event.target.value as VisibilityLevel)}
               >
-                {VISIBILITY_LEVELS.map((value) => (
+                {COMMUNITY_VISIBILITY_LEVELS.map((value) => (
                   <option key={value} value={value}>
                     {visibilityLabels(value)}
                   </option>

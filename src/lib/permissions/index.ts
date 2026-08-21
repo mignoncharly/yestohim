@@ -24,6 +24,13 @@ export type Viewer = {
   communityIds: readonly string[];
   /** Communities the viewer moderates. */
   moderatedCommunityIds: readonly string[];
+  /**
+   * People the viewer has a mutual acknowledgement with.
+   *
+   * Mirrors `are_connected()`. Empty for an anonymous visitor, which is what
+   * makes `connections` fail closed here exactly as it does in the database.
+   */
+  connectionIds: readonly string[];
 } | null;
 
 export const ANONYMOUS_VIEWER: Viewer = null;
@@ -41,6 +48,19 @@ function isMemberOf(viewer: Viewer, communityId: string | null | undefined): boo
   return viewer.communityIds.includes(communityId);
 }
 
+/**
+ * Is the viewer connected to this person?
+ *
+ * Deliberately never true for the author themselves — `isAuthor` is checked
+ * first everywhere this is used, and conflating "mine" with "a connection's"
+ * would hide a real bug the first time somebody's own content stopped
+ * appearing.
+ */
+function isConnectedTo(viewer: Viewer, profileId: string): boolean {
+  if (!viewer) return false;
+  return viewer.connectionIds.includes(profileId);
+}
+
 export function isAuthor(viewer: Viewer, authorId: string): boolean {
   return viewer?.profileId === authorId;
 }
@@ -48,9 +68,10 @@ export function isAuthor(viewer: Viewer, authorId: string): boolean {
 /**
  * Read access to authored content (Impact Stories, Recognitions, Needs).
  *
- * `connections` deliberately resolves to author-only: the connection graph does
- * not exist yet, and defaulting an unimplemented privacy level to "visible"
- * would be exactly the kind of silent leak the product cannot afford.
+ * All five visibility levels resolve to something real since Phase 21.
+ * `connections` means the people the *author* has a mutual acknowledgement
+ * with — not the viewer's own connections, which would be a different and much
+ * looser rule.
  */
 export function canViewRecord(viewer: Viewer, record: VisibleRecord): boolean {
   if (record.deletedAt) return false;
@@ -63,6 +84,7 @@ export function canViewRecord(viewer: Viewer, record: VisibleRecord): boolean {
     case 'community':
       return isMemberOf(viewer, record.communityId);
     case 'connections':
+      return isConnectedTo(viewer, record.authorId);
     case 'private':
       return false;
     default: {
@@ -101,6 +123,7 @@ export function canViewProfile(viewer: Viewer, profile: ProfileVisibility): bool
         viewer && profile.communityIds?.some((id) => viewer.communityIds.includes(id)),
       );
     case 'connections':
+      return isConnectedTo(viewer, profile.profileId);
     case 'private':
       return false;
     default: {
@@ -141,11 +164,18 @@ export function canViewRecognition(
   if (isAuthor(viewer, recognition.authorId)) return true;
   if (viewer && recognition.recipientProfileId === viewer.profileId) return true;
 
-  return (
-    recognition.status === 'published' &&
-    recognition.consentState === 'granted' &&
-    recognition.visibility === 'public'
-  );
+  if (recognition.status !== 'published' || recognition.consentState !== 'granted') {
+    return false;
+  }
+
+  // The audience is the author's, as it is for a story. The person named
+  // consented to it being visible at whatever visibility the author chose,
+  // which is why consent is checked before this and not instead of it.
+  if (recognition.visibility === 'public') return true;
+  if (recognition.visibility === 'connections') {
+    return isConnectedTo(viewer, recognition.authorId);
+  }
+  return false;
 }
 
 /**
@@ -160,6 +190,7 @@ export function canViewImpactMedia(viewer: Viewer, story: VisibleRecord): boolea
 export function toViewer(
   profileId: string | null | undefined,
   memberships: readonly Membership[] = [],
+  connectionIds: readonly string[] = [],
 ): Viewer {
   if (!profileId) return null;
   const active = memberships.filter((m) => m.state === 'active');
@@ -169,5 +200,6 @@ export function toViewer(
     moderatedCommunityIds: active
       .filter((m) => m.role === 'moderator' || m.role === 'admin')
       .map((m) => m.communityId),
+    connectionIds,
   };
 }

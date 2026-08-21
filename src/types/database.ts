@@ -18,6 +18,7 @@ import type {
   CommunityRole,
   CommunityType,
   ConsentState,
+  ConnectionStatus,
   ContributionMode,
   ContentStatus,
   EmailFrequency,
@@ -502,6 +503,18 @@ export type ActivityEventRow = {
 };
 
 /** One row of the feed, already filtered and ranked by the database. */
+/**
+ * One direction of a connection. A connection exists when both rows do.
+ *
+ * There is deliberately no status column: a half-acknowledged connection is
+ * the absence of the second row, not a state on the first.
+ */
+export type ConnectionAcknowledgementRow = {
+  from_profile_id: string;
+  to_profile_id: string;
+  created_at: string;
+};
+
 /** Content awaiting a screening pass. Trigger-written, service-role-drained. */
 export type ScreeningQueueRow = {
   id: string;
@@ -749,6 +762,11 @@ export interface Database {
         InsertOf<ModerationCaseRow, 'entity_type' | 'entity_id' | 'reason'>,
         UpdateOf<ModerationCaseRow>,
         [Relationship<'moderation_cases_reported_by_fkey', 'reported_by', 'profiles'>]
+      >;
+      connection_acknowledgements: TableDefinition<
+        ConnectionAcknowledgementRow,
+        InsertOf<ConnectionAcknowledgementRow, 'from_profile_id' | 'to_profile_id'>,
+        UpdateOf<ConnectionAcknowledgementRow>
       >;
       screening_queue: TableDefinition<
         ScreeningQueueRow,
@@ -1134,6 +1152,23 @@ export interface Database {
       service_health: {
         Args: { p_days?: number };
         Returns: { service: string; kind: string; incidents: number; last_seen: string }[];
+      };
+      /**
+       * Phase 21. `my_connections` and `pending_acknowledgements` take no
+       * argument, which is the design: there is no way to ask about somebody
+       * else's connections, because a readable connection list is a follower
+       * list with a different word on it.
+       */
+      may_acknowledge_connection: { Args: { p_other_id: string }; Returns: boolean };
+      are_connected: { Args: { p_a: string; p_b: string }; Returns: boolean };
+      connection_status: { Args: { p_other_id: string }; Returns: ConnectionStatus };
+      my_connections: {
+        Args: Record<string, never>;
+        Returns: { profile_id: string; connected_since: string }[];
+      };
+      pending_acknowledgements: {
+        Args: Record<string, never>;
+        Returns: { profile_id: string; acknowledged_at: string }[];
       };
     };
     Enums: {

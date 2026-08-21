@@ -12,6 +12,8 @@ import { RecognitionList } from '@/features/impact/components/recognition-list';
 import { listImpactsByAuthorPage, listRecognitionsFor } from '@/features/impact/queries';
 import { Card } from '@/components/ui/card';
 import { SafetyControls } from '@/features/safety/components/safety-controls';
+import { ConnectionControl } from '@/features/connections/components/connection-control';
+import { getConnectionStatus } from '@/features/connections/queries';
 import { TrustSignals } from '@/features/safety/components/trust-signals';
 import { hasMuted, listTrustSignals } from '@/features/safety/queries';
 import { FootprintPanel } from '@/features/footprint/components/footprint-panel';
@@ -70,6 +72,7 @@ export default async function PersonPage({ params, searchParams }: PersonPagePro
     signals,
     footprint,
     muted,
+    connectionStatus,
     communities,
     personRipple,
     t,
@@ -82,6 +85,7 @@ export default async function PersonPage({ params, searchParams }: PersonPagePro
     listTrustSignals(parsed.data),
     getFootprint(parsed.data),
     hasMuted(parsed.data),
+    getConnectionStatus(parsed.data),
     listMembershipsOf(parsed.data),
     getPersonRipple(parsed.data),
     getTranslations({ locale, namespace: 'profile.sections' }),
@@ -154,6 +158,22 @@ export default async function PersonPage({ params, searchParams }: PersonPagePro
         ) : null
       }
     />
+
+      {/* Above the safety controls and visually separate from them, because
+          "we know each other" and "this person is a problem" are opposite
+          statements and should not read as one row of options.
+
+          It renders nothing at all unless the two have been through something
+          together — there is no greyed-out version and nothing to request. */}
+      {viewer && !isOwner ? (
+        <div className="border-t border-border-subtle pt-6">
+          <ConnectionControl
+            locale={locale}
+            profileId={profile.id}
+            status={connectionStatus}
+          />
+        </div>
+      ) : null}
 
       {/* Quiet, and at the bottom. A report or block control competing for
           attention with the profile teaches people to reach for it. */}

@@ -9,7 +9,7 @@ import { Dialog } from '@/components/ui/dialog';
 import { Field } from '@/components/ui/field';
 import { Select, Textarea } from '@/components/ui/input';
 import { IDLE_FORM_STATE } from '@/lib/forms/state';
-import { REPORT_REASONS, type EntityType } from '@/lib/validation/enums';
+import { REPORT_REASONS, type REPORTABLE_ENTITY_TYPES } from '@/lib/validation/enums';
 import { reportAction } from '../actions';
 
 /**
@@ -30,7 +30,7 @@ export function ReportDialog({
   entityId,
 }: {
   locale: string;
-  entityType: EntityType;
+  entityType: (typeof REPORTABLE_ENTITY_TYPES)[number];
   entityId: string;
 }) {
   const t = useTranslations('safety.report');

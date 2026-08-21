@@ -8,7 +8,11 @@ import { routing } from '@/lib/i18n/routing';
 import { createClient } from '@/lib/supabase/server';
 import { formError, formSuccess, fromZodError, type FormState } from '@/lib/forms/state';
 import { localeParamSchema, uuidSchema } from '@/lib/validation/common';
-import { entityTypeSchema, reportReasonSchema, type Locale } from '@/lib/validation/enums';
+import {
+  REPORTABLE_ENTITY_TYPES,
+  reportReasonSchema,
+  type Locale,
+} from '@/lib/validation/enums';
 import { z } from 'zod';
 
 /**
@@ -27,7 +31,10 @@ function localeFrom(form: FormData): Locale {
 }
 
 const reportSchema = z.object({
-  entityType: entityTypeSchema,
+  // Six of the eight, because those are the six a moderator can be shown.
+  // Accepting a report the queue cannot render is a promise that a person will
+  // look, made to somebody who will then be shown nothing.
+  entityType: z.enum(REPORTABLE_ENTITY_TYPES),
   entityId: uuidSchema,
   reason: reportReasonSchema,
   details: z.string().trim().max(2_000).optional(),

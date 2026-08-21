@@ -16,6 +16,11 @@ Audited against commit `aa57dd3` plus the working tree, on 2026-08-20.
 
 # Part 1 — Audit
 
+> **Read this part in the past tense.** It is the state of the codebase on
+> 2026-08-20, before Phases 16–21 ran, and it is kept unedited because a plan that
+> quietly rewrites the problem it solved cannot be checked. Every finding below is
+> closed; the "Now" column above says by what, and Part 2 says how.
+
 ## Verification actually performed
 
 Every test command in the repository was executed. Results:
@@ -35,23 +40,29 @@ things a green run does not tell you.
 
 ## Status per phase
 
-| Phase | Title | Status |
-|---:|---|---|
-| 1 | Product, architecture & engineering foundation | **Gaps** — no CI, no environment docs, no domain-vocabulary doc |
-| 2 | Identity, onboarding, profile & location | **Met** |
-| 3 | Impact Stories, Recognition & confirmation | **Gaps** — `connections` reserved, not built |
-| 4 | Needs, Help workflow & scoped conversations | **Met** |
-| 5 | Feed, Discover, reactions & local discovery | **Gaps** — dead sections, no search, community events dropped |
-| 6 | Communities & Invisible Heroes | **Met** |
-| 7 | Replication, Impact Chain & Ripple | **Met** |
-| 8 | Notifications, PWA, sharing & public SEO | **Defects** — email/push deliver nothing; sitemap/noindex conflict |
-| 9 | Trust, moderation, privacy & human reputation | **Defects** — mute inert, no block/mute UI, age gate broken |
-| 10 | MVP hardening, analytics, closed beta & validation | **Gaps** — no search, replication untested in browser |
-| 11 | AI Impact Assistant & AI matching | **Met** |
-| 13 | Impact Graph, Impact Footprint & Year of Impact | **Met** |
-| 12, 14, 15 | — | Deferred by decision |
+The middle column is the finding from the audit that opened this document. The right
+column is what closed it. Nothing in this table is still open — where a row is closed by
+a decision rather than by code, the decision is written down and linked.
+
+| Phase | Title | Audit finding | Now |
+|---:|---|---|---|
+| 1 | Product, architecture & engineering foundation | No CI, no environment docs, no domain-vocabulary doc | **Closed** — Phase 17 (CI), Phase 20 (`docs/environments.md`, `docs/domain-vocabulary.md`) |
+| 2 | Identity, onboarding, profile & location | Met | **Met** |
+| 3 | Impact Stories, Recognition & confirmation | `connections` reserved, not built | **Closed** — Phase 21 built the graph; see `docs/connections.md` |
+| 4 | Needs, Help workflow & scoped conversations | Met | **Met** |
+| 5 | Feed, Discover, reactions & local discovery | Dead sections, no search, community events dropped | **Closed** — Phase 18 (search, sections), Phase 21 (events removed with the Phase 12 seams) |
+| 6 | Communities & Invisible Heroes | Met | **Met** |
+| 7 | Replication, Impact Chain & Ripple | Met | **Met** |
+| 8 | Notifications, PWA, sharing & public SEO | Email/push deliver nothing; sitemap/noindex conflict | **Closed** — Phase 16 (indexing), Phase 19 (delivery) |
+| 9 | Trust, moderation, privacy & human reputation | Mute inert, no block/mute UI, age gate broken | **Closed** — Phase 16 |
+| 10 | MVP hardening, analytics, closed beta & validation | No search, replication untested in browser | **Closed as software** — Phase 18, Phase 17. Its *exit gate* is deliberately still open: it can only be answered by real beta behaviour, which is the condition below for reopening 12, 14 and 15. |
+| 11 | AI Impact Assistant & AI matching | Met | **Met** |
+| 13 | Impact Graph, Impact Footprint & Year of Impact | Met | **Met** |
+| 12, 14, 15 | Organizations · Business model · Public expansion | Not started | **Deferred by decision** — see Phase 21 §3 |
 
 ## Defects — reachable by a real person today
+
+*All six were closed in Phase 16 and are covered by tests. Kept as written.*
 
 ### 1. Nobody can satisfy the age gate
 
@@ -153,6 +164,9 @@ A pattern worth naming separately: several features were built correctly, tested
 never wired into the surface that was supposed to display them. The placeholder copy
 still says "arrives in the next phase" — for phases that arrived.
 
+*Every item below is now connected: Phase 18 took the first seven, Phase 21 the last
+one. No `PendingSection` remains anywhere in the codebase.*
+
 - **Profile promises Communities and Ripple.** `ProfileView` renders two
   `PendingSection` cards for features that exist (`community_members` since Phase 6,
   `person_ripple()` since Phase 7 — already queried by the footprint feature).
@@ -190,6 +204,7 @@ still says "arrives in the next phase" — for phases that arrived.
 - **The fifth privacy mode is reserved, not implemented.** `connections` is enforced
   owner-only by every policy (the safe failure) and offered by no form, so nothing is
   misleading today — but four of five modes are usable. This needs a decision, not a fix.
+  *(Decided in Phase 21: built. See below.)*
 
 ## Security, delivery and documentation
 
@@ -197,6 +212,14 @@ The security work that was done is genuinely good: RLS on all 34 tables, every
 `security definer` function pinned with `set search_path = ''`, every view
 `security_invoker`, MIME allowlists mirrored in app and Storage, server-generated
 object paths, 60-second signed URLs. What is missing sits at the edges.
+
+*Closed since: CSP with a per-request nonce and CI in Phase 17; the policy suite made
+to fail loudly and the empty test project removed in Phase 17; the four missing files
+written in Phases 17 and 20; retention scheduled with `pg_cron` and screening moved to
+a queue in Phase 19; the two unvalidated secrets pulled into the environment layer and
+the legal surface — terms, privacy, retention, subprocessors, Impressum — written in
+Phase 20; screening extended to community text, profile bios and recognitions in Phase 20. The
+working tree is now committed per phase.*
 
 - **No Content-Security-Policy.** `next.config.ts:34` sets nosniff, DENY, referrer
   policy, permissions policy and HSTS, then defers CSP because the third-party origin
@@ -240,13 +263,16 @@ object paths, 60-second signed URLs. What is missing sits at the edges.
 
 ## What the test suite does not prove
 
-| Layer | Result | Not covered |
-|---|---|---|
-| Unit | 191 / 191 | The TypeScript ↔ PostgreSQL enum mirror. `moderation_source` is absent from both the mirror and the test meant to guard it. |
-| Policy | skipped | Everything. Twelve suites, no reachable server, exits 0. Not part of `verify`. |
-| Live | 11 / 11 | Real signup semantics: every suite grants `age_confirmed_at` with the service role first. |
-| Browser | 22 / 22 | Replication — named in `loop.spec.ts`'s own header comment, never asserted. Also sign-up through the form, onboarding, community create/join, notifications. |
-| Build | clean | Nothing. |
+| Layer | Result then | Not covered then | Result now |
+|---|---|---|---|
+| Unit | 191 / 191 | The TypeScript ↔ PostgreSQL enum mirror. `moderation_source` is absent from both the mirror and the test meant to guard it. | 366 / 366 — `enums.test.ts` reads the enums out of the migrations, so the mirror cannot silently drift |
+| Policy | skipped | Everything. Twelve suites, no reachable server, exits 0. Not part of `verify`. | 17 suites, run against a real PostgreSQL, and `db:test` now fails on a failing check instead of exiting 0 |
+| Live | 11 / 11 | Real signup semantics: every suite grants `age_confirmed_at` with the service role first. | 13 suites; real sign-up is asserted through the browser instead, which is where it actually happens |
+| Browser | 22 / 22 | Replication — named in `loop.spec.ts`'s own header comment, never asserted. Also sign-up through the form, onboarding, community create/join, notifications. | 88 tests, replication included, plus an axe pass over every route |
+| Build | clean | Nothing. | clean |
+
+What no suite proves, and no suite can: whether people walk the loop. That is the
+Phase 10 exit gate, and it is the one thing deliberately still open.
 
 ---
 
@@ -410,26 +436,109 @@ do not share a database.
 
 ---
 
-## PHASE 21 — Decisions: the two open questions, answered deliberately
+## PHASE 21 — Decisions: answered
 
-**Objective:** small phase. Its purpose is to stop two things from staying ambiguous by
-default.
+**Status: done.** Every item below is a decision that has been made and implemented,
+not an option still open. This section is the record of what was decided and why.
 
-- **Connections.** Either build the graph — mutual acknowledgement between people who
-  have actually helped each other, never a follower count — and make the fifth privacy
-  mode selectable, or remove it from the vocabulary and record why. The product's own
-  principle is communities before followers, which argues for deriving connections from
-  completed help rather than from a follow button.
-- **The Phase 12 seams.** Communities show Initiatives and Upcoming activities as
-  pending. While Phase 12 stays deferred, decide whether those sections say so or
-  disappear; a permanently pending section reads as an unfinished product rather than a
-  deferred one.
-- Re-read Phase 10's exit gate against real beta behaviour, and only then decide whether
-  phases 12, 14 and 15 are re-opened. The roadmap is explicit that the software working
-  is not evidence that the loop works.
+### 1. Connections — built
 
-**Exit gate.** No enum value, screen section or roadmap phase is in an undecided state.
-Every deferral in the codebase is a written decision rather than an unfinished task.
+A connection is **two people who have actually helped each other, and who have both
+said so.** Not a follow.
+
+- **Eligibility is earned, never requested.** A completed help offer, a live
+  recognition, or a named beneficiary link between the two people. The insert policy
+  calls `may_acknowledge_connection()`, so there is no eligibility check in application
+  code to forget and nothing to ask for.
+- **Mutual or nothing.** One acknowledgement is a row nobody else can act on. The
+  connection exists when the second arrives, and ends when either is withdrawn, either
+  blocks the other, or either account stops being active.
+- **The fifth privacy mode is real.** `can_read_profile`, `impact_is_readable`, the
+  `needs` and `recognitions` policies and the moderation reporter check each gained the
+  same branch. `activity_feed` and `needs_public` inherit it.
+- **No follower mechanic**, enforced structurally rather than promised: no column
+  counts connections, no table is named for following, and `my_connections()` takes no
+  argument so there is no way to ask about somebody else's. The feed's relevance
+  expression cannot see connections at all.
+- **A community cannot be connections-visible.** Its audience is its membership; "my
+  connections" is not a coherent audience for a group that outlives whoever created it.
+  A check constraint enforces it.
+
+`docs/connections.md` is the full argument. `supabase/tests/B4_connections.sql` holds
+it to all of the above, including the structural claims.
+
+### 2. The Phase 12 seams — removed
+
+Communities showed Initiatives and Upcoming activities as cards saying they arrive in a
+later phase. They stood there for four phases.
+
+**They are gone.** Not reworded, not collapsed, not marked "coming soon" — removed,
+along with their translation keys. The community page has five sections and reads as
+deliberately scoped rather than half-finished. A person who has never read this document
+has no way to tell a deferred feature from an abandoned one, and a permanently pending
+card tells them the wrong thing.
+
+The concepts stay here, in the roadmap, where a deferral belongs.
+
+### 3. Phases 12, 14 and 15 — deferred, and staying deferred
+
+Not cancelled. Not started. **Deferred**, deliberately, and this is the written
+decision that the exit gate asks for.
+
+| Phase | | Why it stays closed |
+|---|---|---|
+| 12 | Organizations, municipalities and civic micro-actions | A municipality posting one-hour tasks only means something if neighbours are already answering each other. Initiatives and Upcoming activities belong here. |
+| 14 | Business model, SaaS for organizations, Open Impact Data | Monetising a loop nobody has been shown to walk is monetising an assumption. The aggregated-data layer needs enough real activity to anonymise honestly. |
+| 15 | Public expansion and native mobile | Opening the doors wider multiplies whatever is already happening — including nothing. The PWA is installable and the product is mobile-first; a native app buys reach, not evidence. |
+
+**The condition for reopening is evidence, not readiness.** Phases 16 to 20 finished
+the software; that is not the same fact.
+
+> Working software is not evidence that the core product loop works.
+
+Before any of the three is reopened, Phase 10's exit gate is re-read against **real beta
+behaviour**, and the question is whether people actually perform the loop:
+
+> Need → Help → Impact → Recognition → Replication / Ripple
+
+Not whether each step is implemented — every step has been implemented and tested since
+Phase 7. Whether strangers who owe each other nothing actually walk it. The staff
+metrics page counts exactly these stages and refuses to print a percentage below ten,
+which is the guard against reading product-market fit into four requests because three
+of them went well.
+
+Until that has been read against real people, no implementation work starts on 12, 14
+or 15 — and specifically not because the phases before them are technically complete.
+
+### 4. The last ambiguous enum
+
+The gate says *no enum remains ambiguously "pending"*, and one did.
+
+`entity_type` carries eight values. `file_report` accepted all eight. The moderation
+queue — `moderation_case_subject` — renders six. A report about a `comment` or a
+`community_member` therefore opened a case that showed a moderator *"this content no
+longer exists"* over content that had never existed. That is the defect Phase 16 closed
+for communities and offers, surviving in the two values nobody writes.
+
+The decision, recorded in the migration and mirrored in `REPORTABLE_ENTITY_TYPES`:
+
+* **`comment` is vestigial.** This product has no comments. Conversations are
+  `need_messages`, scoped to one offer between two people, and deliberately never
+  machine-read. Nothing writes this value and nothing will under the current design.
+* **`community_member` is not a reportable thing.** A membership is not content. A
+  person is, and reporting somebody in a community is reporting the person, which
+  `profile` already covers.
+
+Neither value is dropped — PostgreSQL cannot remove an enum member without rewriting
+the type and every column using it, and that risk on a live database is out of all
+proportion to two unused labels. What changed is that they can no longer be *submitted*:
+`file_report` raises, the server action's schema refuses them, and the two components
+that pass an entity type are typed to the six. `tests/unit/enums.test.ts` reads the
+guard out of the SQL rather than restating it, so the two lists cannot drift apart.
+
+**Exit gate — met.** No enum value, screen section or roadmap phase is in an undecided
+state. Every deferral in the codebase is a written decision rather than an unfinished
+task.
 
 ---
 

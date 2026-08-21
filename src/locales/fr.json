@@ -167,7 +167,7 @@
     "visibility": {
       "public": "Public",
       "community": "Communauté",
-      "connections": "Relations",
+      "connections": "Les personnes que je connais ici",
       "private": "Privé"
     },
     "beneficiaryDisclosure": {
@@ -756,7 +756,7 @@
     "visibilityExplainer": {
       "public": "Tout le monde peut lire ceci, même sans être connecté.",
       "community": "Seuls les membres de la communauté choisie peuvent lire ceci.",
-      "connections": "Prévu pour le jour où les relations existeront. En attendant, cela se comporte comme privé.",
+      "connections": "Uniquement les personnes avec qui vous avez traversé quelque chose et que vous avez toutes deux reconnues. Pas des abonnés — on ne peut pas le demander.",
       "private": "Toi seul peux lire ceci."
     },
     "fields": {
@@ -935,7 +935,7 @@
     "visibilityExplainer": {
       "public": "Tout le monde peut lire cette demande, même sans être connecté.",
       "community": "Seuls les membres de la communauté choisie peuvent lire ceci.",
-      "connections": "Prévu pour le jour où les relations existeront. En attendant, cela se comporte comme privé.",
+      "connections": "Uniquement les personnes avec qui vous avez traversé quelque chose et que vous avez toutes deux reconnues. Moins de regards, donc moins de gens qui pourraient répondre.",
       "private": "Toi seul vois ceci. Personne ne pourra proposer son aide."
     },
     "fields": {
@@ -1116,11 +1116,7 @@
       "storiesEmpty": "Rien de documenté pour l'instant.",
       "members": "Membres",
       "membersHidden": "La liste des membres est visible par les membres.",
-      "requests": "En attente de rejoindre",
-      "initiatives": "Initiatives",
-      "initiativesPending": "Des efforts menés ensemble dans la durée, plutôt que des actions ponctuelles. Arrive dans une phase ultérieure.",
-      "activities": "Activités à venir",
-      "activitiesPending": "Des dates auxquelles on peut simplement venir. Arrive dans une phase ultérieure."
+      "requests": "En attente de rejoindre"
     },
     "impact": {
       "title": "Ce que cette communauté a fait",
@@ -1158,8 +1154,6 @@
       "pending": "Création…",
       "visibilityExplainer": {
         "public": "Tout le monde peut trouver et lire cette communauté.",
-        "community": "Seuls les membres la voient. Elle n'apparaît dans aucune liste pour les autres.",
-        "connections": "Prévu pour le jour où les relations existeront. En attendant, cela se comporte comme « membres seulement ».",
         "private": "Seuls les membres la voient."
       }
     },
@@ -1685,6 +1679,44 @@
       "titleWithPlace": "Près de {place}",
       "hint": "Ville et région seulement. Jamais une distance.",
       "all": "Toutes les demandes"
+    }
+  },
+  "connections": {
+    "title": "Des personnes avec qui vous avez traversé quelque chose",
+    "hint": "Deux personnes qui se sont réellement aidées et qui l’ont toutes deux dit. Personne ne les compte, et personne d’autre ne voit cette liste.",
+    "empty": "Rien encore. Cela se remplit quand une aide donnée ou reçue est terminée et que vous dites tous les deux vous connaître.",
+    "someone": "Quelqu’un",
+    "pending": "Un instant…",
+    "acknowledged": "Noté. Cela devient un lien quand l’autre personne en dit autant.",
+    "withdrawn": "Retiré. Ce que vous partagiez seulement avec vos liens ne lui est plus accessible.",
+    "status": {
+      "none": "Rien entre vous pour l’instant",
+      "eligible": "Vous avez traversé quelque chose ensemble",
+      "awaiting_them": "En attente de l’autre personne",
+      "awaiting_you": "En attente de vous",
+      "connected": "Liés"
+    },
+    "action": {
+      "none": "Rien entre vous pour l’instant",
+      "eligible": "Nous nous connaissons",
+      "awaiting_them": "Finalement non",
+      "awaiting_you": "Nous nous connaissons",
+      "connected": "Mettre fin à ce lien"
+    },
+    "hintByStatus": {
+      "none": "",
+      "eligible": "Vous vous êtes aidés. Le dire permet à cette personne de voir ce que vous ne partagez qu’avec vos liens.",
+      "awaiting_them": "Vous l’avez dit. Rien ne se passe tant que l’autre ne le dit pas — on ne la relance pas.",
+      "awaiting_you": "Cette personne l’a dit. Le dire à votre tour en fait un lien.",
+      "connected": "Vous pouvez y mettre fin à tout moment. L’autre personne n’en est pas informée."
+    },
+    "waiting": {
+      "title": "En attente d’une réponse",
+      "hint": "Des personnes avec qui vous avez travaillé et qui ont dit vous connaître. Ne rien faire est une réponse parfaitement valable, et personne n’en est informé."
+    },
+    "errors": {
+      "notEligible": "Ce n’est possible qu’avec quelqu’un avec qui vous avez réellement traversé quelque chose.",
+      "failed": "Cela n’a pas fonctionné. Veuillez réessayer."
     }
   }
 }

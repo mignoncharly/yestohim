@@ -167,7 +167,7 @@
     "visibility": {
       "public": "Public",
       "community": "Community",
-      "connections": "Connections",
+      "connections": "People I know here",
       "private": "Private"
     },
     "beneficiaryDisclosure": {
@@ -756,7 +756,7 @@
     "visibilityExplainer": {
       "public": "Anyone can read this, including people who are not signed in.",
       "community": "Only members of the community you choose can read this.",
-      "connections": "Reserved for when connections exist. For now this behaves as private.",
+      "connections": "Only people you have been through something with and both acknowledged. Not followers — there is no way to ask for this.",
       "private": "Only you can read this."
     },
     "fields": {
@@ -935,7 +935,7 @@
     "visibilityExplainer": {
       "public": "Anyone can read this request, including people who are not signed in.",
       "community": "Only members of the community you choose can read this.",
-      "connections": "Reserved for when connections exist. For now this behaves as private.",
+      "connections": "Only people you have been through something with and both acknowledged. Fewer eyes, so fewer people who could answer.",
       "private": "Only you can see this. Nobody will be able to offer help."
     },
     "fields": {
@@ -1116,11 +1116,7 @@
       "storiesEmpty": "Nothing documented yet.",
       "members": "Members",
       "membersHidden": "The member list is visible to members.",
-      "requests": "Waiting to join",
-      "initiatives": "Initiatives",
-      "initiativesPending": "Ongoing efforts a community runs together, rather than one-off actions. Arrives in a later phase.",
-      "activities": "Upcoming activities",
-      "activitiesPending": "Dates people can turn up to. Arrives in a later phase."
+      "requests": "Waiting to join"
     },
     "impact": {
       "title": "What this community has done",
@@ -1158,8 +1154,6 @@
       "pending": "Creating…",
       "visibilityExplainer": {
         "public": "Anyone can find and read this community.",
-        "community": "Only members can see it. It will not appear in listings for anyone else.",
-        "connections": "Reserved for when connections exist. For now this behaves as members-only.",
         "private": "Only members can see it."
       }
     },
@@ -1685,6 +1679,44 @@
       "titleWithPlace": "Near {place}",
       "hint": "City and region only. Never a distance.",
       "all": "All requests"
+    }
+  },
+  "connections": {
+    "title": "People you have been through something with",
+    "hint": "Two people who have actually helped each other, and have both said so. Nobody counts these, and nobody else can see this list.",
+    "empty": "Nothing here yet. This fills up when help you gave or received is finished and you both say you know each other.",
+    "someone": "Someone",
+    "pending": "Working…",
+    "acknowledged": "Noted. It becomes a connection when they say the same.",
+    "withdrawn": "Withdrawn. Anything you shared with connections only is no longer theirs to read.",
+    "status": {
+      "none": "Nothing between you yet",
+      "eligible": "You have been through something together",
+      "awaiting_them": "Waiting for them",
+      "awaiting_you": "Waiting for you",
+      "connected": "Connected"
+    },
+    "action": {
+      "none": "Nothing between you yet",
+      "eligible": "We know each other",
+      "awaiting_them": "Take it back",
+      "awaiting_you": "We know each other",
+      "connected": "End this connection"
+    },
+    "hintByStatus": {
+      "none": "",
+      "eligible": "You helped each other. Saying so lets them see anything you share with connections only.",
+      "awaiting_them": "You have said so. Nothing happens until they do — they are not chased about it.",
+      "awaiting_you": "They have said so. Saying it back makes it a connection.",
+      "connected": "You can end this at any time. They are not told."
+    },
+    "waiting": {
+      "title": "Waiting for an answer",
+      "hint": "People you have worked with who have said they know you. Ignoring one is a perfectly good answer, and they are not told either way."
+    },
+    "errors": {
+      "notEligible": "You can only do this with somebody you have actually been through something with.",
+      "failed": "That did not work. Please try again."
     }
   }
 }

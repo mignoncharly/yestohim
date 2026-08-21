@@ -47,12 +47,19 @@ Everything else is vocabulary about these.
 |---|---|
 | `public` | Anyone, signed in or not. Indexable. |
 | `community` | Members of the community it belongs to. |
-| `connections` | **Reserved.** The connection graph does not exist, so every policy treats this as owner-only and no form offers it. Phase 21 decides whether it is built or removed. |
+| `connections` | The people the **author** has a mutual acknowledgement with. Not the reader's connections, which would be a looser rule. |
 | `private` | The author. |
 
-Reserved from day one on purpose: Impact Stories need all five privacy modes,
-and retro-fitting an enum value into live policies is a migration risk nobody
-should take under pressure.
+All five are usable. `connections` was reserved for four phases with every
+policy treating it as owner-only — the safe failure — and Phase 21 built the
+graph behind it. Reserving the value from day one turned out to be the right
+call: retro-fitting an enum value into live policies is a migration risk nobody
+should take under pressure, and the eventual change was six read paths gaining
+one branch each.
+
+A **community** cannot be connections-visible, and a check constraint enforces
+it. Its audience is its membership; "my connections" is not a coherent audience
+for a group that outlives whoever created it.
 
 ### `beneficiary_disclosure`
 
@@ -210,6 +217,27 @@ be worth nothing.
 
 ---
 
+## Connections
+
+Not a PostgreSQL enum — `connection_status` is derived, computed by a function
+from two people's history, and storing it would create a second place for it to
+be wrong.
+
+`none` · `eligible` · `awaiting_them` · `awaiting_you` · `connected`
+
+A connection is **two people who have actually helped each other and have both
+said so.** Eligibility is earned by a completed help offer, a live recognition
+or a named beneficiary link; the connection forms on the second acknowledgement
+and ends when either is withdrawn, either blocks the other, or either account
+stops being active.
+
+It is not following, and three of the reasons are structural rather than
+stated: nothing counts these rows, no table is named for following, and
+`my_connections()` takes no argument so there is no way to ask about somebody
+else's. `docs/connections.md` has the full argument.
+
+---
+
 ## Safety
 
 `report_reason`: `spam` · `harassment` · `scam` · `privacy_violation` ·
@@ -267,9 +295,14 @@ type-safe.
 Worth writing down, because the way a vocabulary rots is by acquiring one of
 these for reasons that seem good at the time:
 
-**follower** · **score** · **rank** · **level** · **points** · **streak** ·
-**badge** · **top** · **trending** · **verified** (as a status) ·
-**influencer** · **karma**
+**follower** · **following** · **connection count** · **score** · **rank** ·
+**level** · **points** · **streak** · **badge** · **top** · **trending** ·
+**verified** (as a status) · **influencer** · **karma**
+
+The middle two were added in Phase 21, when the connection graph was built.
+That is the phase in which a `connections_count` column would have felt most
+natural to add, which is exactly why `supabase/tests/B4_connections.sql` checks
+the catalogue for one.
 
 `supabase/tests/80_trust_safety.sql` checks the catalogue for several of these
 structurally — against the schema, not against behaviour — because a

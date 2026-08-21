@@ -167,7 +167,7 @@
     "visibility": {
       "public": "Öffentlich",
       "community": "Gemeinschaft",
-      "connections": "Verbindungen",
+      "connections": "Menschen, die ich hier kenne",
       "private": "Privat"
     },
     "beneficiaryDisclosure": {
@@ -756,7 +756,7 @@
     "visibilityExplainer": {
       "public": "Alle können das lesen, auch ohne Anmeldung.",
       "community": "Nur Mitglieder der gewählten Gemeinschaft können das lesen.",
-      "connections": "Vorgesehen, sobald es Verbindungen gibt. Bis dahin verhält es sich wie privat.",
+      "connections": "Nur Menschen, mit denen du etwas durchgemacht hast und die ihr beide bestätigt habt. Keine Follower — man kann darum nicht bitten.",
       "private": "Nur du kannst das lesen."
     },
     "fields": {
@@ -935,7 +935,7 @@
     "visibilityExplainer": {
       "public": "Alle können diese Anfrage lesen, auch ohne Anmeldung.",
       "community": "Nur Mitglieder der gewählten Gemeinschaft können das lesen.",
-      "connections": "Vorgesehen, sobald es Verbindungen gibt. Bis dahin verhält es sich wie privat.",
+      "connections": "Nur Menschen, mit denen du etwas durchgemacht hast und die ihr beide bestätigt habt. Weniger Augen, also weniger Menschen, die antworten könnten.",
       "private": "Nur du siehst das. Niemand kann Hilfe anbieten."
     },
     "fields": {
@@ -1116,11 +1116,7 @@
       "storiesEmpty": "Noch nichts festgehalten.",
       "members": "Mitglieder",
       "membersHidden": "Die Mitgliederliste sehen nur Mitglieder.",
-      "requests": "Warten auf Beitritt",
-      "initiatives": "Initiativen",
-      "initiativesPending": "Fortlaufende Vorhaben einer Gemeinschaft statt einzelner Taten. Kommt in einer späteren Phase.",
-      "activities": "Kommende Aktivitäten",
-      "activitiesPending": "Termine, zu denen man einfach kommen kann. Kommt in einer späteren Phase."
+      "requests": "Warten auf Beitritt"
     },
     "impact": {
       "title": "Was diese Gemeinschaft getan hat",
@@ -1158,8 +1154,6 @@
       "pending": "Wird angelegt…",
       "visibilityExplainer": {
         "public": "Alle können diese Gemeinschaft finden und lesen.",
-        "community": "Nur Mitglieder sehen sie. Für alle anderen taucht sie in keiner Liste auf.",
-        "connections": "Vorgesehen, sobald es Verbindungen gibt. Bis dahin verhält es sich wie „nur Mitglieder“.",
         "private": "Nur Mitglieder sehen sie."
       }
     },
@@ -1685,6 +1679,44 @@
       "titleWithPlace": "In der Nähe von {place}",
       "hint": "Nur Stadt und Region. Nie eine Entfernung.",
       "all": "Alle Anfragen"
+    }
+  },
+  "connections": {
+    "title": "Menschen, mit denen du etwas durchgemacht hast",
+    "hint": "Zwei Menschen, die einander tatsächlich geholfen haben und das beide bestätigt haben. Niemand zählt das, und niemand sonst sieht diese Liste.",
+    "empty": "Noch nichts. Das füllt sich, wenn Hilfe, die du gegeben oder bekommen hast, abgeschlossen ist und ihr beide sagt, dass ihr euch kennt.",
+    "someone": "Jemand",
+    "pending": "Einen Moment…",
+    "acknowledged": "Notiert. Eine Verbindung wird daraus, wenn die andere Person dasselbe sagt.",
+    "withdrawn": "Zurückgezogen. Was du nur mit Verbundenen geteilt hast, kann die Person nicht mehr lesen.",
+    "status": {
+      "none": "Noch nichts zwischen euch",
+      "eligible": "Ihr habt etwas zusammen durchgemacht",
+      "awaiting_them": "Wartet auf die andere Person",
+      "awaiting_you": "Wartet auf dich",
+      "connected": "Verbunden"
+    },
+    "action": {
+      "none": "Noch nichts zwischen euch",
+      "eligible": "Wir kennen uns",
+      "awaiting_them": "Doch nicht",
+      "awaiting_you": "Wir kennen uns",
+      "connected": "Verbindung beenden"
+    },
+    "hintByStatus": {
+      "none": "",
+      "eligible": "Ihr habt einander geholfen. Das zu bestätigen erlaubt der Person, alles zu sehen, was du nur mit Verbundenen teilst.",
+      "awaiting_them": "Du hast es gesagt. Es passiert nichts, bis die andere Person es auch sagt — sie wird nicht daran erinnert.",
+      "awaiting_you": "Die Person hat es gesagt. Wenn du es auch sagst, wird eine Verbindung daraus.",
+      "connected": "Du kannst das jederzeit beenden. Die andere Person erfährt es nicht."
+    },
+    "waiting": {
+      "title": "Wartet auf eine Antwort",
+      "hint": "Menschen, mit denen du zusammengearbeitet hast und die gesagt haben, dass sie dich kennen. Nichts zu tun ist eine völlig gute Antwort, und niemand erfährt davon."
+    },
+    "errors": {
+      "notEligible": "Das geht nur mit jemandem, mit dem du tatsächlich etwas durchgemacht hast.",
+      "failed": "Das hat nicht geklappt. Bitte versuch es noch einmal."
     }
   }
 }

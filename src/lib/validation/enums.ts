@@ -23,13 +23,55 @@ export type Locale = (typeof LOCALES)[number];
 /**
  * Visibility of a piece of content.
  *
- * `connections` is reserved: the connection graph does not exist yet, so
- * database policies currently treat it as owner-only. It is part of the
- * vocabulary from day one because Impact Stories (Phase 3) require all five
- * privacy modes and retro-fitting an enum value is a migration risk.
+ * All five are usable. `connections` was reserved for four phases with the
+ * policies treating it as owner-only; Phase 21 built the graph and made it
+ * real — see `CONNECTION_STATUSES` below and `docs/connections.md`.
+ *
+ * The audience for `connections` is the people the *author* has a mutual
+ * acknowledgement with, and those are earned by a completed interaction rather
+ * than requested. There is no following here and nothing counts them.
  */
 export const VISIBILITY_LEVELS = ['public', 'community', 'connections', 'private'] as const;
 export type VisibilityLevel = (typeof VISIBILITY_LEVELS)[number];
+
+/**
+ * The audiences a *community* can have.
+ *
+ * Deliberately not all five. `connections` is incoherent for a group that has
+ * its own membership and outlives whoever created it — whose connections would
+ * it be? — and `community` would mean "visible to its own members", which is
+ * what `private` already says here.
+ *
+ * A check constraint on `communities` enforces the first exclusion, because a
+ * dropdown is not where invariants live. This list is what the form offers.
+ */
+export const COMMUNITY_VISIBILITY_LEVELS = ['public', 'private'] as const satisfies readonly VisibilityLevel[];
+
+/**
+ * Where one person stands with another.
+ *
+ * Not a PostgreSQL enum, deliberately: it is a *derived* state — the answer to
+ * a question about two people's history, computed by `connection_status()` —
+ * and storing it would create a second place for it to be wrong.
+ *
+ *   `none`          nothing between you, and no control on screen
+ *   `eligible`      you have been through something together; either may act
+ *   `awaiting_them` you acknowledged; they have not
+ *   `awaiting_you`  they acknowledged; you have not
+ *   `connected`     both
+ *
+ * The five are mutually exclusive on purpose. A screen that reasoned about
+ * "acknowledged" and "connected" as separate booleans would eventually render
+ * both at once.
+ */
+export const CONNECTION_STATUSES = [
+  'none',
+  'eligible',
+  'awaiting_them',
+  'awaiting_you',
+  'connected',
+] as const;
+export type ConnectionStatus = (typeof CONNECTION_STATUSES)[number];
 
 /**
  * Whether the beneficiary of an Impact Story may be named.
@@ -233,6 +275,20 @@ export type EntityStatus = (typeof ENTITY_STATUSES)[number];
 /**
  * Domain entities that can be referenced from generic tables
  * (notifications, reports, audit logs).
+ *
+ * Six of the eight are reportable, and `REPORTABLE_ENTITY_TYPES` is that list.
+ * The other two were decided in Phase 21 rather than left ambiguous:
+ *
+ *   * `comment` is vestigial. This product has no comments — conversations are
+ *     `need_messages`, scoped to one offer between two people and deliberately
+ *     never machine-read. Nothing writes it.
+ *   * `community_member` is not a reportable thing. A membership is not
+ *     content; a person is, and `profile` covers that.
+ *
+ * Neither is removed: PostgreSQL cannot drop an enum member without rewriting
+ * the type and every column using it, and that risk on a live database is out
+ * of proportion to two unused labels. `file_report` refuses them instead, so
+ * nothing accepts something it cannot act on.
  */
 export const ENTITY_TYPES = [
   'profile',
@@ -246,12 +302,23 @@ export const ENTITY_TYPES = [
 ] as const;
 export type EntityType = (typeof ENTITY_TYPES)[number];
 
+/** The six a person can report and a moderator can be shown. */
+export const REPORTABLE_ENTITY_TYPES = [
+  'impact',
+  'need',
+  'recognition',
+  'profile',
+  'community',
+  'help_offer',
+] as const satisfies readonly EntityType[];
+
 // ---------------------------------------------------------------------------
 // Zod schemas — derived, never duplicated.
 // ---------------------------------------------------------------------------
 
 export const localeSchema = z.enum(LOCALES);
 export const visibilityLevelSchema = z.enum(VISIBILITY_LEVELS);
+export const connectionStatusSchema = z.enum(CONNECTION_STATUSES);
 export const beneficiaryDisclosureSchema = z.enum(BENEFICIARY_DISCLOSURE);
 export const beneficiaryTypeSchema = z.enum(BENEFICIARY_TYPES);
 export const impactTrustStateSchema = z.enum(IMPACT_TRUST_STATES);
@@ -309,6 +376,7 @@ export const TAXONOMY_NAMESPACES = {
   // sit. Leaving it out is what produced `MISSING_MESSAGE: staff.source.automated`.
   moderationSource: 'staff.source',
   emailFrequency: 'notifications.frequency',
+  connectionStatus: 'connections.status',
 } as const;
 
 export type TaxonomyNamespace = keyof typeof TAXONOMY_NAMESPACES;

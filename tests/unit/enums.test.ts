@@ -195,4 +195,44 @@ describe('rendered enums are translated', () => {
       }
     }
   });
+
+  /**
+   * The reportable subset, checked against the SQL that enforces it.
+   *
+   * `entity_type` carries eight values and the moderation queue renders six.
+   * Before Phase 21 `file_report` accepted all eight, so a report about a
+   * `comment` or a `community_member` opened a case that showed a moderator
+   * "this content no longer exists" over content that never existed.
+   *
+   * Two lists now say which six, one in SQL and one in TypeScript, and the
+   * only thing worse than one list is two that disagree. So this reads the
+   * guard out of the migration rather than restating it.
+   */
+  it('the six reportable types are the six the database accepts', () => {
+    const entityType = PG_ENUMS.find((candidate) => candidate.name === 'entity_type');
+    expect(entityType, 'public.entity_type is gone from the migrations').toBeDefined();
+
+    const reportable = enums.REPORTABLE_ENTITY_TYPES as readonly string[];
+
+    for (const value of reportable) {
+      expect(entityType!.values, `${value} is not an entity_type`).toContain(value);
+    }
+
+    // Not a subset by accident: the two left out are left out on purpose.
+    expect(entityType!.values.filter((value) => !reportable.includes(value)).sort()).toEqual([
+      'comment',
+      'community_member',
+    ]);
+
+    const guard = readdirSync(MIGRATIONS)
+      .filter((name) => name.endsWith('.sql'))
+      .map((name) => readFileSync(join(MIGRATIONS, name), 'utf8'))
+      .join('\n')
+      .match(/p_entity_type\s+not\s+in\s*\(([^)]*)\)/is);
+
+    expect(guard, 'file_report no longer refuses anything').not.toBeNull();
+    expect([...guard![1]!.matchAll(/'([^']+)'/g)].map((match) => match[1]!).sort()).toEqual(
+      [...reportable].sort(),
+    );
+  });
 });
