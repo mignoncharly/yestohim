@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import { PageHeader } from '@/components/layout/page-header';
 import { Card } from '@/components/ui/card';
 import { requireProfile } from '@/features/auth/session';
@@ -43,11 +43,15 @@ export default async function StaffMetricsPage({ params }: LocaleRouteProps) {
   if (!(await isStaff('admin'))) redirectTo(locale, '/');
 
   const supabase = await createClient();
-  const [metrics, loop, t] = await Promise.all([
+  const [metrics, loop, services, t, format] = await Promise.all([
     readProductMetrics(supabase),
     readLoopHealth(supabase),
+    supabase.rpc('service_health', { p_days: 7 }),
     getTranslations({ locale, namespace: 'metrics' }),
+    getFormatter({ locale }),
   ]);
+
+  const incidents = services.data ?? [];
 
   const percent = new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 0 });
 
@@ -112,6 +116,47 @@ export default async function StaffMetricsPage({ params }: LocaleRouteProps) {
               )}
             </dl>
           </Card>
+        </section>
+
+        {/*
+          Third parties, and only their failures.
+          Phase 19's point: every AI path here is optional by design, which
+          means a deployment that *forgot* the key behaves exactly like one
+          that chose not to have one. Both return nothing, quietly. This is
+          where that stops being invisible.
+
+          Counts and kinds only. No user id ever reaches `service_incidents`,
+          so there is nothing here about who happened to trigger a timeout.
+        */}
+        <section className="flex flex-col gap-3">
+          <h2 className="text-sm font-medium text-text-strong">{t('services')}</h2>
+          <p className="text-xs text-text-muted">{t('servicesHint')}</p>
+
+          {incidents.length === 0 ? (
+            <Card>
+              <p className="text-sm text-text-muted">{t('servicesEmpty')}</p>
+            </Card>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {incidents.map((incident) => (
+                <Card
+                  as="li"
+                  key={`${incident.service}-${incident.kind}`}
+                  className="flex flex-wrap items-baseline gap-3"
+                >
+                  <span className="min-w-0 flex-1 text-sm text-text">
+                    {incident.service} · {incident.kind}
+                  </span>
+                  <span className="text-xs text-text-muted">
+                    {t('servicesLastSeen')} {format.relativeTime(new Date(incident.last_seen))}
+                  </span>
+                  <span className="text-sm font-medium text-text-strong">
+                    {incident.incidents}
+                  </span>
+                </Card>
+              ))}
+            </ul>
+          )}
         </section>
 
         <section className="flex flex-col gap-3">

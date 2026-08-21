@@ -2,6 +2,7 @@ import 'server-only';
 
 import { z } from 'zod';
 import { openAiKey } from '@/lib/env';
+import { recordIncident } from '@/lib/observability';
 import {
   BENEFICIARY_TYPES,
   NO_SUGGESTION,
@@ -75,7 +76,12 @@ export async function suggestForDraft(input: AssistInput): Promise<AssistSuggest
   if (!mayAssist(input)) return NO_SUGGESTION;
 
   const key = openAiKey();
-  if (!key) return { ...NO_SUGGESTION, unavailable: true };
+  if (!key) {
+    // "No suggestions" and "no provider" look identical on screen, which is
+    // right for the person and wrong for whoever is running the deployment.
+    await recordIncident('openai', 'missing_key', 'assistant skipped');
+    return { ...NO_SUGGESTION, unavailable: true };
+  }
 
   const text = assistPayload(input);
   // Below a sentence or two there is nothing to categorise, and asking anyway
@@ -133,13 +139,24 @@ export async function suggestForDraft(input: AssistInput): Promise<AssistSuggest
       choices?: { message?: { content?: string } }[];
     };
     const content = data.choices?.[0]?.message?.content;
-    if (!content) return { ...NO_SUGGESTION, unavailable: true };
+    if (!content) {
+      await recordIncident('openai', 'malformed_response', 'assistant returned no content');
+      return { ...NO_SUGGESTION, unavailable: true };
+    }
 
     const parsed = responseSchema.safeParse(JSON.parse(content));
-    if (!parsed.success) return NO_SUGGESTION;
+    if (!parsed.success) {
+      await recordIncident('openai', 'malformed_response', 'assistant failed the schema');
+      return NO_SUGGESTION;
+    }
 
     return sanitise(parsed.data, input);
-  } catch {
+  } catch (cause) {
+    await recordIncident(
+      'openai',
+      'timeout',
+      cause instanceof Error ? cause.message : 'assistant request failed',
+    );
     return { ...NO_SUGGESTION, unavailable: true };
   }
 }

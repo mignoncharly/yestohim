@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { emailFrequencySchema, type EmailFrequency } from './enums';
+
 /**
  * Notification types and channels.
  *
@@ -57,7 +59,19 @@ export const notificationPreferenceSchema = z.object({
   inApp: z.boolean(),
   email: z.boolean(),
   push: z.boolean(),
+  /** How often, as opposed to whether. See `EMAIL_FREQUENCIES`. */
+  emailFrequency: emailFrequencySchema,
 });
+
+/**
+ * The default rate.
+ *
+ * Immediate, deliberately. A digest is the kinder default for a busy platform
+ * and the wrong one for a quiet account: somebody whose first request is
+ * answered within the hour should hear about it within the hour, not tomorrow
+ * at eight. People who find that too much have a control now.
+ */
+export const DEFAULT_EMAIL_FREQUENCY: EmailFrequency = 'immediate';
 
 /**
  * Where a notification takes you.

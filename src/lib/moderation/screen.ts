@@ -2,6 +2,7 @@ import 'server-only';
 
 import { z } from 'zod';
 import { openAiKey } from '@/lib/env';
+import { recordIncident } from '@/lib/observability';
 import {
   REVIEW_THRESHOLD,
   RISK_CATEGORIES,
@@ -80,7 +81,12 @@ export async function screenContent(
   if (!mayScreen(content, trigger)) return EMPTY_VERDICT;
 
   const key = apiKey();
-  if (!key) return { ...EMPTY_VERDICT, unavailable: true };
+  if (!key) {
+    // The one case worth distinguishing from "the provider was down": nobody
+    // configured a provider at all. Until Phase 19 these were the same silence.
+    await recordIncident('openai', 'missing_key', 'screening skipped', { trigger });
+    return { ...EMPTY_VERDICT, unavailable: true };
+  }
 
   const text = screeningPayload(content);
   if (!text.trim()) return EMPTY_VERDICT;
@@ -91,7 +97,18 @@ export async function screenContent(
   ]);
 
   if (safety.unavailable && risk.unavailable) {
+    await recordIncident('openai', 'provider_error', 'both screening passes failed', {
+      trigger,
+    });
     return { ...EMPTY_VERDICT, unavailable: true };
+  }
+
+  // One pass down is not an outage but it is worth seeing: the verdict below
+  // is built from half the evidence it should have been.
+  if (safety.unavailable || risk.unavailable) {
+    await recordIncident('openai', 'provider_error', 'one screening pass failed', {
+      pass: safety.unavailable ? 'safety' : 'risk',
+    });
   }
 
   const signals = { ...safety.signals, ...risk.signals };
@@ -113,7 +130,10 @@ async function runSafetyPass(key: string, text: string): Promise<ScreeningVerdic
       signal: AbortSignal.timeout(10_000),
     });
 
-    if (!response.ok) return { ...EMPTY_VERDICT, unavailable: true };
+    if (!response.ok) {
+      await recordIncident('openai', 'provider_error', `moderations ${response.status}`);
+      return { ...EMPTY_VERDICT, unavailable: true };
+    }
 
     const data = (await response.json()) as {
       results?: { category_scores?: Record<string, number> }[];
@@ -128,7 +148,12 @@ async function runSafetyPass(key: string, text: string): Promise<ScreeningVerdic
     }
 
     return { flagged: false, signals, urgent: false };
-  } catch {
+  } catch (cause) {
+    await recordIncident(
+      'openai',
+      'timeout',
+      cause instanceof Error ? cause.message : 'screening request failed',
+    );
     return { ...EMPTY_VERDICT, unavailable: true };
   }
 }
@@ -203,16 +228,27 @@ async function runRiskPass(key: string, text: string): Promise<ScreeningVerdict>
       }),
     });
 
-    if (!response.ok) return { ...EMPTY_VERDICT, unavailable: true };
+    if (!response.ok) {
+      await recordIncident('openai', 'provider_error', `completions ${response.status}`);
+      return { ...EMPTY_VERDICT, unavailable: true };
+    }
 
     const data = (await response.json()) as {
       choices?: { message?: { content?: string } }[];
     };
     const raw = data.choices?.[0]?.message?.content;
-    if (!raw) return { ...EMPTY_VERDICT, unavailable: true };
+    if (!raw) {
+      await recordIncident('openai', 'malformed_response', 'risk pass returned no content');
+      return { ...EMPTY_VERDICT, unavailable: true };
+    }
 
     const parsed = riskSchema.safeParse(JSON.parse(raw));
-    if (!parsed.success) return { ...EMPTY_VERDICT, unavailable: true };
+    if (!parsed.success) {
+      // A strict schema was requested and something else came back. Worth
+      // seeing: it usually means the model changed under us.
+      await recordIncident('openai', 'malformed_response', 'risk pass failed the schema');
+      return { ...EMPTY_VERDICT, unavailable: true };
+    }
 
     const signals: Record<string, number> = {};
     for (const { category, confidence } of parsed.data.categories) {
@@ -220,7 +256,12 @@ async function runRiskPass(key: string, text: string): Promise<ScreeningVerdict>
     }
 
     return { flagged: false, signals, urgent: false };
-  } catch {
+  } catch (cause) {
+    await recordIncident(
+      'openai',
+      'timeout',
+      cause instanceof Error ? cause.message : 'screening request failed',
+    );
     return { ...EMPTY_VERDICT, unavailable: true };
   }
 }

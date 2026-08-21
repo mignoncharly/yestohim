@@ -64,17 +64,31 @@ will silently produce `undefined` in the browser.
 |---|---|---|
 | `SUPABASE_SERVICE_ROLE_KEY` | for admin paths | **Bypasses every RLS policy.** Read through `serverEnv()`. Never `NEXT_PUBLIC_`, never imported into a Client Component — `eslint.config.mjs` enforces the second half. |
 | `SUPABASE_DB_URL` | tooling | Direct connection (port 5432, not the pooler). `supabase db push`, and pointing the policy suites at a remote database. |
-| `OPENAI_API_KEY` | no | Read through `openAiKey()` and nowhere else. |
+| `OPENAI_API_KEY` | no | Read through `openAiKey()` and nowhere else. Its absence is now recorded in `service_incidents` rather than being silent. |
+| `JOBS_SECRET` | for background work | Shared secret for `POST /api/jobs`. Without it the endpoint refuses every caller. See `docs/background-work.md`. |
 
 ### Optional
 
 | Name | Used by |
 |---|---|
 | `DB_TEST_URL` | `npm run db:test` — a PostgreSQL it may create and drop a database in. |
-| `APP_BASE_URL` | `npm run test:live` — an already-running application to test against. |
+| `APP_BASE_URL` | `npm run test:live` and `npm run jobs:run` — an already-running application to use instead of starting one. |
 | `LIVE_APP_PORT` | the port `run-live.mjs` starts one on (default 3130). |
 | `E2E_BASE_URL` | `npm run test:e2e` — set it and Playwright will not start its own server. |
 | `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_SENDER_SECRET` | the `send-emails` Edge Function. See `docs/email.md`. |
+
+### Background work
+
+Two schedulers, and neither is optional in production:
+
+- `pg_cron` runs `purge_expired_data()` at 03:15 daily. The migration schedules
+  it where the extension exists and says so when it does not.
+- Something has to call `POST /api/jobs?job=screening`, or published content is
+  never screened. `pg_cron` with `pg_net` is the intended answer;
+  `docs/background-work.md` has the job definition.
+
+A queue nobody drains is visible as pending rows rather than as silence, which
+is the failure mode worth having — but somebody has to look.
 
 ### Without the model provider
 
@@ -111,6 +125,8 @@ rather than reasoning about who might have seen it.
 | `npm run verify` | a PostgreSQL, optionally | All of the above in order. |
 | `npm run test:live` | a disposable Supabase project | Starts its own copy of the application for the two suites that drive rendered pages. Run `npm run build` first. |
 | `npm run test:e2e` | a disposable Supabase project | Playwright starts and stops its own server on 3100. |
+| `npm run jobs:run` | `JOBS_SECRET`, a running app | Drains the screening queue and runs the retention sweep. |
+| `npm run email:send` | a deployed Edge Function | Drains the email outbox. |
 
 ### `db:test` locally
 

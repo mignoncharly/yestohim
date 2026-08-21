@@ -9,10 +9,12 @@ import { formError, formSuccess, type FormState } from '@/lib/forms/state';
 import { localeParamSchema } from '@/lib/validation/common';
 import type { Locale } from '@/lib/validation/enums';
 import {
+  DEFAULT_EMAIL_FREQUENCY,
   NOTIFICATION_TYPES,
   OFFERED_CHANNELS,
   notificationTypeSchema,
 } from '@/lib/validation/notification';
+import { emailFrequencySchema } from '@/lib/validation/enums';
 
 function localeFrom(form: FormData): Locale {
   const parsed = localeParamSchema.safeParse(form.get('locale'));
@@ -66,6 +68,11 @@ export async function savePreferencesAction(
   } = await supabase.auth.getUser();
   if (!user) return formError('auth.errors.notAuthenticated');
 
+  // One rate for the whole grid rather than one per type. A person who wants
+  // a daily digest wants a daily digest; asking them to set it six times is
+  // the kind of granularity that reads as thoroughness and lands as work.
+  const frequency = emailFrequencySchema.safeParse(form.get('emailFrequency'));
+
   const rows = NOTIFICATION_TYPES.filter(
     (type) => notificationTypeSchema.safeParse(type).success,
   ).map((type) => {
@@ -82,6 +89,7 @@ export async function savePreferencesAction(
       // than reading a field the form does not render. When push ships it
       // joins `OFFERED_CHANNELS` and this line goes away with the special case.
       push: false,
+      email_frequency: frequency.success ? frequency.data : DEFAULT_EMAIL_FREQUENCY,
     };
   });
 

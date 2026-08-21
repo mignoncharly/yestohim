@@ -9,10 +9,20 @@ Phase 16 closed that, and this is how the closed version works.
 ```
 something happens
   → a trigger calls notify()
-      → in-app row      (if wants_notification(…, 'in_app'))
+      → in-app row       (if wants_notification(…, 'in_app'))
       → email_outbox row (if wants_notification(…, 'email'))
+          deliver_after = now()            for email_frequency 'immediate'
+          deliver_after = next 08:00       for 'daily'
+          nothing at all                   for 'off'
+      → a notification_deliveries row either way, saying what was decided
   → the send-emails Edge Function drains the outbox
+      → immediate rows go one at a time
+      → digest rows are grouped per person into one message
 ```
+
+Phase 19 added the rate, the grouping and the delivery log.
+`docs/background-work.md` covers all three; what follows is the email path
+specifically.
 
 `notify()` never talks to a mail provider. It runs inside the trigger of
 somebody else's write — a person offering help must not wait on an SMTP round
@@ -65,10 +75,13 @@ nobody can find it. Without the secret set, it accepts any request.
 npm run email:send
 ```
 
-Drains one batch (50 rows) and prints `{claimed, sent, failed}`. Scheduling it
-is **Phase 19's** job — `pg_cron`, alongside the retention sweep. Until then a
-queue that is not drained shows up as pending rows rather than as silence,
-which is the failure mode worth having.
+Drains one batch (50 rows) and prints `{claimed, messages, sent, failed}`.
+`messages` is lower than `claimed` whenever a digest collapsed several events
+into one email.
+
+Scheduling is `pg_cron`, alongside the retention sweep — see
+`docs/background-work.md`. A queue that is not drained shows up as pending rows
+rather than as silence, which is the failure mode worth having.
 
 With no `RESEND_API_KEY` the function refuses to start work and the queue
 simply grows. Notifications still appear in the app; nothing is lost.
@@ -84,6 +97,17 @@ select status, count(*), max(last_error) from public.email_outbox group by statu
 
 -- Rows a sender claimed and never resolved (the function does this itself first)
 select public.requeue_stale_emails();
+```
+
+Every attempt also appends to `notification_deliveries`, with the provider's
+own message id where there is one — so "we sent it" is a row rather than an
+assumption, and a bounce can be traced.
+
+```sql
+select notification_type, channel, count(*)
+from public.notification_deliveries
+where outcome = 'failed' and attempted_at > now() - interval '7 days'
+group by 1, 2;
 ```
 
 A failed attempt returns the row to `pending` for the first five tries and then

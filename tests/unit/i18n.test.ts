@@ -13,6 +13,7 @@ import {
   HELP_OFFER_STATUSES,
   IMPACT_CATEGORY_SLUGS,
   IMPACT_TRUST_STATES,
+  EMAIL_FREQUENCIES,
   LOCALES,
   MODERATION_SOURCES,
   NEED_AUDIENCES,
@@ -97,6 +98,7 @@ const TAXONOMY_VALUES: Record<TaxonomyNamespace, readonly string[]> = {
   reportReason: REPORT_REASONS,
   impactCategory: IMPACT_CATEGORY_SLUGS,
   moderationSource: MODERATION_SOURCES,
+  emailFrequency: EMAIL_FREQUENCIES,
 };
 
 describe('message catalogues', () => {

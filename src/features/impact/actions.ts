@@ -7,7 +7,6 @@ import { getPathname } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
 import { createClient } from '@/lib/supabase/server';
 import { uploadUserAsset } from '@/lib/storage';
-import { screenAndQueue } from '@/lib/moderation';
 import { formError, formSuccess, fromZodError, type FormState } from '@/lib/forms/state';
 import { ageNotConfirmedError, isAgeAttestationRefusal } from '@/features/safety/age';
 import { localeParamSchema, uuidSchema } from '@/lib/validation/common';
@@ -269,29 +268,14 @@ export async function setImpactStatusAction(
   if (isAgeAttestationRefusal(error)) return ageNotConfirmedError();
   if (error) return formError('impact.errors.saveFailed');
 
-  // Publishing is the moment a story stops being the author's alone, and the
-  // only moment it becomes eligible for screening. A draft, a private story or
-  // a community-only one is never sent anywhere — see src/lib/moderation/scope.
-  if (status === 'published') {
-    const { data: published } = await supabase
-      .from('impacts')
-      .select('title, story, visibility, status')
-      .eq('id', impactId.data)
-      .maybeSingle();
-
-    if (published) {
-      await screenAndQueue(
-        { type: 'impact', id: impactId.data },
-        {
-          title: published.title,
-          body: published.story,
-          visibility: published.visibility,
-          status: published.status,
-        },
-        'publication',
-      );
-    }
-  }
+  // Screening used to happen here, awaited: two OpenAI round trips between
+  // this click and the page coming back. It is now enqueued by a database
+  // trigger on exactly this transition and drained out of band — see
+  // `supabase/migrations/*_background_work.sql` and `lib/moderation/worker`.
+  //
+  // The consequence is deliberate. A provider outage now leaves the story
+  // published and unscreened rather than leaving the person unable to publish,
+  // and the queue opens a case for a human when it gives up.
 
   revalidatePath(localePath(locale, `/impact/${impactId.data}`));
   redirect(localePath(locale, `/impact/${impactId.data}`));

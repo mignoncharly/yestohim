@@ -15,6 +15,12 @@ export async function generateMetadata({ params }: LocaleRouteProps): Promise<Me
  * The document itself is drafted with counsel before launch (Phase 14). What
  * is published today is what is actually true today, because the sign-up form
  * links here and a consent checkbox pointing at a 404 is worse than no link.
+ *
+ * The retention point is not a summary. It names the actual windows that
+ * `purge_expired_data()` enforces, in days, and there is a nightly job that
+ * enforces them — which is the difference between a retention policy and a
+ * retention claim. If those windows change in the migration they change here,
+ * and `docs/background-work.md` says so at both ends.
  */
 export default async function PrivacyPage({ params }: LocaleRouteProps) {
   const { locale } = await params;

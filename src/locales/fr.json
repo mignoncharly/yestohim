@@ -534,7 +534,7 @@
         "collected": "Une adresse e-mail, un nom que tu as choisi, et ce que tu décides d'ajouter à ton profil. Rien d'autre n'est collecté à ton sujet.",
         "location": "Le lieu est facultatif et jamais plus précis qu'une ville. Il n'existe nulle part dans ce produit de champ pour une adresse postale.",
         "visibility": "Chaque contenu porte un réglage de visibilité appliqué par la base de données, et pas seulement par l'interface.",
-        "retention": "Tes contenus restent jusqu'à ce que tu les retires ou que tu fermes ton compte.",
+        "retention": "Vos contenus restent jusqu’à ce que vous les supprimiez ou fermiez votre compte. Pas les données d’exploitation : l’historique de limitation est supprimé après 7 jours, les tâches de vérification après 30, la trace des e-mails envoyés après 90, et la preuve qu’une notification a été remise après un an. Une reconnaissance non réclamée nommant quelqu’un qui n’est jamais venu expire et est supprimée avec l’adresse qu’elle contenait. Un balayage nocturne s’en charge, et note qu’il a eu lieu.",
         "rights": "Tu peux exporter, corriger ou supprimer ce qui t'appartient. C'est parce que cela devait être possible dès le départ que le modèle de données est ce qu'il est."
       }
     }
@@ -1098,6 +1098,16 @@
     },
     "errors": {
       "saveFailed": "Cela n'a pas pu être enregistré. Merci de réessayer."
+    },
+    "frequency": {
+      "title": "À quelle fréquence les e-mails arrivent",
+      "description": "Indépendamment de leur sujet. Le tableau ci-dessous décide ce qui déclenche un e-mail ; ceci décide du rythme.",
+      "immediate": "Dès que cela arrive",
+      "immediateHint": "Un e-mail par événement. Bien pour une semaine calme, beaucoup pour une semaine chargée.",
+      "daily": "Une fois par jour",
+      "dailyHint": "Un seul message le matin listant ce qui s’est passé. Rien entre-temps.",
+      "off": "Jamais",
+      "offHint": "Aucun e-mail. Les notifications restent ici et rien n’est perdu — il faut simplement venir regarder."
     }
   },
   "pwa": {
@@ -1317,7 +1327,11 @@
     "beta_invited": "Invitées",
     "beta_claimed": "Arrivées",
     "tooFew": "trop peu",
-    "of": "sur"
+    "of": "sur",
+    "services": "Services tiers",
+    "servicesHint": "Quand un prestataire manquait ou a refusé. Vide est la réponse souhaitée ; une série de « missing_key » signifie en général qu’un déploiement en a oublié une.",
+    "servicesEmpty": "Rien enregistré cette semaine.",
+    "servicesLastSeen": "dernier"
   },
   "assistant": {
     "ask": "Demander des suggestions",

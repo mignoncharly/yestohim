@@ -8,7 +8,6 @@ import { routing } from '@/lib/i18n/routing';
 import { createClient } from '@/lib/supabase/server';
 import { formError, formSuccess, fromZodError, type FormState } from '@/lib/forms/state';
 import { ageNotConfirmedError, isAgeAttestationRefusal } from '@/features/safety/age';
-import { screenAndQueue } from '@/lib/moderation';
 import { localeParamSchema, uuidSchema } from '@/lib/validation/common';
 import type { Locale } from '@/lib/validation/enums';
 import { formValues } from '@/lib/validation/profile';
@@ -123,18 +122,9 @@ export async function createNeedAction(
   if (error || !created) return formError('need.errors.saveFailed');
 
   // A Need has no draft state — it is live as soon as it exists — so a public
-  // one is screenable immediately. A community-only or private request is not
-  // sent anywhere.
-  await screenAndQueue(
-    { type: 'need', id: created.id },
-    {
-      title: parsed.data.title,
-      body: parsed.data.description,
-      visibility: parsed.data.visibility,
-      status: 'published',
-    },
-    'publication',
-  );
+  // one is enqueued for screening by its insert trigger. Nothing is awaited
+  // here: somebody asking for help must not wait on a model, and must
+  // certainly not fail to ask because one is down.
 
   redirect(localePath(locale, `/needs/${created.id}`));
 }

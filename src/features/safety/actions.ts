@@ -6,7 +6,6 @@ import { isSupabaseConfigured } from '@/lib/env';
 import { getPathname } from '@/lib/i18n/navigation';
 import { routing } from '@/lib/i18n/routing';
 import { createClient } from '@/lib/supabase/server';
-import { screenAndQueue } from '@/lib/moderation';
 import { formError, formSuccess, fromZodError, type FormState } from '@/lib/forms/state';
 import { localeParamSchema, uuidSchema } from '@/lib/validation/common';
 import { entityTypeSchema, reportReasonSchema, type Locale } from '@/lib/validation/enums';
@@ -68,55 +67,11 @@ export async function reportAction(
 
   if (error) return formError('safety.errors.reportFailed');
 
-  // Best effort, and after the fact. If the model is unreachable the report
-  // still stands — it just reaches a person without a machine's opinion
-  // attached.
-  const content = await loadContent(supabase, parsed.data.entityType, parsed.data.entityId);
-  if (content) {
-    await screenAndQueue(
-      { type: parsed.data.entityType, id: parsed.data.entityId },
-      content,
-      'report',
-    );
-  }
-
+  // `file_report` enqueues the screening pass itself, after the case exists.
+  // It used to happen here, awaited and best-effort — which meant a report
+  // filed while the provider was slow took the provider's time, and a report
+  // filed from a tab somebody closed lost its screening entirely.
   return formSuccess('safety.report.received');
-}
-
-/** Reads the text of a reported thing, if the reporter could see it. */
-async function loadContent(
-  supabase: Awaited<ReturnType<typeof createClient>>,
-  entityType: string,
-  entityId: string,
-) {
-  if (entityType === 'impact') {
-    const { data } = await supabase
-      .from('impacts')
-      .select('title, story, visibility, status')
-      .eq('id', entityId)
-      .maybeSingle();
-    return data
-      ? { title: data.title, body: data.story, visibility: data.visibility, status: data.status }
-      : null;
-  }
-
-  if (entityType === 'need') {
-    const { data } = await supabase
-      .from('needs')
-      .select('title, description, visibility')
-      .eq('id', entityId)
-      .maybeSingle();
-    return data
-      ? {
-          title: data.title,
-          body: data.description,
-          visibility: data.visibility,
-          status: 'published',
-        }
-      : null;
-  }
-
-  return null;
 }
 
 export async function blockAction(form: FormData): Promise<void> {

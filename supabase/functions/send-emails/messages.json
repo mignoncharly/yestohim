@@ -18,6 +18,11 @@
     "cta": "Ansehen",
     "footerNote": "Du bekommst diese E-Mail, weil du sie in deinen Benachrichtigungseinstellungen aktiviert hast.",
     "preferences": "Benachrichtigungen verwalten",
+    "digest": {
+      "subject": "Was heute passiert ist",
+      "intro": "Seit gestern ist Folgendes passiert:",
+      "cta": "In der App ansehen"
+    },
     "types": {
       "help.offered": {
         "subject": "Jemand möchte bei deiner Anfrage helfen",
@@ -51,6 +56,11 @@
     "cta": "Voir",
     "footerNote": "Vous recevez cet e-mail parce que vous l'avez activé dans vos préférences de notification.",
     "preferences": "Gérer les notifications",
+    "digest": {
+      "subject": "Ce qui s’est passé aujourd’hui",
+      "intro": "Depuis hier, voici ce qui s’est passé :",
+      "cta": "Voir dans l’application"
+    },
     "types": {
       "help.offered": {
         "subject": "Quelqu'un propose de vous aider",
@@ -84,6 +94,11 @@
     "cta": "Open",
     "footerNote": "You are getting this because you turned it on in your notification preferences.",
     "preferences": "Manage notifications",
+    "digest": {
+      "subject": "What happened today",
+      "intro": "Since yesterday, here is what happened:",
+      "cta": "Open the app"
+    },
     "types": {
       "help.offered": {
         "subject": "Someone offered to help with your request",

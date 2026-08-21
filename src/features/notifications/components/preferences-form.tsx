@@ -6,7 +6,8 @@ import { FormMessage } from '@/components/forms/form-message';
 import { SubmitButton } from '@/components/forms/submit-button';
 import { Card } from '@/components/ui/card';
 import { IDLE_FORM_STATE } from '@/lib/forms/state';
-import { OFFERED_CHANNELS } from '@/lib/validation/notification';
+import { DEFAULT_EMAIL_FREQUENCY, OFFERED_CHANNELS } from '@/lib/validation/notification';
+import { EMAIL_FREQUENCIES } from '@/lib/validation/enums';
 import { savePreferencesAction } from '../actions';
 import type { PreferenceRow } from '../queries';
 
@@ -32,11 +33,47 @@ export function PreferencesForm({
   const t = useTranslations('notifications');
   const [state, formAction] = useActionState(savePreferencesAction, IDLE_FORM_STATE);
 
+  // One rate for the grid: the stored rows all carry the same value, so the
+  // first is the answer.
+  const currentFrequency = preferences[0]?.emailFrequency ?? DEFAULT_EMAIL_FREQUENCY;
+
   return (
     <form action={formAction} className="flex flex-col gap-6">
       <input type="hidden" name="locale" value={locale} />
 
       <FormMessage state={state} />
+
+      {/* Rate before grid. "How often" is the question people actually have
+          when they arrive here; "which of six event types" is the one they
+          have after they have decided to keep email at all. */}
+      <Card as="section">
+        <fieldset>
+          <legend className="text-base font-semibold">{t('frequency.title')}</legend>
+          <p className="mt-1 text-pretty text-sm text-text-muted">{t('frequency.description')}</p>
+
+          <div className="mt-4 flex flex-col gap-3">
+            {EMAIL_FREQUENCIES.map((value) => (
+              <label key={value} className="flex items-start gap-3 text-sm">
+                <input
+                  type="radio"
+                  name="emailFrequency"
+                  value={value}
+                  defaultChecked={value === currentFrequency}
+                  className="mt-0.5 size-4 shrink-0 accent-[var(--accent)]"
+                />
+                <span className="min-w-0">
+                  <span className="block font-medium text-text-strong">
+                    {t(`frequency.${value}`)}
+                  </span>
+                  <span className="mt-0.5 block text-text-muted">
+                    {t(`frequency.${value}Hint`)}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </Card>
 
       <Card as="section" padded={false} className="overflow-x-auto">
         <table className="w-full min-w-[32rem] text-sm">

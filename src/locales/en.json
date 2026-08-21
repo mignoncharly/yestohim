@@ -534,7 +534,7 @@
         "collected": "An email address, a name you chose, and whatever you decide to add to your profile. Nothing else is collected about you.",
         "location": "Location is voluntary and never finer than a city. There is no field for a street address anywhere in this product.",
         "visibility": "Every piece of content carries a visibility setting that the database enforces, not just the interface.",
-        "retention": "Your content stays until you remove it or close your account.",
+        "retention": "Your content stays until you remove it or close your account. Operational records do not: rate-limit history is deleted after 7 days, screening jobs after 30, records of emails we sent after 90, and the record that a notification was delivered after a year. An unclaimed recognition naming somebody who never joined expires and is deleted with the address it held. A nightly sweep does this, and writes down that it ran.",
         "rights": "You can export what is yours, correct it, or delete it. Building this in from the start is why the data model looks the way it does."
       }
     }
@@ -1098,6 +1098,16 @@
     },
     "errors": {
       "saveFailed": "We could not save that. Please try again."
+    },
+    "frequency": {
+      "title": "How often email arrives",
+      "description": "Separate from what it is about. The grid below decides which things send an email at all; this decides the rhythm.",
+      "immediate": "When it happens",
+      "immediateHint": "One email per event. Right for a quiet week and a lot for a busy one.",
+      "daily": "Once a day",
+      "dailyHint": "A single message each morning listing what happened. Nothing arrives in between.",
+      "off": "Never",
+      "offHint": "No email at all. Notifications still appear here, and nothing is lost — you just have to come and look."
     }
   },
   "pwa": {
@@ -1317,7 +1327,11 @@
     "beta_invited": "Invited",
     "beta_claimed": "Arrived",
     "tooFew": "too few",
-    "of": "of"
+    "of": "of",
+    "services": "Third parties",
+    "servicesHint": "When a provider was missing or refused. Empty is the answer you want; a run of \"missing_key\" usually means a deployment forgot one.",
+    "servicesEmpty": "Nothing recorded in the last week.",
+    "servicesLastSeen": "last"
   },
   "assistant": {
     "ask": "Ask for suggestions",

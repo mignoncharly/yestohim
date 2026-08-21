@@ -20,6 +20,7 @@ import type {
   ConsentState,
   ContributionMode,
   ContentStatus,
+  EmailFrequency,
   EntityStatus,
   EntityType,
   HelpOfferStatus,
@@ -465,6 +466,8 @@ export type NotificationPreferenceRow = {
   in_app: boolean;
   email: boolean;
   push: boolean;
+  /** How often, as opposed to whether. Phase 19. */
+  email_frequency: EmailFrequency;
   updated_at: string;
 };
 
@@ -499,6 +502,42 @@ export type ActivityEventRow = {
 };
 
 /** One row of the feed, already filtered and ranked by the database. */
+/** Content awaiting a screening pass. Trigger-written, service-role-drained. */
+export type ScreeningQueueRow = {
+  id: string;
+  entity_type: EntityType;
+  entity_id: string;
+  trigger: 'publication' | 'report';
+  status: 'pending' | 'screening' | 'done' | 'failed';
+  attempts: number;
+  last_error: string | null;
+  created_at: string;
+  completed_at: string | null;
+};
+
+/** One delivery attempt, per channel. Append-only, ids and a type only. */
+export type NotificationDeliveryRow = {
+  id: number;
+  recipient_id: string | null;
+  notification_id: string | null;
+  notification_type: string;
+  channel: 'in_app' | 'email' | 'push';
+  outcome: 'sent' | 'failed' | 'skipped';
+  provider_ref: string | null;
+  detail: string | null;
+  attempted_at: string;
+};
+
+/** A third party letting us down. Never a user id, never content. */
+export type ServiceIncidentRow = {
+  id: number;
+  service: string;
+  kind: string;
+  detail: string | null;
+  context: Json;
+  occurred_at: string;
+};
+
 /**
  * One search hit. `slug` is populated for communities and null otherwise,
  * because a community page is addressed by slug and everything else by id.
@@ -710,6 +749,21 @@ export interface Database {
         InsertOf<ModerationCaseRow, 'entity_type' | 'entity_id' | 'reason'>,
         UpdateOf<ModerationCaseRow>,
         [Relationship<'moderation_cases_reported_by_fkey', 'reported_by', 'profiles'>]
+      >;
+      screening_queue: TableDefinition<
+        ScreeningQueueRow,
+        InsertOf<ScreeningQueueRow, 'entity_type' | 'entity_id' | 'trigger'>,
+        UpdateOf<ScreeningQueueRow>
+      >;
+      notification_deliveries: TableDefinition<
+        NotificationDeliveryRow,
+        InsertOf<NotificationDeliveryRow, 'notification_type' | 'channel' | 'outcome'>,
+        UpdateOf<NotificationDeliveryRow>
+      >;
+      service_incidents: TableDefinition<
+        ServiceIncidentRow,
+        InsertOf<ServiceIncidentRow, 'service' | 'kind'>,
+        UpdateOf<ServiceIncidentRow>
       >;
       notification_preferences: TableDefinition<
         NotificationPreferenceRow,
@@ -1053,6 +1107,34 @@ export interface Database {
         Args: { p_query: string; p_locale?: Locale; p_limit?: number };
         Returns: SearchResultRow[];
       };
+      /**
+       * Phase 19. Everything here is service-role only: a cron job has no
+       * `auth.uid()`, and none of it is reachable from a client.
+       */
+      claim_screening_batch: {
+        Args: { p_limit?: number };
+        Returns: {
+          id: string;
+          entity_type: EntityType;
+          entity_id: string;
+          trigger: 'publication' | 'report';
+          attempts: number;
+        }[];
+      };
+      mark_screening_result: {
+        Args: { p_id: string; p_ok: boolean; p_error?: string };
+        Returns: undefined;
+      };
+      requeue_stale_screenings: { Args: Record<string, never>; Returns: number };
+      requeue_stale_emails: { Args: Record<string, never>; Returns: number };
+      record_service_incident: {
+        Args: { p_service: string; p_kind: string; p_detail?: string | null; p_context?: Json };
+        Returns: undefined;
+      };
+      service_health: {
+        Args: { p_days?: number };
+        Returns: { service: string; kind: string; incidents: number; last_seen: string }[];
+      };
     };
     Enums: {
       app_locale: Locale;
@@ -1081,6 +1163,7 @@ export interface Database {
       entity_status: EntityStatus;
       entity_type: EntityType;
       staff_role: StaffRole;
+      email_frequency: EmailFrequency;
     };
   };
 }

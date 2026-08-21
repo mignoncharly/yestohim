@@ -206,6 +206,22 @@ export type ReportStatus = (typeof REPORT_STATUSES)[number];
 export const MODERATION_SOURCES = ['report', 'automated', 'proactive'] as const;
 export type ModerationSource = (typeof MODERATION_SOURCES)[number];
 
+/**
+ * How often email goes out, as opposed to whether.
+ *
+ * Phase 8's preferences were a channel per type and said nothing about rate,
+ * so email meant one message per event. For anybody this product is actually
+ * working for — somebody whose request got six offers — that is the reason
+ * they turn email off, and then miss the one that mattered.
+ *
+ * Three values, not a slider. `immediate` for the things worth interrupting
+ * somebody about, `daily` for a single digest at a predictable hour, and `off`
+ * as a way to stop mail without losing in-app notifications and without
+ * hunting through a grid.
+ */
+export const EMAIL_FREQUENCIES = ['immediate', 'daily', 'off'] as const;
+export type EmailFrequency = (typeof EMAIL_FREQUENCIES)[number];
+
 /** Platform staff. Two levels, and neither is a product-visible role. */
 export const STAFF_ROLES = ['moderator', 'admin'] as const;
 export type StaffRole = (typeof STAFF_ROLES)[number];
@@ -257,6 +273,7 @@ export const reportReasonSchema = z.enum(REPORT_REASONS);
 export const reportStatusSchema = z.enum(REPORT_STATUSES);
 export const moderationSourceSchema = z.enum(MODERATION_SOURCES);
 export const staffRoleSchema = z.enum(STAFF_ROLES);
+export const emailFrequencySchema = z.enum(EMAIL_FREQUENCIES);
 export const entityStatusSchema = z.enum(ENTITY_STATUSES);
 export const entityTypeSchema = z.enum(ENTITY_TYPES);
 
@@ -291,6 +308,7 @@ export const TAXONOMY_NAMESPACES = {
   // database constrains it and a human reads it, not where the key happens to
   // sit. Leaving it out is what produced `MISSING_MESSAGE: staff.source.automated`.
   moderationSource: 'staff.source',
+  emailFrequency: 'notifications.frequency',
 } as const;
 
 export type TaxonomyNamespace = keyof typeof TAXONOMY_NAMESPACES;

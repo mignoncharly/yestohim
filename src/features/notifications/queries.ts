@@ -6,9 +6,11 @@ import { decodeStringCursor, emptyPage, encodeCursor, toPage, type Page } from '
 import type { EntityType } from '@/lib/validation/enums';
 import {
   CHANNEL_DEFAULTS,
+  DEFAULT_EMAIL_FREQUENCY,
   NOTIFICATION_TYPES,
   type NotificationType,
 } from '@/lib/validation/notification';
+import type { EmailFrequency } from '@/lib/validation/enums';
 
 export interface NotificationView {
   id: string;
@@ -25,6 +27,8 @@ export interface PreferenceRow {
   inApp: boolean;
   email: boolean;
   push: boolean;
+  /** How often the email channel actually sends, when it is on. */
+  emailFrequency: EmailFrequency;
 }
 
 /**
@@ -94,6 +98,7 @@ export async function getPreferences(profileId: string): Promise<PreferenceRow[]
     inApp: CHANNEL_DEFAULTS.in_app,
     email: CHANNEL_DEFAULTS.email,
     push: CHANNEL_DEFAULTS.push,
+    emailFrequency: DEFAULT_EMAIL_FREQUENCY,
   }));
 
   if (!isSupabaseConfigured()) return defaults;
@@ -101,7 +106,7 @@ export async function getPreferences(profileId: string): Promise<PreferenceRow[]
   const supabase = await createClient();
   const { data } = await supabase
     .from('notification_preferences')
-    .select('notification_type, in_app, email, push')
+    .select('notification_type, in_app, email, push, email_frequency')
     .eq('profile_id', profileId);
 
   const stored = new Map((data ?? []).map((row) => [row.notification_type, row]));
@@ -114,6 +119,7 @@ export async function getPreferences(profileId: string): Promise<PreferenceRow[]
           inApp: saved.in_app,
           email: saved.email,
           push: saved.push,
+          emailFrequency: saved.email_frequency,
         }
       : row;
   });

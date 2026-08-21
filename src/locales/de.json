@@ -534,7 +534,7 @@
         "collected": "Eine E-Mail-Adresse, ein selbst gewählter Name und alles, was du deinem Profil hinzufügst. Sonst wird nichts über dich erhoben.",
         "location": "Der Ort ist freiwillig und nie genauer als eine Stadt. Ein Feld für eine Straßenadresse gibt es in dieser Anwendung nirgends.",
         "visibility": "Jeder Inhalt trägt eine Sichtbarkeitseinstellung, die die Datenbank durchsetzt — nicht nur die Oberfläche.",
-        "retention": "Deine Inhalte bleiben, bis du sie entfernst oder dein Konto schließt.",
+        "retention": "Deine Inhalte bleiben, bis du sie löschst oder dein Konto schließt. Betriebsdaten nicht: Rate-Limit-Verlauf wird nach 7 Tagen gelöscht, Prüfaufträge nach 30, Aufzeichnungen versendeter E-Mails nach 90 und der Nachweis, dass eine Benachrichtigung zugestellt wurde, nach einem Jahr. Eine nicht eingelöste Würdigung für jemanden, der nie dazugekommen ist, verfällt und wird mit der hinterlegten Adresse gelöscht. Ein nächtlicher Durchlauf erledigt das und hält fest, dass er gelaufen ist.",
         "rights": "Du kannst exportieren, korrigieren und löschen, was dir gehört. Dass das von Anfang an möglich ist, prägt das Datenmodell."
       }
     }
@@ -1098,6 +1098,16 @@
     },
     "errors": {
       "saveFailed": "Das konnte nicht gespeichert werden. Bitte versuche es erneut."
+    },
+    "frequency": {
+      "title": "Wie oft E-Mails kommen",
+      "description": "Unabhängig davon, worum es geht. Die Tabelle darunter entscheidet, wofür überhaupt eine E-Mail rausgeht; hier geht es um den Rhythmus.",
+      "immediate": "Sobald es passiert",
+      "immediateHint": "Eine E-Mail pro Ereignis. Passend für eine ruhige Woche, viel für eine volle.",
+      "daily": "Einmal am Tag",
+      "dailyHint": "Eine Nachricht am Morgen mit dem, was passiert ist. Dazwischen kommt nichts.",
+      "off": "Nie",
+      "offHint": "Gar keine E-Mails. Benachrichtigungen erscheinen weiter hier, es geht nichts verloren — du musst nur selbst nachsehen."
     }
   },
   "pwa": {
@@ -1317,7 +1327,11 @@
     "beta_invited": "Eingeladen",
     "beta_claimed": "Angekommen",
     "tooFew": "zu wenige",
-    "of": "von"
+    "of": "von",
+    "services": "Dritte Dienste",
+    "servicesHint": "Wann ein Anbieter gefehlt hat oder abgelehnt wurde. Leer ist die Antwort, die du willst; eine Serie „missing_key“ heißt meist, dass ein Deployment einen Schlüssel vergessen hat.",
+    "servicesEmpty": "In der letzten Woche nichts aufgezeichnet.",
+    "servicesLastSeen": "zuletzt"
   },
   "assistant": {
     "ask": "Vorschläge holen",

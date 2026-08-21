@@ -22,7 +22,9 @@ revoke execute on function public.record_audit_event(text, text, uuid, text, tex
 revoke execute on function public.notify(uuid, text, public.entity_type, uuid, jsonb)
   from anon, authenticated;
 revoke execute on function public.claim_email_batch(int) from anon, authenticated;
-revoke execute on function public.mark_email_result(uuid, boolean, text) from anon, authenticated;
+revoke execute on function public.mark_email_result(uuid, boolean, text, text) from anon, authenticated;
+revoke execute on function public.record_delivery(uuid, uuid, text, text, text, text, text)
+  from anon, authenticated;
 revoke execute on function public.requeue_stale_emails() from anon, authenticated;
 revoke insert, update, delete on public.activity_events from anon, authenticated;
 revoke insert on public.notifications from anon, authenticated;

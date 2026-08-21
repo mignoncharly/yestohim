@@ -40,6 +40,9 @@ interface OutboxRow {
   locale: Locale;
   payload: Record<string, unknown>;
   attempts: number;
+  /** Part of somebody's daily digest rather than a message of its own. */
+  digest: boolean;
+  notification_id: string | null;
 }
 
 interface Copy {
@@ -48,6 +51,7 @@ interface Copy {
   cta: string;
   footerNote: string;
   preferences: string;
+  digest: { subject: string; intro: string; cta: string };
   types: Record<string, { subject: string; body: string }>;
 }
 
@@ -129,25 +133,91 @@ function render(row: OutboxRow, siteUrl: string): { subject: string; html: strin
   return { subject, html, text };
 }
 
-async function sendOne(
-  row: OutboxRow,
-  address: string,
-  config: { apiKey: string; from: string; siteUrl: string },
-): Promise<void> {
-  const { subject, html, text } = render(row, config.siteUrl);
+/**
+ * One person's day, as one message.
+ *
+ * Phase 8's preferences meant a channel per type and nothing about *rate*, so
+ * email meant one message per event — which for anybody the product is
+ * actually working for is the reason they turn email off and then miss the one
+ * that mattered.
+ *
+ * A digest is counts by type and a single link. Not titles, not names, not
+ * excerpts: exactly the same rule as every other line on this path, and for
+ * the same reason — this arrives on a lock screen and in shared mailboxes.
+ * "Three people offered to help with your requests" is the whole message.
+ */
+function renderDigest(
+  rows: OutboxRow[],
+  siteUrl: string,
+): { subject: string; html: string; text: string } {
+  const locale = rows[0]?.locale ?? 'de';
+  const copy = CATALOGUE[locale] ?? CATALOGUE.de;
 
+  const counts = new Map<string, number>();
+  for (const row of rows) {
+    counts.set(row.notification_type, (counts.get(row.notification_type) ?? 0) + 1);
+  }
+
+  const lines = [...counts.entries()].map(([type, count]) => {
+    const label = copy.types[type]?.subject ?? type;
+    return count > 1 ? `${label} (${count})` : label;
+  });
+
+  const url = `${siteUrl}/${locale}/notifications`;
+  const preferencesUrl = `${siteUrl}/${locale}/notifications/preferences`;
+
+  const text = [copy.digest.intro, '', ...lines.map((line) => `- ${line}`), '', url].join('\n');
+
+  const html = `<!doctype html>
+<html lang="${locale}">
+  <body style="margin:0;padding:24px;background:#faf8f5;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#2b2724;">
+    <div style="max-width:32rem;margin:0 auto;background:#ffffff;border-radius:14px;padding:28px;">
+      <p style="margin:0 0 18px;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#8a817a;">${escapeHtml(copy.brand)}</p>
+      <p style="margin:0 0 12px;font-size:17px;line-height:1.55;">${escapeHtml(copy.digest.intro)}</p>
+      <ul style="margin:0 0 4px;padding-left:20px;font-size:16px;line-height:1.7;">
+        ${lines.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}
+      </ul>
+      <p style="margin:24px 0 0;">
+        <a href="${escapeHtml(url)}" style="display:inline-block;padding:11px 20px;border-radius:999px;background:#2f6f5e;color:#ffffff;text-decoration:none;font-weight:600;">${escapeHtml(copy.digest.cta)}</a>
+      </p>
+    </div>
+    <p style="max-width:32rem;margin:18px auto 0;font-size:12px;line-height:1.6;color:#8a817a;">
+      ${escapeHtml(copy.footerNote)}
+      <a href="${escapeHtml(preferencesUrl)}" style="color:#8a817a;">${escapeHtml(copy.preferences)}</a>
+    </p>
+  </body>
+</html>`;
+
+  return { subject: copy.digest.subject, html, text };
+}
+
+/**
+ * Hands one message to the provider and returns its reference.
+ *
+ * The reference is what makes a bounce traceable later: `mark_email_result`
+ * writes it into `notification_deliveries`, so "we sent it" stops being an
+ * assumption and becomes a row with the provider's own id on it.
+ */
+async function send(
+  message: { subject: string; html: string; text: string },
+  address: string,
+  config: { apiKey: string; from: string },
+): Promise<string | null> {
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${config.apiKey}`,
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ from: config.from, to: [address], subject, html, text }),
+    body: JSON.stringify({ from: config.from, to: [address], ...message }),
   });
 
   if (!response.ok) {
     throw new Error(`provider ${response.status}: ${(await response.text()).slice(0, 200)}`);
   }
+
+  const body = (await response.json().catch(() => null)) as { id?: string } | null;
+  return body?.id ?? null;
 }
 
 Deno.serve(async (request: Request) => {
@@ -185,13 +255,32 @@ Deno.serve(async (request: Request) => {
   let sent = 0;
   let failed = 0;
 
-  for (const row of rows) {
+  // Immediate rows go one at a time. Digest rows are grouped per person into a
+  // single message — which is the entire point of a digest, and the reason the
+  // claim query orders by recipient.
+  const immediate = rows.filter((row) => !row.digest);
+  const digests = new Map<string, OutboxRow[]>();
+  for (const row of rows.filter((row) => row.digest)) {
+    const group = digests.get(row.recipient_id) ?? [];
+    group.push(row);
+    digests.set(row.recipient_id, group);
+  }
+
+  const batches: OutboxRow[][] = [
+    ...immediate.map((row) => [row]),
+    ...digests.values(),
+  ];
+
+  for (const batch of batches) {
+    const first = batch[0];
+    if (!first) continue;
+
     try {
-      // The address lives in `auth.users` and nowhere else. It is read one row
-      // at a time and never stored alongside the queue, so the outbox stays a
-      // list of ids even for whoever can read it.
+      // The address lives in `auth.users` and nowhere else. It is read one
+      // recipient at a time and never stored alongside the queue, so the
+      // outbox stays a list of ids even for whoever can read it.
       const { data: user, error: userError } = await admin.auth.admin.getUserById(
-        row.recipient_id,
+        first.recipient_id,
       );
       const address = user?.user?.email;
 
@@ -199,18 +288,37 @@ Deno.serve(async (request: Request) => {
         throw new Error('no address for recipient');
       }
 
-      await sendOne(row, address, { apiKey, from, siteUrl });
-      await admin.rpc('mark_email_result', { p_id: row.id, p_ok: true });
-      sent += 1;
+      const message =
+        batch.length === 1 && !first.digest
+          ? render(first, siteUrl)
+          : renderDigest(batch, siteUrl);
+
+      const providerRef = await send(message, address, { apiKey, from });
+
+      for (const row of batch) {
+        await admin.rpc('mark_email_result', {
+          p_id: row.id,
+          p_ok: true,
+          p_provider_ref: providerRef,
+        });
+      }
+      sent += batch.length;
     } catch (cause) {
-      await admin.rpc('mark_email_result', {
-        p_id: row.id,
-        p_ok: false,
-        p_error: cause instanceof Error ? cause.message : String(cause),
-      });
-      failed += 1;
+      for (const row of batch) {
+        await admin.rpc('mark_email_result', {
+          p_id: row.id,
+          p_ok: false,
+          p_error: cause instanceof Error ? cause.message : String(cause),
+        });
+      }
+      failed += batch.length;
     }
   }
 
-  return Response.json({ claimed: rows.length, sent, failed });
+  return Response.json({
+    claimed: rows.length,
+    messages: batches.length,
+    sent,
+    failed,
+  });
 });

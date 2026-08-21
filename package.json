@@ -20,6 +20,7 @@
     "db:test": "node scripts/db-test.mjs",
     "test:live": "node scripts/run-live.mjs",
     "email:send": "node scripts/send-emails.mjs",
+    "jobs:run": "node scripts/run-jobs.mjs",
     "test:screening": "vitest run --project live",
     "db:types": "supabase gen types typescript --linked --schema public > src/types/database.ts",
     "db:push": "supabase db push",
